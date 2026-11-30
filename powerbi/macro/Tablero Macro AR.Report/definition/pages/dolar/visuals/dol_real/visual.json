@@ -77,7 +77,7 @@
               },
               "queryRef": "Medidas.Convertibilidad a pesos de hoy",
               "nativeQueryRef": "Convertibilidad a pesos de hoy",
-              "displayName": "Convertibilidad"
+              "displayName": "Convertibilidad (estrictas)"
             }
           ]
         }
@@ -548,7 +548,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: el dólar real (o a pesos constantes) es el precio del dólar corregido por inflación: cuántos pesos de hoy costaba un dólar en cada mes (promedio mensual deflactado por el IPC).\nQué muestra este gráfico: el oficial, el MEP y el dólar de convertibilidad en pesos constantes.\nCómo leerlo: si la línea sube, el dólar se encareció más que los precios; si baja, se abarató en términos reales (el peso se aprecia).\nComparación: permite comparar épocas distintas sin el efecto de la inflación, y las tres series entre sí.\nFuente: BCRA, ArgentinaDatos e INDEC; cálculo propio.'"
+                  "Value": "'Qué es: el dólar real (o a pesos constantes) es el precio del dólar corregido por inflación: cuántos pesos de hoy costaba un dólar en cada mes (promedio mensual deflactado por el IPC).\nQué muestra este gráfico: el oficial, el MEP y el dólar de convertibilidad sobre reservas netas estrictas, en pesos constantes.\nCómo leerlo: si la línea sube, el dólar se encareció más que los precios; si baja, se abarató en términos reales (el peso se aprecia).\nComparación: permite comparar épocas distintas sin el efecto de la inflación, y las tres series entre sí.\nFuente: BCRA, ArgentinaDatos e INDEC; cálculo propio.'"
                 }
               }
             }

@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Es el tipo de cambio que surge de dividir la base monetaria (pesos emitidos por el BCRA) por las reservas internacionales netas (brutas menos encajes de los depósitos en dólares, swaps y deudas de corto plazo; estimación). Responde a la pregunta: si el Banco Central tuviera que cambiar todos los pesos por los dólares que tiene, ¿a cuánto quedaría el dólar? Si el oficial está por encima, las reservas alcanzan para cubrir la base.",
+                    "value": "Es el tipo de cambio que surge de dividir la base monetaria (pesos emitidos por el BCRA) por las reservas. Se calcula en tres escalones: sobre reservas brutas; sobre netas (menos encajes de los depósitos en dólares y swap con China); y sobre netas estrictas (además, menos repos, BOPREAL y organismos de corto plazo; estimación). Responde a la pregunta: si el Banco Central tuviera que cambiar todos los pesos por sus dólares, ¿a cuánto quedaría el dólar? Si el oficial supera un escalón, esas reservas alcanzan para cubrir la base.",
                     "textStyle": {
                       "fontFamily": "Arial",
                       "fontSize": "9pt",
