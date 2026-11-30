@@ -4,8 +4,9 @@ name: Reloj Macro (dispara el ETL cada 30 min)
 # Este workflow arranca una vez a la mañana y, desde ahí, dispara el ETL de Macro
 # (actualizar.yml, tablero=macro) a las :07 y :37 de cada hora, de 08:07 a 20:07 hora Argentina,
 # de lunes a viernes. Las corridas pedidas así (workflow_dispatch) arrancan en el momento.
-# Cada 5 h 30 min se relanza a sí mismo (límite de 6 h por trabajo). Lógica: scripts/automatizacion/reloj_macro.sh
-# El repo es público: los minutos de Actions no tienen costo.
+# El día se cubre con tres tramos encadenados (un trabajo de GitHub dura como máximo 6 h).
+# Si algún ETL disparado falla, el tramo queda en rojo y GitHub manda el mail de corrida fallida.
+# Lógica: scripts/automatizacion/reloj_macro.sh. El repo es público: los minutos de Actions no cuestan.
 on:
   schedule:
     # 07:52, 08:52 y 09:52 hora Argentina (UTC-3): si GitHub atrasa o saltea uno, lo arranca el siguiente.
@@ -14,29 +15,49 @@ on:
   workflow_dispatch:               # para arrancarlo a mano
     inputs:
       probar:
-        description: "Solo probar: disparar el ETL una vez ya y terminar"
+        description: "Solo probar: disparar el ETL una vez ya, esperar el resultado y terminar"
         type: boolean
         default: false
 
 permissions:
-  actions: write                   # para disparar actualizar.yml y relanzarse
+  actions: write                   # para disparar actualizar.yml y leer sus resultados
   contents: read
 
 concurrency:                       # un solo reloj a la vez; el que llega después espera
   group: reloj-macro
   cancel-in-progress: false
 
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
 jobs:
-  reloj:
+  tramo1:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - name: Bajar el repo
-        uses: actions/checkout@v4
-
-      - name: Disparar el ETL de Macro en cada turno
+      - uses: actions/checkout@v4
+      - name: Turnos del primer tramo
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
           PROBAR: ${{ inputs.probar && '1' || '0' }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo2:
+    needs: tramo1
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Turnos del segundo tramo
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo3:
+    needs: tramo2
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Turnos del tercer tramo
         run: bash scripts/automatizacion/reloj_macro.sh
