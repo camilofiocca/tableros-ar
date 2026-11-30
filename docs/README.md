@@ -100,6 +100,18 @@ No llevan "?" los segmentadores, el navegador de páginas, los cuadros de texto,
 - "Lectura del dólar", el recuadro "¿Qué es el dólar de convertibilidad?", el Glosario y el texto automático del notebook
   (hoja `resumen`, fila Cambiario y monetario) dicen los tres valores y cuáles supera el oficial mayorista.
 
+## Mapa, comercio y compras del BCRA (30/11/2026, PR #6)
+
+- **Mapa** (página de 1096 px de alto, ajustada al ancho):
+  - Filtro **"Provincias a comparar"** (`map_prov`, varias a la vez; también Ctrl + clic en el ranking). Las elegidas se resaltan en el mapa con borde amarillo.
+  - Abajo, **"Evolución"** (`map_evol`, medida `Evolución provincia`): una línea por provincia del indicador elegido. Sin selección muestra las 5 de mayor valor; para eso usa `ALLSELECTED ( provincias )` y `TOPN`.
+  - **"Todos los indicadores por provincia"** (`map_comp`): medidas `Prov: …`, una por indicador, con `REMOVEFILTERS ( prov_indicadores )` para no depender del indicador elegido.
+- **Externo y fiscal:** "Exportaciones e importaciones" pasó a gráfico de líneas.
+- **Monetario:**
+  - Tarjeta `cam_k5` (`Compras BCRA en el año (USD M)`, lo comprado desde el 1/1 hasta el último dato).
+  - Gráfico `cam_compras` (`Compras BCRA acumuladas en el año`, que arranca de cero cada 1/1), con `Meta de compras del año (USD M)` = 10.000 y `Proyección alta de compras (USD M)` = 17.000, solo para 2026.
+  - Fuente de la meta: piso de compras de la fase 4 del programa monetario, que es la meta con el FMI. La proyección alta es la oficial. Si cambian, actualizar las dos medidas y los "?".
+
 ## Automatización confiable de Macro (29/11/2026)
 
 - **Problema:** las corridas programadas (cron) de GitHub llegaban tarde o se salteaban: unas 4 por día hábil en vez de 26.

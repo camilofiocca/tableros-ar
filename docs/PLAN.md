@@ -41,9 +41,11 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 ## Fase 5 — Backlog de Macro
 - [x] 5.3 Reservas netas según D4: tarjeta principal de Dólar con los tres escalones, lectura, Glosario, "?", nota del analista, texto del notebook y docs — PR #4 mergeado y publicado (2026-11-30)
 - [x] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — PR #2 mergeado (906e6a6, 2026-11-30)
-- [x] 5.5 Compras del BCRA (serie 78 de la API v4) en el ETL — PR #3 mergeado (6bb6feb, 2026-11-30); queda definir el visual (meta oficial de compras USD 10.000 M vs. meta FMI sobre reservas netas)
+- [x] 5.5 Compras del BCRA (serie 78 de la API v4): ETL (PR #3) y visual en Monetario: tarjeta de compras del año y gráfico acumulado contra el piso de USD 10.000 M y la proyección alta de USD 17.000 M (PR #6, publicado 2026-11-30)
 - [x] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP) + "Cómo actualizar" al día (2026-11-29; publicado el 30/11)
 - [x] 5.7 Aviso visible de fuentes atrasadas en Datos (tarjeta dat_aviso con Aviso fuentes y Color aviso fuentes, con su "?") (2026-11-29; publicado el 30/11)
+- [x] 5.12 Mapa interactivo: filtro "Provincias a comparar", evolución por provincia y tabla con los 8 indicadores provinciales (PR #6, publicado 2026-11-30)
+- [x] 5.13 Exportaciones e importaciones en líneas (PR #6, publicado 2026-11-30)
 - [ ] 5.1, 5.2, 5.8 a 5.11 — Energía, Elecciones y Google Doc: fuera del alcance actual
 
 ## Publicación
