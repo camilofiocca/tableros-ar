@@ -8,7 +8,7 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 
 ## Fase 0 — Preparar la computadora
 - [x] 0.1 Git 2.56.1 y GitHub CLI 2.106.0 instalados; `gh auth status` = camilofiocca (2026-11-29)
-- [ ] 0.2 Verificación en dos pasos en GitHub (hoy desactivada) — Camilo
+- [x] 0.2 Verificación en dos pasos en GitHub activada con app de autenticación; códigos de recuperación guardados por Camilo (2026-11-30)
 - [ ] 0.3 Claude Desktop, pestaña Code — Camilo la abre cuando quiera
 - [x] 0.4 Repo clonado en C:\Users\Usuario\Proyectos\tableros-ar (2026-11-29)
 - [x] 0.5 CLAUDE.md global en C:\Users\Usuario\.claude\ (2026-11-29)
@@ -28,7 +28,7 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 ## Fase 3 — Power BI como código (Macro)
 - [x] 3.1 Macro en la web sin cambios de definición desde el 24/11 (comparado informe y modelo); .pbix de OneDrive reemplazado por la copia del 29/11, anterior en _respaldo (2026-11-29)
 - [x] 3.2 Tablero Macro AR como PBIP en powerbi/macro: 14 páginas, 194 visuales, 16 tablas, 219 medidas (commit 613e8cb, 2026-11-29)
-- [x] 3.3 Nueva regla de sincronización en CLAUDE.md y docs/README.md (falta que Camilo la copie a las instrucciones del proyecto en Claude) (2026-11-29)
+- [x] 3.3 Nueva regla de sincronización en CLAUDE.md y docs/README.md y en las instrucciones del proyecto en Claude (2026-11-30) (2026-11-29)
 - [x] 3.4 scripts/powerbi/auditar_ayuda.py: 103/103 (con dat_aviso) "?" de Macro OK contra docs/ayuda_macro.json (2026-11-29)
 - [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
 
