@@ -17,11 +17,11 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 ## Fase 1 — Memoria del proyecto
 - [x] 1.1 CLAUDE.md del repo con reglas y decisiones (2026-11-29)
 - [x] 1.2 docs/PLAN.md con casillas (2026-11-29)
-- [ ] 1.3 CLAUDE.local.md en .gitignore
+- [x] 1.3 CLAUDE.local.md en .gitignore (2026-11-29)
 
 ## Fase 2 — Ordenar el repo y los archivos
 - [ ] 2.1 PR #1 Elecciones (D5) — fuera del alcance actual
-- [ ] 2.2 .gitignore revisado y búsqueda de credenciales en el historial
+- [x] 2.2 .gitignore revisado (credenciales, .env, *.pbix, .pbi/localSettings.json y cache.abf, CLAUDE.local.md); historial de todas las ramas sin claves ni tokens (2026-11-29)
 - [ ] 2.3 Carpeta "03 Automatizacion GitHub" de OneDrive vs. repo — fuera del alcance actual
 - [ ] 2.4 Limpieza de Macro: copias de "Tablero Macro AR*.pbix" en Descargas y clave JSON suelta (D7, con lista y OK)
 
