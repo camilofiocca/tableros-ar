@@ -50,6 +50,7 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 
 ## Publicación
 - [x] 2026-11-30 Macro publicado desde el PBIP (Mi área de trabajo → Reemplazar); refresco web OK; .pbix de OneDrive reemplazado por la copia publicada (anterior en _respaldo) y duplicado de Descargas a la Papelera
+- [x] 2026-11-30 (03:20) Respaldo en OneDrive al día con la publicación del PR #6 (sha256 578d27e5…); anterior en _respaldo "(antes del mapa interactivo 2026-11-30)"; copias de ETL y guion en 01 Macro AR actualizadas
 
 - [x] 2026-11-30 Arreglo: los 13 segmentadores de fecha de Macro tenían guardado un rango fijo hasta el 11/11 (la web mostraba datos solo hasta esa fecha). Se quitó y la ventana por defecto es el botón "3 años" — PR #5 mergeado y publicado; vista personal de la web restablecida
 - [ ] Revisar si Energía tiene el mismo rango fijo en sus segmentadores (cuando se retome Energía)
