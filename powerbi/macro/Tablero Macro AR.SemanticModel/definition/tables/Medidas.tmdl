@@ -1004,6 +1004,15 @@ table Medidas
 		displayFolder: Etiquetas
 		lineageTag: f10fc5a8-367c-517d-94d1-08dba0635366
 
+	measure 'Convertibilidad tres escalones' =
+			VAR e1 = [Escalón 1 sobre brutas ($ por USD)]
+			VAR e2 = [Escalón 2 netas sin deuda corta ($ por USD)]
+			VAR e3 = [Escalón 3 netas estrictas ($ por USD)]
+			RETURN
+			    IF ( NOT ISBLANK ( e1 ), FORMAT ( e1, "#,0" ) & " · " & IF ( ISBLANK ( e2 ), "s/d", FORMAT ( e2, "#,0" ) ) & " · " & IF ( ISBLANK ( e3 ), "s/d", FORMAT ( e3, "#,0" ) ) )
+		displayFolder: Convertibilidad
+		lineageTag: db2cad75-c8aa-49e7-b826-91abc7a2d355
+
 	measure 'Etiqueta Convertibilidad escalones' = "Convertibilidad ($) · " & FORMAT ( [Fecha de los escalones], "dd/mm/yyyy" )
 		displayFolder: Etiquetas
 		lineageTag: a923ca01-d250-4a20-b7a6-412c6415cab8

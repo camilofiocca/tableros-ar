@@ -10,7 +10,7 @@
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "multiRowCard",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
@@ -23,55 +23,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Escalón 1 sobre brutas ($ por USD)"
+                  "Property": "Convertibilidad tres escalones"
                 }
               },
-              "queryRef": "Medidas.Escalón 1 sobre brutas ($ por USD)",
-              "nativeQueryRef": "Escalón 1 sobre brutas ($ por USD)",
-              "displayName": "Brutas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Escalón 2 netas sin deuda corta ($ por USD)"
-                }
-              },
-              "queryRef": "Medidas.Escalón 2 netas sin deuda corta ($ por USD)",
-              "nativeQueryRef": "Escalón 2 netas sin deuda corta ($ por USD)",
-              "displayName": "Netas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Escalón 3 netas estrictas ($ por USD)"
-                }
-              },
-              "queryRef": "Medidas.Escalón 3 netas estrictas ($ por USD)",
-              "nativeQueryRef": "Escalón 3 netas estrictas ($ por USD)",
-              "displayName": "Estrictas"
+              "queryRef": "Medidas.Convertibilidad tres escalones",
+              "nativeQueryRef": "Convertibilidad tres escalones",
+              "displayName": "Brutas · Netas · Estrictas"
             }
           ]
         }
       }
     },
     "objects": {
-      "dataLabels": [
+      "labels": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             },
@@ -86,10 +56,24 @@
                 }
               }
             },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
             "fontFamily": {
               "expr": {
                 "Literal": {
                   "Value": "'Arial'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -109,7 +93,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
                 }
               }
             },
@@ -121,26 +112,6 @@
                       "Value": "'#6B6F8A'"
                     }
                   }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Arial'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "card": [
-        {
-          "properties": {
-            "barShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }

@@ -83,7 +83,7 @@ No llevan "?" los segmentadores, el navegador de páginas, los cuadros de texto,
 
 ## Dólar de convertibilidad en tres escalones (decisión D4, 30/11/2026)
 
-- La tarjeta principal de la página **Dólar** (`dol_k4`, tarjeta de varias filas) muestra los tres escalones juntos, al último dato:
+- La tarjeta principal de la página **Dólar** (`dol_k4`, medida `Convertibilidad tres escalones`) muestra los tres escalones juntos en una línea, al último dato:
   **Brutas** = base monetaria / reservas brutas; **Netas** = base / (brutas − encajes en dólares − swap con China), sin restar
   la deuda de corto plazo; **Estrictas** = base / (netas − repos, BOPREAL y organismos de corto plazo). Medidas
   `Escalón 1 sobre brutas`, `Escalón 2 netas sin deuda corta` y `Escalón 3 netas estrictas`; título `Etiqueta Convertibilidad escalones`.
