@@ -1,0 +1,72 @@
+# tableros-ar
+
+## Qué es
+ETL, automatización y proyectos de Power BI de los tableros de Argentina de Camilo Fiocca:
+Macro AR, Energía AR y Elecciones AR (este último todavía en el PR #1, rama `tablero-elecciones`).
+Los notebooks bajan datos de APIs oficiales (INDEC/datos.gob.ar, BCRA API v4, ArgentinaDatos,
+CAMMESA/SSPM, Secretaría de Energía, Secretaría de Finanzas, fuentes electorales) y escriben en
+Google Sheets ("Macro AR - Datos limpios", "Energía AR - Datos limpios"). Power BI web lee esas
+planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
+
+## Estructura
+- `notebooks/`: ETL de cada tablero (versión de referencia; Colab solo para mirar).
+  Macro: `Tablero Macro AR - ETL v3.ipynb`. Energía: `Tablero Energia AR - ETL v2.1.ipynb`.
+- `scripts/etl/`: pasos auxiliares del ETL (`deuda_etl.py`, Boletín Mensual de Finanzas).
+- `scripts/powerbi/`: scripts sobre los modelos de Power BI (filtro de fechas, auditoría de "?").
+- `powerbi/<tablero>/`: proyecto PBIP (informe PBIR + modelo TMDL). Fuente de verdad del informe.
+- `.github/workflows/actualizar.yml`: corridas programadas y manuales.
+- `docs/`: README técnico, PLAN.md (casillas del plan), glosario, textos de ayuda (`ayuda_*.json`).
+
+## Cómo se corre
+- ETL en GitHub: Actions → "Actualizar tableros" → Run workflow. Input `tablero`: `ambos`, `macro`, `energia`.
+  Desde la terminal: `gh workflow run actualizar.yml -f tablero=macro`.
+- Horarios (UTC): Macro `7,37 11-22 * * 1-5` y `7 23 * * 1-5`; Energía `17 12,21 * * 1-5`.
+  Además, disparador externo por Apps Script para Macro (si está activo; ver docs/PLAN.md, fase 4).
+- La credencial de Google vive solo en el secreto `GOOGLE_SA_JSON` (cuenta de servicio
+  `etl-tableros@tableros-ar.iam.gserviceaccount.com`).
+- Copia de trabajo local: `C:\Users\Usuario\Proyectos\tableros-ar` (fuera de OneDrive).
+
+## Reglas
+- Trabajá sobre main. Los cambios que modifican números publicados van en rama + PR.
+- Estos tableros están publicados: antes de cambiar un notebook, decime qué columnas u hojas
+  de la planilla cambian.
+- No escribas en las planillas reales para probar sin mi OK. Probá en local.
+- No toques los cron del workflow sin preguntarme. Están en UTC y usan los minutos 7 y 37 a
+  propósito (en la hora en punto GitHub posterga o saltea corridas).
+- No subas sa.json ni credenciales. La clave vive solo en el secreto GOOGLE_SA_JSON.
+- requirements: pandas>=2.2,<3 y numpy>=1.26,<2.3 (pandas 3 rompe la escritura en Sheets).
+- Las constantes de reservas netas (swap China 18.000, deuda de corto plazo 6.000, piso de
+  netas 5.000, NETAS_DESDE 2025-01-01) deben coincidir entre el notebook y las medidas DAX
+  (`Swap con China (USD M)`, `Deuda de corto plazo (USD M)`, `Piso de netas para calcular (USD M)`).
+- DAX: no usar fn ni id como nombres de variable.
+- Medidas de "último dato": parten de `Fin del período` =
+  `CALCULATE ( MAX ( Calendario[Fecha] ), REMOVEFILTERS ( Rangos[Rango] ) )`.
+  Nunca `REMOVEFILTERS ( Rangos )` entero (tira también el filtro del segmentador de fechas).
+- Tablas mensuales se relacionan con `Calendario` por la columna oculta `'Año-Mes'`
+  (muchos a muchos, filtro Calendario → tabla).
+- Los "?" de cada visual tienen cinco partes: Qué es, Qué muestra, Cómo leerlo, Comparación,
+  Fuente. Sin valores fijos. Si cambia una definición, actualizar el "?", el Glosario
+  (tabla calculada `Glosario`, respaldo en `docs/glosario_macro.tmdl`) y docs/.
+- No uses "?" en nombres de archivo (Windows no los admite).
+- No subas .pbix al repo; los PBIP sí (sin cache.abf ni localSettings.json).
+- Publicar en Power BI web, mergear un PR, cambiar horarios o borrar algo: solo con mi OK.
+- Antes de borrar archivos, datos u hojas, preguntame.
+- Commits chicos con mensaje en castellano en una línea.
+
+## Sincronización Power BI (desde 2026-11-29, D2)
+- Para cambiar algo: editar el PBIP de `powerbi/<tablero>/` (en Desktop o con Claude), abrirlo en
+  Power BI Desktop, revisar, commit y después publicar desde Desktop (Mi área de trabajo → Reemplazar).
+- Si se editó en la web: bajar el .pbix, abrirlo en Desktop y "Guardar como" PBIP encima de
+  `powerbi/<tablero>/`; revisar el diff y hacer commit "Trae cambios hechos en Power BI web: …".
+- Nunca publicar desde un PBIP sin antes hacer pull.
+- Los .pbix de OneDrive (`Tableros Argentina\0X ...`) quedan solo como respaldo de lo publicado.
+
+## Decisiones tomadas
+- 2026-11-20 Cron en minutos 7 y 37.
+- 2026-11-23 Rediseño azul-violeta; filtro de fechas con 'Año-Mes' y medida Fin del período.
+- 2026-11-24 Glosario y "?" de cinco partes en Macro (102) y Energía (52).
+- 2026-11-29 D1: el repo de trabajo vive en C:\Users\Usuario\Proyectos\tableros-ar, fuera de OneDrive.
+- 2026-11-29 D2: el PBIP de cada tablero en el repo es la fuente de verdad (empezando por Macro).
+- 2026-11-29 D3: disparador externo del workflow con Google Apps Script (token fine-grained, solo Actions).
+- Pendientes de decisión: D4 (definición principal de reservas netas), D5 (PR #1 Elecciones),
+  D6 (bajar el .pbix de Energía), D7 (borrados, uno por uno con lista previa).
