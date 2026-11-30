@@ -39,7 +39,7 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 - [x] 4.4 Power BI web: refresco programado activo en Macro (próximo 30/11 8:30); sin cambios (2026-11-29)
 
 ## Fase 5 — Backlog de Macro
-- [ ] 5.3 Reservas netas según D4: tarjeta principal con los tres escalones (Resumen y Dólar), Glosario, "?" y docs — en rama + PR
+- [ ] 5.3 Reservas netas según D4: tarjeta principal de Dólar con los tres escalones, lectura, Glosario, "?", nota del analista, texto del notebook y docs — PR #4 abierto (revisado en Desktop), espera merge y publicación
 - [x] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — PR #2 mergeado (906e6a6, 2026-11-30)
 - [x] 5.5 Compras del BCRA (serie 78 de la API v4) en el ETL — PR #3 mergeado (6bb6feb, 2026-11-30); queda definir el visual (meta oficial de compras USD 10.000 M vs. meta FMI sobre reservas netas)
 - [x] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP) + "Cómo actualizar" al día (2026-11-29; publicado el 30/11)
