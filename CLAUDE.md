@@ -21,7 +21,9 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - ETL en GitHub: Actions → "Actualizar tableros" → Run workflow. Input `tablero`: `ambos`, `macro`, `energia`.
   Desde la terminal: `gh workflow run actualizar.yml -f tablero=macro`.
 - Horarios (UTC): Macro `7,37 11-22 * * 1-5` y `7 23 * * 1-5`; Energía `17 12,21 * * 1-5`.
-  Además, disparador externo por Apps Script para Macro (si está activo; ver docs/PLAN.md, fase 4).
+  Además, "Reloj Macro" (`.github/workflows/reloj-macro.yml` + `scripts/automatizacion/reloj_macro.sh`):
+  arranca a la mañana y dispara el ETL de Macro con workflow_dispatch a las :07 y :37, de 08:07 a 20:07 ART,
+  días hábiles (los cron solos llegan tarde o se saltean). Probarlo: Run workflow con "probar" tildado.
 - La credencial de Google vive solo en el secreto `GOOGLE_SA_JSON` (cuenta de servicio
   `etl-tableros@tableros-ar.iam.gserviceaccount.com`).
 - Copia de trabajo local: `C:\Users\Usuario\Proyectos\tableros-ar` (fuera de OneDrive).
@@ -67,6 +69,7 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - 2026-11-24 Glosario y "?" de cinco partes en Macro (102) y Energía (52).
 - 2026-11-29 D1: el repo de trabajo vive en C:\Users\Usuario\Proyectos\tableros-ar, fuera de OneDrive.
 - 2026-11-29 D2: el PBIP de cada tablero en el repo es la fuente de verdad (empezando por Macro).
-- 2026-11-29 D3: disparador externo del workflow con Google Apps Script (token fine-grained, solo Actions).
+- 2026-11-29 D3: disparador externo del workflow dentro de GitHub ("Reloj Macro"), sin Google Apps Script
+  (Camilo prefirió no sumar Google; el repo es público, así que los minutos de Actions no cuestan).
 - Pendientes de decisión: D4 (definición principal de reservas netas), D5 (PR #1 Elecciones),
   D6 (bajar el .pbix de Energía), D7 (borrados, uno por uno con lista previa).

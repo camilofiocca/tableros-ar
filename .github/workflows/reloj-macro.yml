@@ -1,0 +1,42 @@
+name: Reloj Macro (dispara el ETL cada 30 min)
+
+# Las corridas programadas de GitHub llegan tarde o se saltean (unas 4 por día en vez de 26).
+# Este workflow arranca una vez a la mañana y, desde ahí, dispara el ETL de Macro
+# (actualizar.yml, tablero=macro) a las :07 y :37 de cada hora, de 08:07 a 20:07 hora Argentina,
+# de lunes a viernes. Las corridas pedidas así (workflow_dispatch) arrancan en el momento.
+# Cada 5 h 30 min se relanza a sí mismo (límite de 6 h por trabajo). Lógica: scripts/automatizacion/reloj_macro.sh
+# El repo es público: los minutos de Actions no tienen costo.
+on:
+  schedule:
+    # 07:52, 08:52 y 09:52 hora Argentina (UTC-3): si GitHub atrasa o saltea uno, lo arranca el siguiente.
+    # Si el reloj ya está corriendo, el nuevo queda en espera y, cuando le toca, termina solo.
+    - cron: "52 10,11,12 * * 1-5"
+  workflow_dispatch:               # para arrancarlo a mano
+    inputs:
+      probar:
+        description: "Solo probar: disparar el ETL una vez ya y terminar"
+        type: boolean
+        default: false
+
+permissions:
+  actions: write                   # para disparar actualizar.yml y relanzarse
+  contents: read
+
+concurrency:                       # un solo reloj a la vez; el que llega después espera
+  group: reloj-macro
+  cancel-in-progress: false
+
+jobs:
+  reloj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Bajar el repo
+        uses: actions/checkout@v4
+
+      - name: Disparar el ETL de Macro en cada turno
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROBAR: ${{ inputs.probar && '1' || '0' }}
+        run: bash scripts/automatizacion/reloj_macro.sh

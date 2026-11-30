@@ -3,7 +3,7 @@
 Plan completo y prompts: doc 'Plan maestro' del proyecto Tableros Power BI en Claude.
 
 Alcance actual (desde 2026-11-29): **solo Tablero Macro AR**. Energía y Elecciones quedan para después.
-Decisiones: D1 (a) repo fuera de OneDrive · D2 (a) PBIP en el repo es la fuente de verdad · D3 (a) Apps Script.
+Decisiones: D1 (a) repo fuera de OneDrive · D2 (a) PBIP en el repo es la fuente de verdad · D3: disparador dentro de GitHub ("Reloj Macro"), sin Apps Script.
 Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7 (borrados).
 
 ## Fase 0 — Preparar la computadora
@@ -33,7 +33,7 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 - [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
 
 ## Fase 4 — Automatización confiable (Macro)
-- [ ] 4.1 Disparador externo con Apps Script (token fine-grained creado por Camilo; vencimiento: …)
+- [x] 4.1 Disparador: workflow "Reloj Macro" (dispara el ETL de Macro a las :07 y :37, 08:07–20:07, días hábiles); reemplaza la idea de Apps Script (2026-11-29). Revisar el lunes 30/11 que haya 25 corridas.
 - [ ] 4.2 concurrency en el workflow (ya existe `group: tableros`, `cancel-in-progress: false`; revisar si alcanza)
 - [ ] 4.3 Avisos de fallas: notificaciones de Actions por mail + chequeo de series clave en el ETL de Macro
 - [ ] 4.4 Revisar Power BI web (8 refrescos diarios)
