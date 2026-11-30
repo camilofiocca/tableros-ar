@@ -21,6 +21,13 @@ Fin del período = CALCULATE ( MAX ( Calendario[Fecha] ), REMOVEFILTERS ( Rangos
 
 No usar `REMOVEFILTERS ( Rangos )` entera: también tira el filtro de fechas del segmentador. Los scripts que generan el `Medidas.tmdl` nuevo están en `scripts/powerbi/`. Límites: el segmentador "desde/hasta" y los botones de período se intersectan (usar uno u otro), y el semáforo y los textos del Resumen muestran siempre el último dato publicado.
 
+**Arreglo del 30/11/2026:** los segmentadores "desde/hasta" (grupo de sincronización "Fecha") habían quedado guardados con un
+rango fijo (04/06/2024–11/11/2026), y el tablero publicado no mostraba nada posterior al 11/11. Ahora no tienen rango guardado
+(van del 01/01/2017 al 31/12 del año en curso) y la ventana por defecto la da el botón de período **"3 años"** (grupo "Rango"),
+que se mueve solo porque `Rangos` se recalcula con TODAY() en cada refresco. Al guardar en Desktop, no tocar el segmentador
+de fechas; si en el diff aparece `startDate`/`endDate` o un `filter` con fechas en un `*_periodo/visual.json`, quitarlo antes
+del commit. En Power BI web, si alguien ve fechas viejas: "Restablecer valores predeterminados".
+
 ## Página Deuda (24/11/2026)
 
 Deuda pública bruta de la Administración Central, externa e interna, con y sin intereses. Fuente: Boletín Mensual de la Secretaría de Finanzas (cuadros A.2, A.3 y A.5), en millones de dólares; la deuda en pesos se convierte al tipo de cambio de cada fecha.
