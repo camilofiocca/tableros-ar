@@ -1,0 +1,62 @@
+table resumen
+	lineageTag: d4650832-c2cc-4c15-8824-3325ece77e1a
+
+	column bloque
+		dataType: string
+		lineageTag: 871e6b90-133a-46d8-919a-5036c2f887e7
+		summarizeBy: none
+		sourceColumn: bloque
+
+	column texto
+		dataType: string
+		lineageTag: eabff5bd-6d4e-4ed6-a71a-374dc6e700b9
+		summarizeBy: none
+		sourceColumn: texto
+
+	column verdes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7784db88-474d-4bbc-9b1d-9e208eed446b
+		summarizeBy: none
+		sourceColumn: verdes
+
+	column amarillos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 36dd8882-f5e0-468b-8fd3-d674f599451e
+		summarizeBy: none
+		sourceColumn: amarillos
+
+	column rojos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 20b46f60-7fa2-4bc9-b030-e81db580eccc
+		summarizeBy: none
+		sourceColumn: rojos
+
+	column Orden = SWITCH ( resumen[bloque], "Precios", 1, "Actividad y empleo", 2, "Cambiario y monetario", 3, "Externo y fiscal", 4, 9 )
+		dataType: double
+		isHidden
+		lineageTag: 6b85e72b-7a53-4077-9aea-0d0bf4a66950
+		summarizeBy: none
+
+	column Sección = resumen[bloque]
+		dataType: string
+		lineageTag: c94615d8-7771-489b-ade5-0dcabe567118
+		summarizeBy: none
+		sortByColumn: Orden
+
+	partition resumen = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="resumen",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"bloque", "texto", "verdes", "amarillos", "rojos"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"bloque", "texto", "verdes", "amarillos", "rojos"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"bloque", type text}, {"texto", type text}, {"verdes", type number}, {"amarillos", type number}, {"rojos", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

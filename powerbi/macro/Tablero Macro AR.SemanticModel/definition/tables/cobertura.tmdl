@@ -1,0 +1,93 @@
+table cobertura
+	lineageTag: 8d44dc05-ccde-41d3-99fe-9457a4a87799
+
+	column id_indicador
+		dataType: string
+		lineageTag: 85521315-1c1b-4deb-b980-01a0be143094
+		summarizeBy: none
+		sourceColumn: id_indicador
+
+	column desde
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5e204f83-e042-40b1-9403-efe903c1f54e
+		summarizeBy: none
+		sourceColumn: desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hasta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6d1f6f1e-104e-43f0-a424-be36d2ed270e
+		summarizeBy: none
+		sourceColumn: hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observaciones
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3f5cb6c0-bf55-4e08-9a27-86b334a6c911
+		summarizeBy: none
+		sourceColumn: observaciones
+
+	column nombre
+		dataType: string
+		lineageTag: 2cf68ead-0fa4-433d-aaf4-1940d091c465
+		summarizeBy: none
+		sourceColumn: nombre
+		sortByColumn: orden
+
+	column bloque
+		dataType: string
+		lineageTag: 304587f2-ac09-48fc-8a84-f7d7e34a92dd
+		summarizeBy: none
+		sourceColumn: bloque
+
+	column fuente
+		dataType: string
+		lineageTag: 347a1400-8c79-4ae1-ab75-5590397364ef
+		summarizeBy: none
+		sourceColumn: fuente
+
+	column orden
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b470b14-ff24-4f4a-a71f-47992248849e
+		summarizeBy: none
+		sourceColumn: orden
+
+	column frecuencia
+		dataType: string
+		lineageTag: 71dc15ab-d75b-4949-aad6-3e94348ddbd4
+		summarizeBy: none
+		sourceColumn: frecuencia
+
+	column meses_atraso
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d2a2edb7-ec17-489d-b7c3-5ebe35c875a6
+		summarizeBy: none
+		sourceColumn: meses_atraso
+
+	column alerta
+		dataType: string
+		lineageTag: 786859cb-38e5-4a7b-a963-6d59141a6190
+		summarizeBy: none
+		sourceColumn: alerta
+
+	partition cobertura = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="cobertura",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_indicador", "desde", "hasta", "observaciones", "nombre", "bloque", "fuente", "orden", "frecuencia", "meses_atraso", "alerta"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_indicador", "desde", "hasta", "observaciones", "nombre", "bloque", "fuente", "orden", "frecuencia", "meses_atraso", "alerta"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_indicador", type text}, {"desde", type date}, {"hasta", type date}, {"observaciones", type number}, {"nombre", type text}, {"bloque", type text}, {"fuente", type text}, {"orden", type number}, {"frecuencia", type text}, {"meses_atraso", type number}, {"alerta", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

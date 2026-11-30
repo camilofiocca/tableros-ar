@@ -1,0 +1,1742 @@
+table Medidas
+	lineageTag: 60c2c3a6-df8d-4a22-b5b8-9f9e25768d9f
+
+	measure 'IPC General (mensual)' = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_general" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 057e17bf-e952-45bc-98b8-01946cb1fdd6
+
+	measure 'IPC Núcleo (mensual)' = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_nucleo" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 7b21799a-fa54-4b75-b984-c7b93398bfe0
+
+	measure 'IPC Regulados (mensual)' = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_regulados" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 34cf1bfb-2e7f-46cd-a21a-b89ceae4efcd
+
+	measure 'IPC Estacionales (mensual)' = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_estacionales" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 054b9412-753e-47f8-ae66-ff32832da9ca
+
+	measure 'IPC General (interanual)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "ipc_general" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 6d8f5b1d-6169-489b-8f9a-d10a3da0052b
+
+	measure 'IPC Núcleo (interanual)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "ipc_nucleo" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: db10f4da-5424-4728-8a7a-18f95ec84b4c
+
+	measure 'Inflación esperada REM (12m)' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "inflacion_esperada" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 2b031720-96be-4f20-9e00-1ec941b27354
+
+	measure 'IPC acumulado en el año' = CALCULATE ( SUM ( series[acum_anio_pct] ), series[id_indicador] = "ipc_general" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 16f665eb-2de0-465d-8513-2700f5c4e159
+
+	measure 'Inflación mensual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "ipc_general", NOT ISBLANK ( series[var_mensual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_general", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: e6813a5b-6433-4b3d-990d-842058b3e09f
+
+	measure 'Inflación interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "ipc_general", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "ipc_general", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 1207f8f4-4a9b-46c9-a045-4743b595c1f3
+
+	measure 'Inflación acumulada en el año' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "ipc_general", NOT ISBLANK ( series[acum_anio_pct] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[acum_anio_pct] ), series[id_indicador] = "ipc_general", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 2da416a3-a8ee-4f0d-9bca-605a5f4c5493
+
+	measure 'Inflación núcleo mensual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "ipc_nucleo", NOT ISBLANK ( series[var_mensual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_nucleo", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 27ae5b8e-2df5-4da1-b75f-6f97d0839ae2
+
+	measure 'Inflación esperada 12 meses' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "inflacion_esperada", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "inflacion_esperada", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 49a7176f-f6d6-48d3-8f68-77bfb7437b09
+
+	measure 'Etiqueta IPC' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "ipc_general", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "IPC · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: c0467c53-e38a-4d74-b856-d30781275c74
+
+	measure 'Etiqueta REM' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "inflacion_esperada", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "REM · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 35106875-feab-4460-8298-a4e53a92155b
+
+	measure 'EMAE desestacionalizado' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "emae_desest" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 1056603f-b4f2-408b-8b33-b3da65df6aa6
+
+	measure 'EMAE (var. interanual)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "emae_original" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 82692eeb-4eb5-4b2c-a727-0a0050a82730
+
+	measure 'Industria (var. i.a.)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "emae_industria" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: c3e2a85e-5822-43ee-bd9c-03e0ae24ceb8
+
+	measure 'Construcción (var. i.a.)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "emae_construccion" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: a7d7dd6c-f4f7-4fb8-b66b-78e73c625ac4
+
+	measure 'Agro (var. i.a.)' = CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "emae_agro" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 2d7e26b7-48c8-4564-b008-8a86975375c1
+
+	measure Desocupación = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "desocupacion" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 2a171d0e-a231-41f4-a571-0f28324a4d79
+
+	measure 'Tasa de empleo' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "empleo" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 0a9ce871-eb3c-4167-b891-721ae37e3378
+
+	measure 'Salario total real (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "salarios" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: ed04681f-2355-4860-ba30-b310e8716eda
+
+	measure 'Salario privado registrado real (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "salarios_priv_reg" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 35ec99be-e30a-4cfd-b0ef-d871f58398e8
+
+	measure 'Salario público real (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "salarios_publico" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 265725e3-47ac-49ea-a7e4-68e949164306
+
+	measure 'EMAE mensual desest.' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "emae_desest", NOT ISBLANK ( series[var_mensual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "emae_desest", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 2cdc787b-c2dd-48b0-bb40-1f5fdb9769e1
+
+	measure 'EMAE interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "emae_original", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "emae_original", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 6a88c675-74f9-42a5-9287-0f2bcb8509ca
+
+	measure 'Tasa de desocupación' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "desocupacion", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "desocupacion", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 734fe796-1a90-4d1b-bfc4-71a5187cc24b
+
+	measure 'Salario real interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "salarios", NOT ISBLANK ( series[var_real_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "salarios", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: dd2e11a0-64a7-4f80-aab9-804e3bbb5d6f
+
+	measure 'PIB real interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "pib_real", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "pib_real", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: dec2e7f1-508e-418f-8865-5b14d2ea5351
+
+	measure 'Etiqueta EMAE' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "emae_original", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "EMAE · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: fc694e4d-f54e-45cd-b673-f680e958aaaf
+
+	measure 'Etiqueta EPH' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "desocupacion", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "EPH · " & SWITCH ( QUARTER ( f ), 1, "I", 2, "II", 3, "III", "IV" ) & " trim. " & YEAR ( f )
+		displayFolder: Etiquetas
+		lineageTag: 3744b808-4d55-4c3d-9a5f-35bed14abf47
+
+	measure 'Etiqueta Salarios' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "salarios", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "Salarios · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: a09cda4f-bebd-4f8f-ad7f-4ca924becda9
+
+	measure 'Etiqueta PIB' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "pib_real", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "PIB · " & SWITCH ( QUARTER ( f ), 1, "I", 2, "II", 3, "III", "IV" ) & " trim. " & YEAR ( f )
+		displayFolder: Etiquetas
+		lineageTag: d98a353e-e926-4104-82c0-ffdb2416dcb0
+
+	measure 'Dólar mayorista (diario)' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "tc_mayorista" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 21543a22-df92-4755-a0a1-6a9b972c81bb
+
+	measure 'Banda - techo' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "banda_superior" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 3fb032bd-2761-4777-a68d-14400f03e503
+
+	measure 'Banda - piso' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "banda_inferior" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 11388cf4-6b86-4e8a-9c74-01f6434a1dbd
+
+	measure 'Reservas brutas (diario)' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: d114415a-4a45-41b7-8e6a-01824c1cd023
+
+	measure 'Dólar mayorista a pesos de hoy' = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "tc_mayorista" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 323fb2b1-b4c7-49dd-9983-b71c0a065501
+
+	measure 'Dólar mayorista nominal' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tc_mayorista" )
+		formatString: #,0.0
+		displayFolder: Series
+		lineageTag: 919e51c7-5f42-4d8e-a085-5641eb277ba4
+
+	measure 'TAMAR real mensual' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tamar_real" )
+		formatString: 0.00\%
+		displayFolder: Series
+		lineageTag: 57a238bd-ffeb-49d2-9086-fac7b95bc936
+
+	measure 'IPC General mensual (ref.)' = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "ipc_general" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 74e8bdd7-b14b-469d-b978-ba0af4a06236
+
+	measure 'TAMAR mensual (TNA/12)' = DIVIDE ( CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tamar" ), 12 )
+		formatString: 0.00\%
+		displayFolder: Series
+		lineageTag: c84b3e9b-3317-4470-b1b7-7cfbf7fb1da5
+
+	measure 'Base monetaria real (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "base_monetaria" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: e2bf3ba6-06b3-49d0-b078-e1e0538d93ea
+
+	measure 'Préstamos privados reales (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "prestamos_privados" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 638619da-15dd-4095-90c3-5dfcc91c0ecb
+
+	measure 'Depósitos a plazo reales (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "plazos_fijos" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: c97058d8-be27-4b09-a835-aff551e28383
+
+	measure 'Dólar mayorista ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "tc_mayorista", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "tc_mayorista", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: e46bb8a3-7d20-4e3a-983c-3603ea2decc3
+
+	measure 'Reservas brutas (USD M)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Últimos datos
+		lineageTag: fa893188-94a6-49e7-bf4d-7f1a5b1a9f66
+
+	measure 'Distancia al techo de la banda' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tc_distancia_techo", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tc_distancia_techo", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: f76656c6-344d-49f2-a111-0a073d0feaeb
+
+	measure 'Dólar mayorista var. interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tc_mayorista", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "tc_mayorista", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 8eec9993-d6f2-4453-932c-941640b368e7
+
+	measure 'Tasa TAMAR (TNA)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tamar", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tamar", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 4bb123d9-bb6a-485f-9ca5-b4ecbb8231f3
+
+	measure 'Tasa real mensual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tamar_real", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tamar_real", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.00\%
+		displayFolder: Últimos datos
+		lineageTag: 7b23edf6-6884-489d-8373-bcc2c712dda9
+
+	measure 'Etiqueta Dólar' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "tc_mayorista", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Mayorista · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 303b24d8-db17-4d5e-b856-7f914ab125b5
+
+	measure 'Etiqueta Reservas' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Reservas · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 19a03186-90d6-4765-9702-d62784005338
+
+	measure Exportaciones = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "exportaciones" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: 7034cf0f-3357-4d68-9857-6733ac100818
+
+	measure Importaciones = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "importaciones" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: 4c736c21-b7f6-4944-a781-777c4f4d37a6
+
+	measure 'Saldo comercial' = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "saldo_comercial" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: 9e0fec3c-1050-4c48-89e2-88224d9df93b
+
+	measure 'Saldo comercial acumulado 12 meses' = CALCULATE ( SUM ( series[suma_12m] ), series[id_indicador] = "saldo_comercial" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: 1a9da359-5daf-458f-8c01-630e1e402be6
+
+	measure 'Resultado primario real' = DIVIDE ( CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "resultado_primario" ), 1000000 )
+		formatString: #,0.00
+		displayFolder: Series
+		lineageTag: 63271041-9b1e-477a-b91a-17b19af12806
+
+	measure 'Resultado financiero real' = DIVIDE ( CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "resultado_financiero" ), 1000000 )
+		formatString: #,0.00
+		displayFolder: Series
+		lineageTag: 754b6e39-1f19-4227-ad9d-dcfbb657391e
+
+	measure 'Recaudación real (var. i.a.)' = CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "recaudacion" )
+		formatString: 0.0\%
+		displayFolder: Series
+		lineageTag: 38e31b9a-f87a-43b0-b951-383734474c03
+
+	measure 'Saldo comercial del año (USD M)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "saldo_comercial", NOT ISBLANK ( series[suma_anio] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[suma_anio] ), series[id_indicador] = "saldo_comercial", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: #,0
+		displayFolder: Últimos datos
+		lineageTag: 49d49c95-e331-4e33-941f-29daec1a4d1a
+
+	measure 'Exportaciones interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "exportaciones", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "exportaciones", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: d4d9e945-fe0e-4b5c-bd4c-1a09cdab488d
+
+	measure 'Importaciones interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "importaciones", NOT ISBLANK ( series[var_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = "importaciones", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 86bfdb08-24c6-44b6-9fa6-d36cf6aecc83
+
+	measure 'Res. financiero 12m ($ billones)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "resultado_financiero", NOT ISBLANK ( series[suma_12m] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[suma_12m] ), series[id_indicador] = "resultado_financiero", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    DIVIDE ( v, 1000000 )
+		formatString: #,0.00
+		displayFolder: Últimos datos
+		lineageTag: 91cac147-1e44-48a5-835b-6621c716172a
+
+	measure 'Res. primario 12m ($ billones)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "resultado_primario", NOT ISBLANK ( series[suma_12m] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[suma_12m] ), series[id_indicador] = "resultado_primario", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    DIVIDE ( v, 1000000 )
+		formatString: #,0.00
+		displayFolder: Últimos datos
+		lineageTag: c48b9841-c99a-4bca-b9a3-5e031ccf455d
+
+	measure 'Recaudación real interanual' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "recaudacion", NOT ISBLANK ( series[var_real_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR v =
+			    CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "recaudacion", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    v
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 3d478f8c-bfbd-4437-959a-d9f19ed9c853
+
+	measure 'Etiqueta Comercio' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "saldo_comercial", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "Comercio exterior · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 37b2ddaf-541e-4237-bc5c-24dc12a6cc61
+
+	measure 'Etiqueta Fiscal' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "resultado_financiero", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "Fiscal · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 2d8b5ef7-55f8-42b8-a5a1-62b4fe4ab50c
+
+	measure 'Etiqueta Recaudación' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "recaudacion", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    "Recaudación · " & FORMAT ( f, "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 053050b4-3637-4215-bf56-d22a07234ae2
+
+	measure 'Oficial mayorista' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "tc_mayorista" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: 0594ee7a-666c-428e-bba2-cbccd2cec018
+
+	measure 'Dólar MEP' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_mep" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: e24a8dbd-cb19-43a1-bc59-363bd81436cd
+
+	measure 'Dólar CCL' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_ccl" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: bf920b83-bf14-4ccb-aa76-a33d7326105b
+
+	measure 'Dólar blue' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_blue" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: 4b1b13b9-1d31-4f0d-8890-7ba7da0378e2
+
+	measure 'Dólar convertibilidad' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_convertibilidad" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: 633e1dda-f9ec-421e-b774-37a0e8fa524d
+
+	measure 'Brecha MEP vs. oficial' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "brecha_mep" )
+		formatString: 0.0\%
+		displayFolder: Dólar
+		lineageTag: 9e09e7de-0255-418d-8ed1-943e33e18587
+
+	measure 'Oficial a pesos de hoy' = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "tc_mayorista" )
+		formatString: #,0
+		displayFolder: Dólar
+		lineageTag: 68613636-8464-4d1b-84bc-5f67cb1ab78b
+
+	measure 'MEP a pesos de hoy' = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "dolar_mep" )
+		formatString: #,0
+		displayFolder: Dólar
+		lineageTag: d01fc7f4-97d1-45b3-9a4f-4283184f64c4
+
+	measure 'Convertibilidad a pesos de hoy' = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "dolar_convertibilidad" )
+		formatString: #,0
+		displayFolder: Dólar
+		lineageTag: 2d4a583c-436c-4aa6-963a-48e188d42ff3
+
+	measure 'MEP ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_mep", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_mep", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: 37c9c59f-faa7-482c-aa1b-c79544f2446f
+
+	measure 'CCL ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_ccl", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_ccl", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: 465a9158-ba6d-4fcb-91c0-70e6d2ef4a2d
+
+	measure 'Blue ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_blue", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_blue", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: c881828e-64ba-45d6-b6e2-17e32bb81875
+
+	measure 'Convertibilidad ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_convertibilidad", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_convertibilidad", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: cd7acf89-9ea5-4547-861e-60b394102b74
+
+	measure 'Brecha MEP hoy' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "brecha_mep", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "brecha_mep", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: 0.0\%
+		displayFolder: Últimos datos
+		lineageTag: 922aa3bb-38b8-4a53-bb27-d51ebffe1175
+
+	measure 'Oficial vs. convertibilidad' = DIVIDE ( [Dólar mayorista ($ por USD)], [Convertibilidad ($ por USD)] ) * 100 - 100
+		formatString: 0.0\%
+		displayFolder: Dólar
+		lineageTag: 5f78aead-f53c-4bab-9c4c-3edb069a7a0e
+
+	measure 'Etiqueta MEP' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_mep", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Mercado · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: b9a93729-707b-4570-86eb-9fb4cd372373
+
+	measure 'Etiqueta Convertibilidad' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_convertibilidad", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Convertibilidad · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: aa128726-0894-4dc2-9906-42fb971a64fc
+
+	measure 'Lectura del dólar' =
+			VAR c = [Convertibilidad ($ por USD)]
+			VAR o = [Dólar mayorista ($ por USD)]
+			VAR m = [MEP ($ por USD)]
+			VAR dif = DIVIDE ( o, c ) - 1
+			RETURN
+			    "Si el BCRA tuviera que respaldar cada peso de la base monetaria con sus reservas netas (estimación), el dólar valdría $ "
+			        & FORMAT ( c, "#,0" ) & ". Hoy el oficial mayorista ($ " & FORMAT ( o, "#,0" ) & ") está "
+			        & FORMAT ( ABS ( dif ), "0%" ) & IF ( dif >= 0, " por encima", " por debajo" )
+			        & " de ese valor y el MEP ($ " & FORMAT ( m, "#,0" ) & ") marca una brecha de "
+			        & FORMAT ( [Brecha MEP hoy] / 100, "0.0%" ) & " con el oficial. "
+			        & IF ( dif >= 0, "Con las reservas actuales, el tipo de cambio cubre con holgura la base monetaria.", "El tipo de cambio quedaría corto frente a la base monetaria." )
+		displayFolder: Dólar
+		lineageTag: ce26080b-a9f5-4189-8ff4-4839f9fced5c
+
+	measure 'Valor provincia' =
+			VAR _ind = SELECTEDVALUE ( prov_indicadores[indicador], "emp_priv" )
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = _ind, REMOVEFILTERS ( provincias ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = _ind, prov_datos[fecha] = _f )
+		formatString: #,0.0
+		displayFolder: Mapa
+		lineageTag: c6c38768-e741-4c0c-b319-a296b6df7745
+
+	measure 'Título del mapa' =
+			VAR _ind = SELECTEDVALUE ( prov_indicadores[indicador], "emp_priv" )
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = _ind, REMOVEFILTERS ( provincias ) )
+			VAR _fr = CALCULATE ( MAX ( prov_indicadores[frecuencia] ), prov_indicadores[indicador] = _ind )
+			RETURN
+			    CALCULATE ( MAX ( prov_indicadores[nombre] ), prov_indicadores[indicador] = _ind ) & " ("
+			        & CALCULATE ( MAX ( prov_indicadores[unidad] ), prov_indicadores[indicador] = _ind ) & ") · dato de "
+			        & IF ( _fr = "Anual", FORMAT ( _f, "yyyy" ), FORMAT ( _f, "mmmm yyyy" ) )
+		displayFolder: Mapa
+		lineageTag: 92993361-2729-4a90-8632-29485cce1001
+
+	measure 'Total país (mapa)' =
+			VAR _u = SELECTEDVALUE ( prov_indicadores[unidad], "miles de personas" )
+			VAR _tot = SUMX ( ALL ( provincias[provincia] ), [Valor provincia] )
+			RETURN
+			    IF ( _u = "%", "No aplica (es una variación)", FORMAT ( _tot, "#,0" ) & " " & _u )
+		displayFolder: Mapa
+		lineageTag: 80a737a0-cee9-4d32-a9de-81362a495ba5
+
+	measure 'Provincia líder' =
+			VAR _t = ADDCOLUMNS ( ALL ( provincias[provincia] ), "@v", [Valor provincia] )
+			VAR _top = TOPN ( 1, FILTER ( _t, NOT ISBLANK ( [@v] ) ), [@v], DESC )
+			RETURN
+			    MAXX ( _top, provincias[provincia] ) & ": " & FORMAT ( MAXX ( _top, [@v] ), "#,0.0" )
+		displayFolder: Mapa
+		lineageTag: 4987cafe-92b0-4e30-b9bf-3ad30b8f405e
+
+	measure 'Mapa de Argentina' =
+			VAR _ind = SELECTEDVALUE ( prov_indicadores[indicador], "emp_priv" )
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = _ind, REMOVEFILTERS ( provincias ) )
+			VAR _hayFiltro = ISFILTERED ( provincias[provincia] ) || ISFILTERED ( provincias[region] )
+			VAR _sel = VALUES ( provincias[prov_id] )
+			VAR _t = ADDCOLUMNS ( ALL ( provincias ), "@v", CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = _ind, prov_datos[fecha] = _f ) )
+			VAR _conDato = FILTER ( _t, NOT ISBLANK ( [@v] ) )
+			VAR _n = COUNTROWS ( _conDato )
+			VAR _t2 = ADDCOLUMNS ( _t,
+			    "@clase", IF ( ISBLANK ( [@v] ), 0, INT ( DIVIDE ( RANKX ( _conDato, [@v], , ASC, Skip ) - 1, _n ) * 5 ) + 1 ),
+			    "@sel", IF ( _hayFiltro && provincias[prov_id] IN _sel, 1, 0 ) )
+			VAR _t3 = ADDCOLUMNS ( _t2, "@color", SWITCH ( [@clase], 1, "rgb(236,234,250)", 2, "rgb(197,191,240)", 3, "rgb(148,136,221)", 4, "rgb(95,85,190)", 5, "rgb(47,44,122)", "rgb(225,225,225)" ) )
+			VAR _paths = CONCATENATEX ( _t3,
+			    "<path d='" & provincias[svg_path] & "' fill='" & [@color] & "' stroke='" & IF ( [@sel] = 1, "rgb(246,180,14)", "white" )
+			        & "' stroke-width='" & IF ( [@sel] = 1, "2.5", "0.6" ) & "'/>", "", [@sel], ASC )
+			VAR _caba = MAXX ( FILTER ( _t3, provincias[prov_id] = "caba" ), "<circle cx='" & provincias[cx] & "' cy='" & provincias[cy] & "' r='4' fill='" & [@color] & "' stroke='rgb(47,44,122)' stroke-width='0.8'/>" )
+			VAR _ley = "<g font-family='Arial' font-size='9' fill='rgb(47,44,122)'><text x='196' y='470'>Menor</text>"
+			    & "<rect x='196' y='476' width='16' height='10' fill='rgb(236,234,250)' stroke='rgb(190,190,190)' stroke-width='0.4'/>"
+			    & "<rect x='214' y='476' width='16' height='10' fill='rgb(197,191,240)'/><rect x='232' y='476' width='16' height='10' fill='rgb(148,136,221)'/>"
+			    & "<rect x='250' y='476' width='16' height='10' fill='rgb(95,85,190)'/><rect x='268' y='476' width='16' height='10' fill='rgb(47,44,122)'/>"
+			    & "<text x='262' y='500'>Mayor</text></g>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 602'>" & _paths & _caba & _ley & "</svg>"
+		displayFolder: Mapa
+		lineageTag: 4acda7d5-1448-4ab6-8980-c6dfd00f8293
+		dataCategory: ImageUrl
+
+	measure Valor = IF ( HASONEVALUE ( indicadores[id_indicador] ), SUM ( series[valor] ) )
+		formatString: #,0.0
+		displayFolder: Explorador
+		lineageTag: f068ff60-0029-452a-8acb-5b841369a656
+
+	measure 'Variación mensual' = IF ( HASONEVALUE ( indicadores[id_indicador] ), SUM ( series[var_mensual] ) )
+		formatString: #,0.0
+		displayFolder: Explorador
+		lineageTag: 033344fa-7015-4a2b-8c93-6ba7836ff6c1
+
+	measure 'Variación interanual' = IF ( HASONEVALUE ( indicadores[id_indicador] ), SUM ( series[var_interanual] ) )
+		formatString: #,0.0
+		displayFolder: Explorador
+		lineageTag: 297d7a7d-d4a7-4150-95dc-4e2539f54825
+
+	measure 'Valor real' = IF ( HASONEVALUE ( indicadores[id_indicador] ), SUM ( series[valor_real] ) )
+		formatString: #,0.0
+		displayFolder: Explorador
+		lineageTag: fdef1d72-7617-488d-a577-85f8bdcf9f54
+
+	measure 'Último valor' =
+			IF (
+			    HASONEVALUE ( indicadores[id_indicador] ),
+			    VAR fin = [Fin del período]
+			    VAR f = CALCULATE ( MAX ( series[fecha] ), NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			    RETURN CALCULATE ( SUM ( series[valor] ), series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			)
+		formatString: #,0.0
+		displayFolder: Explorador
+		lineageTag: 43c6a08e-566a-4c0b-8855-9a0af3700040
+
+	measure 'Etiqueta Explorador' =
+			IF (
+			    HASONEVALUE ( indicadores[id_indicador] ),
+			    SELECTEDVALUE ( indicadores[nombre] ) & " (" & SELECTEDVALUE ( indicadores[unidad] ) & ") · fuente: " & SELECTEDVALUE ( indicadores[fuente] ),
+			    "Elegí un indicador en el panel de la izquierda"
+			)
+		displayFolder: Explorador
+		lineageTag: b29c9abb-dfb1-4c59-a09c-a5e5f643967a
+
+	measure 'Última actualización' = "Actualizado: " & MAX ( actualizacion[ultima_actualizacion] )
+		displayFolder: Etiquetas
+		lineageTag: a2edd984-a16c-4de3-abe4-00f8139d7bd4
+
+	measure 'Semáforo Precios' =
+			VAR r = FILTER ( resumen, resumen[bloque] = "Precios" )
+			RETURN
+			    "🟢 " & SUMX ( r, resumen[verdes] ) & "   🟡 " & SUMX ( r, resumen[amarillos] ) & "   🔴 " & SUMX ( r, resumen[rojos] )
+		displayFolder: Etiquetas
+		lineageTag: 051c788c-5ee6-4a0e-bbb5-33841d86d9fc
+
+	measure 'Semáforo Actividad y empleo' =
+			VAR r = FILTER ( resumen, resumen[bloque] = "Actividad y empleo" )
+			RETURN
+			    "🟢 " & SUMX ( r, resumen[verdes] ) & "   🟡 " & SUMX ( r, resumen[amarillos] ) & "   🔴 " & SUMX ( r, resumen[rojos] )
+		displayFolder: Etiquetas
+		lineageTag: 3588b86e-476c-4d04-8324-9b163ac5de4f
+
+	measure 'Semáforo Cambiario y monetario' =
+			VAR r = FILTER ( resumen, resumen[bloque] = "Cambiario y monetario" )
+			RETURN
+			    "🟢 " & SUMX ( r, resumen[verdes] ) & "   🟡 " & SUMX ( r, resumen[amarillos] ) & "   🔴 " & SUMX ( r, resumen[rojos] )
+		displayFolder: Etiquetas
+		lineageTag: 7c070cba-3a8a-4efe-be2a-621589d4bbe5
+
+	measure 'Semáforo Externo y fiscal' =
+			VAR r = FILTER ( resumen, resumen[bloque] = "Externo y fiscal" )
+			RETURN
+			    "🟢 " & SUMX ( r, resumen[verdes] ) & "   🟡 " & SUMX ( r, resumen[amarillos] ) & "   🔴 " & SUMX ( r, resumen[rojos] )
+		displayFolder: Etiquetas
+		lineageTag: 2e4f1ea2-a8a2-46e7-b582-60047d64d5be
+
+	measure 'Color EMAE mensual' = VAR v = [EMAE mensual desest.] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: fb5e93ca-e693-4420-9d90-c0d0f5f04737
+
+	measure 'Color EMAE i.a.' = VAR v = [EMAE interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 67cf38d8-87c4-4f7e-8a1e-c9cfc2f77b63
+
+	measure 'Color PIB i.a.' = VAR v = [PIB real interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 773a7d0b-ef62-40fb-8139-47b1dbd39831
+
+	measure 'Color salario real' = VAR v = [Salario real interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 23301391-2d92-4aea-ad30-3ac9711e606f
+
+	measure 'Color exportaciones' = VAR v = [Exportaciones interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 1296261a-3f10-4400-8c9f-a9513283bbf7
+
+	measure 'Color saldo comercial' = VAR v = [Saldo comercial del año (USD M)] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 77fba3eb-cf81-44bb-b36e-82b6a6afed73
+
+	measure 'Color res. primario' = VAR v = [Res. primario 12m ($ billones)] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 83065c87-ccb7-49d0-98bd-eb572ce2318d
+
+	measure 'Color res. financiero' = VAR v = [Res. financiero 12m ($ billones)] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: d61633fb-bcd7-4506-a657-59b33691f7b7
+
+	measure 'Color recaudación' = VAR v = [Recaudación real interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 803f1dc5-05bd-47c1-beaf-846bf2f6d440
+
+	measure 'Color tasa real' = VAR v = [Tasa real mensual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: ea171e9a-430e-416f-b875-4a06e04c103f
+
+	measure 'Riesgo país (pb)' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "riesgo_pais" )
+		formatString: #,0
+		displayFolder: Riesgo y alertas
+		lineageTag: 44a8e063-3b39-4b68-bce7-a9257965b2f4
+
+	measure 'Riesgo país último (pb)' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "riesgo_pais", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "riesgo_pais", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Riesgo y alertas
+		lineageTag: 8ddaf5e9-1072-45e4-a1a1-79bc52cee278
+
+	measure 'Etiqueta Riesgo país' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "riesgo_pais", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN IF ( ISBLANK ( f ), "Riesgo país · sin datos aún", "Riesgo país (EMBI) · " & FORMAT ( [Riesgo país último (pb)], "#,0" ) & " pb al " & FORMAT ( f, "dd/mm/yyyy" ) )
+		displayFolder: Riesgo y alertas
+		lineageTag: c826f2a9-1b42-4caf-8590-3308ef826b19
+
+	measure 'Series atrasadas' = COUNTROWS ( FILTER ( ALL ( cobertura ), CONTAINSSTRING ( cobertura[alerta], "atrasada" ) ) ) + 0
+		formatString: 0
+		displayFolder: Riesgo y alertas
+		lineageTag: fee625d7-f0fb-4a4c-b9ea-3dcb35ef3785
+
+	measure 'Aviso fuentes' = VAR n = [Series atrasadas] RETURN IF ( n > 0, "⚠ " & n & IF ( n = 1, " serie con fuente atrasada", " series con fuente atrasada" ) & " · ver Datos y fuentes", "✓ Todas las fuentes al día" )
+		displayFolder: Riesgo y alertas
+		lineageTag: 4ca37c34-4743-495c-bee2-07d5b127364f
+
+	measure 'Color aviso fuentes' = IF ( [Series atrasadas] > 0, "#C62828", "#2E7D33" )
+		displayFolder: Colores
+		lineageTag: 69f14201-2720-400e-a23f-5b239974efcd
+
+	measure 'Reservas netas (diario)' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas_netas" )
+		formatString: #,0
+		displayFolder: Series
+		lineageTag: 8da0fc50-e4c2-4426-9e36-bdcdec9e4f65
+
+	measure 'Reservas netas (USD M)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas_netas", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas_netas", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Últimos datos
+		lineageTag: 93dec01c-490b-46ff-bfbf-9b765dbdf9e1
+
+	measure 'Base monetaria (diario)' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "base_monetaria" )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 85c6a69b-4e8f-54df-bfd3-45ba60b97f72
+
+	measure 'Swap con China (USD M)' = 18000
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: d9b5a247-e04e-5a3e-8b44-6da952b03071
+
+	measure 'Deuda de corto plazo (USD M)' = 6000
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: a401e445-4ff4-5fc4-bec6-f0a356d58cde
+
+	measure 'Piso de netas para calcular (USD M)' = 5000
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 01e42ae3-438c-5b04-b81b-d0222fe2d003
+
+	measure 'Reservas netas sin deuda corta (diario)' = VAR n = [Reservas netas (diario)] RETURN IF ( NOT ISBLANK ( n ), n + [Deuda de corto plazo (USD M)] )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 3d3ec1bb-bc68-58e5-9d99-1b2ff340c0c3
+
+	measure 'Conv. sobre brutas (diario)' = DIVIDE ( [Base monetaria (diario)], [Reservas brutas (diario)] )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 15673ec3-98c5-5378-86a6-79193cd2211c
+
+	measure 'Conv. sobre netas sin deuda corta (diario)' = VAR n = [Reservas netas sin deuda corta (diario)] RETURN IF ( n >= [Piso de netas para calcular (USD M)], DIVIDE ( [Base monetaria (diario)], n ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 4091d7b3-a20c-5797-8005-1aec5d4ef282
+
+	measure 'Conv. sobre netas estrictas (diario)' = VAR n = [Reservas netas (diario)] RETURN IF ( n >= [Piso de netas para calcular (USD M)], DIVIDE ( [Base monetaria (diario)], n ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: cb3f5a7f-e8f3-51ca-b7a4-e50ac91cb475
+
+	measure 'Fecha de los escalones' =
+			VAR fin = [Fin del período]
+			VAR f_base = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "base_monetaria", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			VAR f_netas = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas_netas", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    IF ( NOT ISBLANK ( f_base ) && NOT ISBLANK ( f_netas ), MIN ( f_base, f_netas ) )
+		formatString: dd/mm/yyyy
+		displayFolder: Convertibilidad
+		lineageTag: c889f300-e2e2-5af7-be47-dc5e121d37e5
+
+	measure 'Base monetaria de los escalones ($ M)' =
+			VAR f = [Fecha de los escalones]
+			VAR fx = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "base_monetaria", series_diarias[fecha] <= f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "base_monetaria", series_diarias[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 726cffe1-4eb6-5291-9a7d-ab36f1792802
+
+	measure 'Reservas brutas de los escalones (USD M)' =
+			VAR f = [Fecha de los escalones]
+			VAR fx = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas", series_diarias[fecha] <= f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas", series_diarias[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 41b6e3fc-3e09-5c44-ba13-50587636c768
+
+	measure 'Reservas netas estrictas de los escalones (USD M)' =
+			VAR f = [Fecha de los escalones]
+			VAR fx = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "reservas_netas", series_diarias[fecha] <= f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "reservas_netas", series_diarias[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 6de58ce8-8a1c-55dd-86d8-8fde2402392d
+
+	measure 'Reservas netas sin deuda corta de los escalones (USD M)' = VAR n = [Reservas netas estrictas de los escalones (USD M)] RETURN IF ( NOT ISBLANK ( n ), n + [Deuda de corto plazo (USD M)] )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 643fb684-7bf6-5b61-9b4f-4676544cb391
+
+	measure 'Encajes estimados (USD M)' = [Reservas brutas de los escalones (USD M)] - [Reservas netas sin deuda corta de los escalones (USD M)] - [Swap con China (USD M)]
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 98cee3b3-90d9-5ca5-aac1-a9d4e184107d
+
+	measure 'Base monetaria ($ billones)' = DIVIDE ( [Base monetaria de los escalones ($ M)], 1000000 )
+		formatString: #,0.0
+		displayFolder: Convertibilidad
+		lineageTag: 272e27ba-c8a3-55ed-a01b-fda5f6da5d5e
+
+	measure 'Escalón 1 sobre brutas ($ por USD)' = DIVIDE ( [Base monetaria de los escalones ($ M)], [Reservas brutas de los escalones (USD M)] )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: fdc75ac7-bb90-59ee-86fd-d55064058db8
+
+	measure 'Escalón 2 netas sin deuda corta ($ por USD)' =
+			VAR n = [Reservas netas sin deuda corta de los escalones (USD M)]
+			RETURN
+			    IF ( n >= [Piso de netas para calcular (USD M)], DIVIDE ( [Base monetaria de los escalones ($ M)], n ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: c1752a58-afd1-5158-9f86-3ee07bda3263
+
+	measure 'Escalón 3 netas estrictas ($ por USD)' =
+			VAR n = [Reservas netas estrictas de los escalones (USD M)]
+			RETURN
+			    IF ( n >= [Piso de netas para calcular (USD M)], DIVIDE ( [Base monetaria de los escalones ($ M)], n ) )
+		formatString: #,0
+		displayFolder: Convertibilidad
+		lineageTag: 67393236-0504-58a3-b157-bcfd5d024cc5
+
+	measure 'Oficial vs. escalón 2' =
+			VAR e2 = [Escalón 2 netas sin deuda corta ($ por USD)]
+			RETURN
+			    IF ( NOT ISBLANK ( e2 ), ( DIVIDE ( [Dólar mayorista ($ por USD)], e2 ) - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Convertibilidad
+		lineageTag: 95256026-450f-585d-8055-368c3d7c1212
+
+	measure 'Etiqueta Escalones' = "Base y reservas · " & FORMAT ( [Fecha de los escalones], "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: f10fc5a8-367c-517d-94d1-08dba0635366
+
+	measure 'Lectura de la convertibilidad' =
+			VAR e1 = [Escalón 1 sobre brutas ($ por USD)]
+			VAR e2 = [Escalón 2 netas sin deuda corta ($ por USD)]
+			VAR e3 = [Escalón 3 netas estrictas ($ por USD)]
+			VAR ofi = [Dólar mayorista ($ por USD)]
+			VAR cubre = IF ( ofi >= e1, 1, 0 ) + IF ( NOT ISBLANK ( e2 ) && ofi >= e2, 1, 0 ) + IF ( NOT ISBLANK ( e3 ) && ofi >= e3, 1, 0 )
+			VAR falta = SWITCH ( cubre, 0, 1 - DIVIDE ( ofi, e1 ), 1, 1 - DIVIDE ( ofi, e2 ), 2, 1 - DIVIDE ( ofi, e3 ), 0 )
+			RETURN
+			    "Con una base monetaria de $ " & FORMAT ( [Base monetaria ($ billones)], "0.0" )
+			        & " billones, el dólar que respalda cada peso depende de qué reservas se cuenten: $ " & FORMAT ( e1, "#,0" )
+			        & " con las brutas; $ " & FORMAT ( e2, "#,0" ) & " si se restan los encajes y el swap con China; y "
+			        & IF ( ISBLANK ( e3 ), "sin dato con las netas estrictas (quedan por debajo del mínimo para calcularlo)", "$ " & FORMAT ( e3, "#,0" ) & " si además se resta la deuda de corto plazo" )
+			        & ". El oficial mayorista ($ " & FORMAT ( ofi, "#,0" ) & ") "
+			        & SWITCH (
+			            cubre,
+			            3, "cubre los tres escalones.",
+			            2, "cubre los escalones 1 y 2 y queda " & FORMAT ( falta, "0%" ) & " por debajo del 3.",
+			            1, "cubre solo el escalón 1 (reservas brutas) y queda " & FORMAT ( falta, "0%" ) & " por debajo del 2.",
+			            "no cubre ningún escalón: queda " & FORMAT ( falta, "0%" ) & " por debajo del 1."
+			        )
+			        & " Los pasivos que se restan (swap USD " & FORMAT ( [Swap con China (USD M)], "#,0" ) & " M y deuda corta USD "
+			        & FORMAT ( [Deuda de corto plazo (USD M)], "#,0" ) & " M) son valores fijos de referencia."
+		displayFolder: Convertibilidad
+		lineageTag: 5800e8d0-bb8a-563e-9311-abef5ce042ef
+
+	measure 'SVG escalones' =
+			VAR e1 = [Escalón 1 sobre brutas ($ por USD)]
+			VAR e2 = [Escalón 2 netas sin deuda corta ($ por USD)]
+			VAR e3 = [Escalón 3 netas estrictas ($ por USD)]
+			VAR ofi = [Dólar mayorista ($ por USD)]
+			VAR mep = [MEP ($ por USD)]
+			VAR tope = MAXX ( { e1, e2, e3, ofi, mep }, [Value] )
+			VAR t =
+			    {
+			        ( 1, "Escalón 1", "sobre reservas brutas", "USD " & FORMAT ( [Reservas brutas de los escalones (USD M)], "#,0" ) & " M", e1, "rgb(70,67,168)" ),
+			        ( 2, "Escalón 2", "netas sin deuda corta", "USD " & FORMAT ( [Reservas netas sin deuda corta de los escalones (USD M)], "#,0" ) & " M", e2, "rgb(70,67,168)" ),
+			        ( 3, "Escalón 3", "netas estrictas", "USD " & FORMAT ( [Reservas netas estrictas de los escalones (USD M)], "#,0" ) & " M", e3, "rgb(70,67,168)" ),
+			        ( 4, "Oficial", "mayorista", "mercado", ofi, "rgb(107,111,138)" ),
+			        ( 5, "MEP", "bolsa", "mercado", mep, "rgb(107,111,138)" )
+			    }
+			VAR barras =
+			    CONCATENATEX (
+			        t,
+			        VAR x = IF ( [Value1] <= 3, 28 + ( [Value1] - 1 ) * 118, 420 + ( [Value1] - 4 ) * 104 )
+			        VAR h = IF ( ISBLANK ( [Value5] ), 0, ROUND ( DIVIDE ( [Value5], tope ) * 150, 0 ) )
+			        VAR y = 190 - h
+			        RETURN
+			            "<rect x='" & x & "' y='" & y & "' width='84' height='" & h & "' rx='4' fill='" & [Value6] & "'/>"
+			                & "<text x='" & ( x + 42 ) & "' y='" & ( y - 8 ) & "' text-anchor='middle' font-size='17' font-weight='bold' fill='rgb(27,31,59)'>"
+			                & IF ( ISBLANK ( [Value5] ), "s/d", "$ " & FORMAT ( [Value5], "#,0" ) ) & "</text>"
+			                & "<text x='" & ( x + 42 ) & "' y='208' text-anchor='middle' font-size='12' font-weight='bold' fill='rgb(36,44,79)'>" & [Value2] & "</text>"
+			                & "<text x='" & ( x + 42 ) & "' y='223' text-anchor='middle' font-size='10.5' fill='rgb(107,111,138)'>" & [Value3] & "</text>"
+			                & "<text x='" & ( x + 42 ) & "' y='237' text-anchor='middle' font-size='10.5' fill='rgb(107,111,138)'>" & [Value4] & "</text>",
+			        ""
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 245'><g font-family='Arial'>"
+			        & "<line x1='16' y1='190' x2='604' y2='190' stroke='rgb(222,219,240)' stroke-width='1'/>"
+			        & barras & "</g></svg>"
+		displayFolder: SVG
+		lineageTag: a4448a5c-b5cb-596e-8aa0-47733600f6e7
+		dataCategory: ImageUrl
+
+	measure 'SVG de brutas a netas' =
+			VAR brutas = [Reservas brutas de los escalones (USD M)]
+			VAR netas3 = [Reservas netas estrictas de los escalones (USD M)]
+			VAR deuda = [Deuda de corto plazo (USD M)]
+			VAR swap = [Swap con China (USD M)]
+			VAR netas2 = netas3 + deuda
+			VAR encajes = brutas - netas2 - swap
+			VAR t =
+			    {
+			        ( 1, "Brutas", "", brutas, 0, brutas, "rgb(70,67,168)" ),
+			        ( 2, "Encajes", "en USD", brutas, brutas - encajes, - encajes, "rgb(169,155,234)" ),
+			        ( 3, "Swap", "con China", netas2 + swap, netas2, - swap, "rgb(169,155,234)" ),
+			        ( 4, "Netas", "sin deuda corta", netas2, 0, netas2, "rgb(70,67,168)" ),
+			        ( 5, "Deuda", "de corto plazo", netas2, netas3, - deuda, "rgb(169,155,234)" ),
+			        ( 6, "Netas", "estrictas", netas3, 0, netas3, "rgb(70,67,168)" )
+			    }
+			VAR barras =
+			    CONCATENATEX (
+			        t,
+			        VAR x = 22 + ( [Value1] - 1 ) * 100
+			        VAR ya = 140 - ROUND ( DIVIDE ( MAX ( [Value4], 0 ), brutas ) * 105, 0 )
+			        VAR yb = 140 - ROUND ( DIVIDE ( MAX ( [Value5], 0 ), brutas ) * 105, 0 )
+			        VAR h = MAX ( yb - ya, 1 )
+			        RETURN
+			            "<rect x='" & x & "' y='" & ya & "' width='76' height='" & h & "' rx='3' fill='" & [Value7] & "'/>"
+			                & "<text x='" & ( x + 38 ) & "' y='" & ( ya - 6 ) & "' text-anchor='middle' font-size='13' font-weight='bold' fill='rgb(27,31,59)'>"
+			                & FORMAT ( [Value6], "#,0;-#,0;0" ) & "</text>"
+			                & "<text x='" & ( x + 38 ) & "' y='157' text-anchor='middle' font-size='11.5' font-weight='bold' fill='rgb(36,44,79)'>" & [Value2] & "</text>"
+			                & "<text x='" & ( x + 38 ) & "' y='171' text-anchor='middle' font-size='10.5' fill='rgb(107,111,138)'>" & [Value3] & "</text>",
+			        ""
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 180'><g font-family='Arial'>"
+			        & "<line x1='12' y1='140' x2='608' y2='140' stroke='rgb(222,219,240)' stroke-width='1'/>"
+			        & barras & "</g></svg>"
+		displayFolder: SVG
+		lineageTag: c465edd6-6ca5-599a-9b9b-cf351432cc91
+		dataCategory: ImageUrl
+
+	measure 'Diario último' =
+			IF (
+			    HASONEVALUE ( indicadores[id_indicador] ),
+			    VAR fin = [Fin del período]
+			    VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[fecha] <= fin, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			    RETURN
+			        CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			)
+		formatString: #,0.0
+		displayFolder: Pulso
+		lineageTag: 989ea913-f209-5e51-9cc3-222f34e77807
+
+	measure 'Diario hace 7 días' =
+			IF (
+			    HASONEVALUE ( indicadores[id_indicador] ),
+			    VAR fin = [Fin del período]
+			    VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[fecha] <= fin, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			    VAR fa = CALCULATE ( MAX ( series_diarias[fecha] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= f - 7 )
+			    RETURN
+			        CALCULATE ( SUM ( series_diarias[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] = fa )
+			)
+		formatString: #,0.0
+		displayFolder: Pulso
+		lineageTag: 8ffca4a3-351c-57c6-b67b-36ef30dc442f
+
+	measure 'Diario hace 30 días' =
+			IF (
+			    HASONEVALUE ( indicadores[id_indicador] ),
+			    VAR fin = [Fin del período]
+			    VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[fecha] <= fin, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			    VAR fa = CALCULATE ( MAX ( series_diarias[fecha] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= f - 30 )
+			    RETURN
+			        CALCULATE ( SUM ( series_diarias[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] = fa )
+			)
+		formatString: #,0.0
+		displayFolder: Pulso
+		lineageTag: 6d3087d3-418b-5ddf-a892-705f2965ac34
+
+	measure 'Var. semanal (%)' =
+			VAR a = [Diario último]
+			VAR b = [Diario hace 7 días]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ) && b <> 0, ( DIVIDE ( a, b ) - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Pulso
+		lineageTag: 278cc5dc-6f6d-5bb7-bba7-ba667763ee85
+
+	measure 'Var. 30 días (%)' =
+			VAR a = [Diario último]
+			VAR b = [Diario hace 30 días]
+			RETURN
+			    IF ( NOT ISBLANK ( a ) && NOT ISBLANK ( b ) && b <> 0, ( DIVIDE ( a, b ) - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Pulso
+		lineageTag: 797486a5-b2b7-5626-a3a2-32e0cc56817c
+
+	measure 'Etiqueta Pulso' =
+			VAR fin = [Fin del período]
+			VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "tc_mayorista", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    "Semana al " & FORMAT ( f, "dd/mm/yyyy" ) & " · variación frente a 7 días antes"
+		displayFolder: Etiquetas
+		lineageTag: 923668c3-b105-5288-8089-8e2b0d868a12
+
+	measure 'Qué cambió esta semana' =
+			VAR ids = { "tc_mayorista", "dolar_mep", "dolar_ccl", "dolar_blue", "reservas", "reservas_netas", "riesgo_pais" }
+			VAR t0 = FILTER ( ALL ( indicadores[id_indicador], indicadores[polaridad] ), indicadores[id_indicador] IN ids )
+			VAR t1 = ADDCOLUMNS ( t0, "@v", [Var. semanal (%)], "@u", [Diario último] )
+			VAR t2 = FILTER ( t1, NOT ISBLANK ( [@v] ) )
+			VAR m1 = TOPN ( 1, t2, ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i1 = MAXX ( m1, indicadores[id_indicador] )
+			VAR m2 = TOPN ( 1, FILTER ( t2, indicadores[id_indicador] <> i1 ), ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i2 = MAXX ( m2, indicadores[id_indicador] )
+			VAR m3 = TOPN ( 1, FILTER ( t2, indicadores[id_indicador] <> i1 && indicadores[id_indicador] <> i2 ), ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i3 = MAXX ( m3, indicadores[id_indicador] )
+			VAR t3 =
+			    ADDCOLUMNS (
+			        FILTER ( t2, indicadores[id_indicador] IN { i1, i2, i3 } ),
+			        "@pos", SWITCH ( indicadores[id_indicador], i1, 0, i2, 1, 2 ),
+			        "@nombre",
+			            SWITCH (
+			                indicadores[id_indicador],
+			                "tc_mayorista", "Dólar oficial",
+			                "dolar_mep", "Dólar MEP",
+			                "dolar_ccl", "Dólar CCL",
+			                "dolar_blue", "Dólar blue",
+			                "reservas", "Reservas brutas",
+			                "reservas_netas", "Reservas netas",
+			                "riesgo_pais", "Riesgo país",
+			                "base_monetaria", "Base monetaria",
+			                indicadores[id_indicador]
+			            ),
+			        "@valor",
+			            SWITCH (
+			                TRUE (),
+			                indicadores[id_indicador] IN { "reservas", "reservas_netas" }, "USD " & FORMAT ( [@u], "#,0" ) & " M",
+			                indicadores[id_indicador] = "riesgo_pais", FORMAT ( [@u], "#,0" ) & " pb",
+			                indicadores[id_indicador] = "base_monetaria", "$ " & FORMAT ( [@u] / 1000000, "0.0" ) & " B",
+			                "$ " & FORMAT ( [@u], "#,0" )
+			            )
+			    )
+			RETURN
+			    IF (
+			        ISEMPTY ( t3 ),
+			        "Sin datos diarios en el período elegido.",
+			        "Los movimientos más grandes de los últimos 7 días: "
+			            & CONCATENATEX ( t3, [@nombre] & " " & FORMAT ( [@v], "+0.0;-0.0;0.0" ) & "% (" & [@valor] & ")", "; ", [@pos], ASC ) & "."
+			    )
+		displayFolder: Pulso
+		lineageTag: 0fc9ba81-9ff4-5f9e-99ac-7679616b6075
+
+	measure 'SVG movimientos de la semana' =
+			VAR ids = { "tc_mayorista", "dolar_mep", "dolar_ccl", "dolar_blue", "reservas", "reservas_netas", "riesgo_pais" }
+			VAR t0 = FILTER ( ALL ( indicadores[id_indicador], indicadores[polaridad] ), indicadores[id_indicador] IN ids )
+			VAR t1 = ADDCOLUMNS ( t0, "@v", [Var. semanal (%)], "@u", [Diario último] )
+			VAR t2 = FILTER ( t1, NOT ISBLANK ( [@v] ) )
+			VAR m1 = TOPN ( 1, t2, ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i1 = MAXX ( m1, indicadores[id_indicador] )
+			VAR m2 = TOPN ( 1, FILTER ( t2, indicadores[id_indicador] <> i1 ), ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i2 = MAXX ( m2, indicadores[id_indicador] )
+			VAR m3 = TOPN ( 1, FILTER ( t2, indicadores[id_indicador] <> i1 && indicadores[id_indicador] <> i2 ), ABS ( [@v] ), DESC, indicadores[id_indicador], ASC )
+			VAR i3 = MAXX ( m3, indicadores[id_indicador] )
+			VAR t3 =
+			    ADDCOLUMNS (
+			        FILTER ( t2, indicadores[id_indicador] IN { i1, i2, i3 } ),
+			        "@pos", SWITCH ( indicadores[id_indicador], i1, 0, i2, 1, 2 ),
+			        "@nombre",
+			            SWITCH (
+			                indicadores[id_indicador],
+			                "tc_mayorista", "Dólar oficial",
+			                "dolar_mep", "Dólar MEP",
+			                "dolar_ccl", "Dólar CCL",
+			                "dolar_blue", "Dólar blue",
+			                "reservas", "Reservas brutas",
+			                "reservas_netas", "Reservas netas",
+			                "riesgo_pais", "Riesgo país",
+			                "base_monetaria", "Base monetaria",
+			                indicadores[id_indicador]
+			            ),
+			        "@valor",
+			            SWITCH (
+			                TRUE (),
+			                indicadores[id_indicador] IN { "reservas", "reservas_netas" }, "USD " & FORMAT ( [@u], "#,0" ) & " M",
+			                indicadores[id_indicador] = "riesgo_pais", FORMAT ( [@u], "#,0" ) & " pb",
+			                indicadores[id_indicador] = "base_monetaria", "$ " & FORMAT ( [@u] / 1000000, "0.0" ) & " B",
+			                "$ " & FORMAT ( [@u], "#,0" )
+			            )
+			    )
+			VAR fichas =
+			    CONCATENATEX (
+			        t3,
+			        VAR x = [@pos] * 272
+			        VAR signo = [@v] * indicadores[polaridad]
+			        VAR col = SWITCH ( TRUE (), signo > 0, "rgb(46,125,51)", signo < 0, "rgb(198,40,40)", "rgb(27,31,59)" )
+			        VAR tri =
+			            IF (
+			                [@v] >= 0,
+			                ( x + 18 ) & ",102 " & ( x + 32 ) & ",102 " & ( x + 25 ) & ",90",
+			                ( x + 18 ) & ",90 " & ( x + 32 ) & ",90 " & ( x + 25 ) & ",102"
+			            )
+			        RETURN
+			            "<rect x='" & ( x + 1 ) & "' y='1' width='254' height='116' rx='10' fill='rgb(246,245,252)' stroke='rgb(222,219,240)'/>"
+			                & "<text x='" & ( x + 18 ) & "' y='30' font-size='14' font-weight='bold' fill='rgb(95,82,201)'>" & [@nombre] & "</text>"
+			                & "<text x='" & ( x + 18 ) & "' y='70' font-size='28' font-weight='bold' fill='rgb(27,31,59)'>" & [@valor] & "</text>"
+			                & "<polygon points='" & tri & "' fill='" & col & "'/>"
+			                & "<text x='" & ( x + 40 ) & "' y='102' font-size='14' font-weight='bold' fill='" & col & "'>"
+			                & FORMAT ( [@v], "+0.0;-0.0;0.0" ) & "%25 en 7 días</text>",
+			        ""
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 118'><g font-family='Arial'>" & fichas & "</g></svg>"
+		displayFolder: SVG
+		lineageTag: 77e2485b-013b-58d7-bae9-28aa8bcf94cd
+		dataCategory: ImageUrl
+
+	measure 'SVG velocímetro de la banda' =
+			VAR fin = [Fin del período]
+			VAR tc = [Dólar mayorista ($ por USD)]
+			VAR ft = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "banda_superior", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			VAR techo = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "banda_superior", series_diarias[fecha] = ft, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			VAR fp = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "banda_inferior", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			VAR piso = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "banda_inferior", series_diarias[fecha] = fp, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			VAR p = MAX ( 0, MIN ( 1, DIVIDE ( tc - piso, techo - piso ) ) )
+			VAR ang = PI () * ( 1 - p )
+			VAR ax = ROUND ( 215 + 140 * COS ( ang ), 0 )
+			VAR ay = ROUND ( 180 - 140 * SIN ( ang ), 0 )
+			VAR nx = ROUND ( 215 + 112 * COS ( ang ), 0 )
+			VAR ny = ROUND ( 180 - 112 * SIN ( ang ), 0 )
+			VAR dist = ( DIVIDE ( techo, tc ) - 1 ) * 100
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='22 16 386 226'><g font-family='Arial'>"
+			        & "<path d='M 75 180 A 140 140 0 0 1 355 180' fill='none' stroke='rgb(228,224,250)' stroke-width='24' stroke-linecap='round'/>"
+			        & "<path d='M 75 180 A 140 140 0 0 1 " & ax & " " & ay & "' fill='none' stroke='rgb(70,67,168)' stroke-width='24' stroke-linecap='round'/>"
+			        & "<line x1='215' y1='180' x2='" & nx & "' y2='" & ny & "' stroke='rgb(27,31,59)' stroke-width='4' stroke-linecap='round'/>"
+			        & "<circle cx='215' cy='180' r='8' fill='rgb(27,31,59)'/>"
+			        & "<text x='75' y='212' text-anchor='middle' font-size='11.5' fill='rgb(107,111,138)'>Piso $ " & FORMAT ( piso, "#,0" ) & "</text>"
+			        & "<text x='355' y='212' text-anchor='middle' font-size='11.5' fill='rgb(107,111,138)'>Techo $ " & FORMAT ( techo, "#,0" ) & "</text>"
+			        & "<text x='215' y='218' text-anchor='middle' font-size='25' font-weight='bold' fill='rgb(27,31,59)'>$ " & FORMAT ( tc, "#,0" ) & "</text>"
+			        & "<text x='215' y='236' text-anchor='middle' font-size='11.5' fill='rgb(107,111,138)'>a " & FORMAT ( dist, "0.0" ) & "%25 del techo de la banda</text>"
+			        & "</g></svg>"
+		displayFolder: SVG
+		lineageTag: f2f53c84-ea0d-50dd-8b7d-fa104a1a7a24
+		dataCategory: ImageUrl
+
+	measure 'TAMAR efectiva anual' =
+			VAR tna = [Tasa TAMAR (TNA)]
+			RETURN
+			    IF ( NOT ISBLANK ( tna ), ( POWER ( 1 + tna / 1200, 12 ) - 1 ) * 100 )
+		formatString: 0.0\%
+		displayFolder: Tasas y carry
+		lineageTag: ac0f396b-c818-55ca-8090-a1c5647e1e28
+
+	measure 'Tasa real esperada (anual)' =
+			VAR tea = [TAMAR efectiva anual]
+			VAR pi_esp = [Inflación esperada 12 meses]
+			RETURN
+			    IF ( NOT ISBLANK ( tea ) && NOT ISBLANK ( pi_esp ), ( DIVIDE ( 1 + tea / 100, 1 + pi_esp / 100 ) - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Tasas y carry
+		lineageTag: d3abc25e-3092-519d-916e-e15224b6d1fa
+
+	measure 'Carry en USD (mensual)' =
+			VAR t = CALCULATE ( SUM ( series[valor] ), series[id_indicador] = "tamar" )
+			VAR d = CALCULATE ( SUM ( series[var_mensual] ), series[id_indicador] = "tc_mayorista" )
+			RETURN
+			    IF ( NOT ISBLANK ( t ) && NOT ISBLANK ( d ), ( DIVIDE ( 1 + t / 1200, 1 + d / 100 ) - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Tasas y carry
+		lineageTag: 0d1ed851-cace-5fdd-b481-0256bae331d9
+
+	measure 'Fecha del carry' =
+			VAR fin = [Fin del período]
+			VAR ft = CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tamar", NOT ISBLANK ( series[valor] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			VAR fd = CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "tc_mayorista", NOT ISBLANK ( series[var_mensual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    IF ( NOT ISBLANK ( ft ) && NOT ISBLANK ( fd ), MIN ( ft, fd ) )
+		formatString: mmm yyyy
+		displayFolder: Tasas y carry
+		lineageTag: 522e2369-9ea6-5def-aa1f-8a59dae94e4d
+
+	measure 'Carry en USD último mes' =
+			VAR f = [Fecha del carry]
+			RETURN
+			    CALCULATE ( [Carry en USD (mensual)], series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Tasas y carry
+		lineageTag: df32edb8-ad21-52c1-9bac-3bb4d0e8fe15
+
+	measure 'Carry en USD 12 meses' =
+			VAR f = [Fecha del carry]
+			VAR t =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( series[fecha] ), series[fecha] > EDATE ( f, -12 ) && series[fecha] <= f ),
+			        "@c", CALCULATE ( [Carry en USD (mensual)], REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+			    )
+			VAR p = PRODUCTX ( FILTER ( t, NOT ISBLANK ( [@c] ) ), 1 + [@c] / 100 )
+			RETURN
+			    IF ( NOT ISBLANK ( p ), ( p - 1 ) * 100 )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Tasas y carry
+		lineageTag: c7216f4a-5689-5a7f-be72-ae1f4e04cfec
+
+	measure 'Etiqueta Carry' = "Tasa vs. dólar oficial · " & FORMAT ( [Fecha del carry], "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 26d319b9-0144-584b-8889-09a126b0459a
+
+	measure 'Etiqueta Tasa esperada' = "TAMAR vs. REM · " & FORMAT ( [Fecha del carry], "mmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 6a09fb47-70f0-5cde-a0f8-7c6f9e03199b
+
+	measure 'Color tasa real esperada' = VAR v = [Tasa real esperada (anual)] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 2233e7fb-9e63-5877-8970-6d6c5a489563
+
+	measure 'Color carry último mes' = VAR v = [Carry en USD último mes] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: fa7858ba-e72d-5417-adb8-ae4a2a5bf09b
+
+	measure 'Color carry 12 meses' = VAR v = [Carry en USD 12 meses] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: 3c7dfd43-73bd-5c25-809d-232f113ea42b
+
+	measure 'Salario real total (base 100)' =
+			VAR f0 = CALCULATE ( MIN ( series[fecha] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios", NOT ISBLANK ( series[valor_real] ) )
+			VAR b = CALCULATE ( SUM ( series[valor_real] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios", series[fecha] = f0 )
+			VAR v = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "salarios" )
+			RETURN
+			    IF ( NOT ISBLANK ( v ) && b <> 0, DIVIDE ( v, b ) * 100 )
+		formatString: #,0.0
+		displayFolder: Salarios
+		lineageTag: 4583d9bb-5723-5213-9d32-4664fe00147e
+
+	measure 'Salario real privado registrado (base 100)' =
+			VAR f0 = CALCULATE ( MIN ( series[fecha] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios_priv_reg", NOT ISBLANK ( series[valor_real] ) )
+			VAR b = CALCULATE ( SUM ( series[valor_real] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios_priv_reg", series[fecha] = f0 )
+			VAR v = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "salarios_priv_reg" )
+			RETURN
+			    IF ( NOT ISBLANK ( v ) && b <> 0, DIVIDE ( v, b ) * 100 )
+		formatString: #,0.0
+		displayFolder: Salarios
+		lineageTag: 01c580a0-ea37-5c69-b2e3-fe0533d2bdc7
+
+	measure 'Salario real público (base 100)' =
+			VAR f0 = CALCULATE ( MIN ( series[fecha] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios_publico", NOT ISBLANK ( series[valor_real] ) )
+			VAR b = CALCULATE ( SUM ( series[valor_real] ), ALLSELECTED ( series[fecha] ), series[id_indicador] = "salarios_publico", series[fecha] = f0 )
+			VAR v = CALCULATE ( SUM ( series[valor_real] ), series[id_indicador] = "salarios_publico" )
+			RETURN
+			    IF ( NOT ISBLANK ( v ) && b <> 0, DIVIDE ( v, b ) * 100 )
+		formatString: #,0.0
+		displayFolder: Salarios
+		lineageTag: 464e7d67-ce8b-56b3-8fb7-0ff52fbcc28b
+
+	measure 'Salario privado registrado real interanual' =
+			VAR fin = [Fin del período]
+			VAR f = CALCULATE ( MAX ( series[fecha] ), series[id_indicador] = "salarios_priv_reg", NOT ISBLANK ( series[var_real_interanual] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = "salarios_priv_reg", series[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: +0.0\%;-0.0\%;0.0\%
+		displayFolder: Salarios
+		lineageTag: 84ea527c-bed5-5701-8941-57c4996bdbf5
+
+	measure 'Color salario privado' = VAR v = [Salario privado registrado real interanual] RETURN IF ( ISBLANK ( v ), "#242C4F", IF ( v >= 0, "#2E7D33", "#C62828" ) )
+		displayFolder: Colores
+		lineageTag: d4f4f7a2-ce98-50dd-b410-5d8be134c5ff
+
+	measure 'Lectura de tasas y salarios' =
+			VAR tea = [TAMAR efectiva anual]
+			VAR esp = [Inflación esperada 12 meses]
+			VAR tre = [Tasa real esperada (anual)]
+			VAR c1 = [Carry en USD último mes]
+			VAR c12 = [Carry en USD 12 meses]
+			VAR st = [Salario real interanual]
+			VAR sp = [Salario privado registrado real interanual]
+			RETURN
+			    "Tasa: la TAMAR rinde " & FORMAT ( tea, "0.0" ) & "% efectivo anual contra una inflación esperada de " & FORMAT ( esp, "0.0" )
+			        & "% (REM), es decir " & FORMAT ( tre, "+0.0;-0.0;0.0" ) & "% real. Carry: en " & FORMAT ( [Fecha del carry], "mmm yyyy" )
+			        & " un plazo fijo en pesos " & IF ( c1 >= 0, "ganó ", "perdió " ) & FORMAT ( ABS ( c1 ), "0.0" )
+			        & "% medido en dólares oficiales, y acumula " & FORMAT ( c12, "+0.0;-0.0;0.0" ) & "% en 12 meses. Salarios: el índice total varía "
+			        & FORMAT ( st, "+0.0;-0.0;0.0" ) & "% real interanual y el privado registrado " & FORMAT ( sp, "+0.0;-0.0;0.0" ) & "%."
+		displayFolder: Pulso
+		lineageTag: ab7b8f5d-6d37-5efb-824c-fecb0a1de41d
+
+	measure 'Tooltip serie' =
+			VAR ind_sel = SELECTEDVALUE ( kpis[id_indicador] )
+			VAR tipo = LOOKUPVALUE ( indicadores[tipo], indicadores[id_indicador], ind_sel )
+			VAR fmax = CALCULATE ( MAX ( series[fecha] ), ALL ( series[fecha] ), series[id_indicador] = ind_sel )
+			VAR f = MAX ( series[fecha] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ind_sel ) && f > EDATE ( fmax, -36 ),
+			        SWITCH (
+			            TRUE (),
+			            tipo IN { "indice_precios", "indice_real" }, CALCULATE ( SUM ( series[var_interanual] ), series[id_indicador] = ind_sel ),
+			            tipo = "nominal_pesos", CALCULATE ( SUM ( series[var_real_interanual] ), series[id_indicador] = ind_sel ),
+			            CALCULATE ( SUM ( series[valor] ), series[id_indicador] = ind_sel )
+			        )
+			    )
+		formatString: #,0.0
+		displayFolder: Tooltip
+		lineageTag: d6b31c35-6f78-5eb0-b64a-0dc8c89bcb85
+
+	measure 'Tooltip título' =
+			VAR ind_sel = SELECTEDVALUE ( kpis[id_indicador] )
+			VAR tipo = LOOKUPVALUE ( indicadores[tipo], indicadores[id_indicador], ind_sel )
+			VAR u = LOOKUPVALUE ( indicadores[unidad], indicadores[id_indicador], ind_sel )
+			RETURN
+			    IF (
+			        ISBLANK ( ind_sel ),
+			        "Pasá el mouse sobre un indicador",
+			        SELECTEDVALUE ( kpis[Indicador] ) & " · "
+			            & SWITCH ( TRUE (), tipo IN { "indice_precios", "indice_real" }, "var. interanual (%)", tipo = "nominal_pesos", "var. real interanual (%)", u )
+			            & " · últimos 3 años"
+			    )
+		displayFolder: Tooltip
+		lineageTag: 73b2e841-2fe0-5546-9e49-fcf9601c50ab
+
+	measure 'Fin del período' = ```
+			
+			        CALCULATE ( MAX ( Calendario[Fecha] ), REMOVEFILTERS ( Rangos[Rango] ) )
+			```
+		formatString: dd/mm/yyyy
+		displayFolder: Fechas
+		lineageTag: 3f0f5a9e-62c1-4d5b-9a3e-7b1d9c2e4a10
+
+	measure 'Deuda total (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "deuda_total" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: f1c03ed8-d64c-4958-9e4f-d81d527c894c
+
+	measure 'Deuda interna: legislación argentina (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "leg_arg" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 3bcb6ac1-6d8d-4a70-b89a-5b89a45783b6
+
+	measure 'Deuda externa: legislación extranjera (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "leg_ext" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 5e853382-2381-45fa-a6f1-953133df0319
+
+	measure 'Deuda en pesos con intereses (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "mt_loc_con" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 2a90fa91-9b11-4670-afed-a3f8370500b8
+
+	measure 'Deuda en pesos sin intereses (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "mt_loc_sin" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: cd951fe3-170e-40dc-abf2-e1238e4ad395
+
+	measure 'Deuda en moneda extranjera con intereses (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "mt_ext_con" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 9b066518-aa71-4fc5-bf45-3eba1b41cc57
+
+	measure 'Deuda en moneda extranjera sin intereses (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "mt_ext_sin" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 6b3580d4-e2d0-463e-987c-95af9e64b0e5
+
+	measure 'Deuda en títulos públicos (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "inst_titulos" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 9d3a7ede-c192-4307-a1a7-0dd1f745ff1e
+
+	measure 'Deuda en letras del Tesoro (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "inst_letras" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: df2ffda0-3e6e-47ae-b04f-97f037c20d5c
+
+	measure 'Deuda con organismos internacionales sin FMI (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "inst_org_sin_fmi" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 67d8c15f-c62f-4051-bf78-5662a9ff2f72
+
+	measure 'Deuda con el FMI (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "inst_fmi" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: f8f15619-b426-4da3-8cd2-09d5c35dfabf
+
+	measure 'Deuda en otros préstamos y avales (USD mil M)' = DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "inst_otros" ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: bb37f543-44b0-4625-8f8d-44bd002cd3ff
+
+	measure 'Intereses pagados en pesos (USD M)' = CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "pago_mn_interes" )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: e6a44cb7-5dac-4dd8-bd7e-7c34654fd10d
+
+	measure 'Intereses pagados en moneda extranjera (USD M)' = CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "pago_me_interes" )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 3f3a3aac-e748-4449-a8a3-22ac2eb330c2
+
+	measure 'Fecha de la deuda' =
+			VAR fin = [Fin del período]
+			RETURN
+			    CALCULATE ( MAX ( deuda[fecha] ), deuda[fecha] <= fin, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: mmm yyyy
+		displayFolder: Deuda
+		lineageTag: 4b9281fd-e66a-452b-88c2-b4b7da0f947c
+
+	measure 'Deuda total último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "deuda_total", deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 225fd830-ebdd-4304-9941-62b6af9a67ae
+
+	measure 'Deuda externa último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "leg_ext", deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 2bceb409-713b-4390-8b31-aac705b8534b
+
+	measure 'Deuda interna último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "leg_arg", deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 8a2b66c8-db53-49e9-93b9-bc78c170aa97
+
+	measure 'Deuda con intereses último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] IN { "mt_loc_con", "mt_ext_con" }, deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 41c5941c-62e2-4dde-9141-ec29ef869a6e
+
+	measure 'Deuda sin intereses último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] IN { "mt_loc_sin", "mt_ext_sin" }, deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 737c9a08-d7b6-491c-9603-f4278069eb16
+
+	measure 'Deuda en moneda extranjera último (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] IN { "mt_ext_con", "mt_ext_sin" }, deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: b001ed4c-9a73-4a22-8a98-01e9d8544901
+
+	measure 'Deuda externa (%)' = DIVIDE ( [Deuda externa último (USD mil M)], [Deuda total último (USD mil M)] )
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: 335a1f6f-7467-48ae-b9fe-c0eb7e07d0e0
+
+	measure 'Deuda interna (%)' = DIVIDE ( [Deuda interna último (USD mil M)], [Deuda total último (USD mil M)] )
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: fc6a3a5e-5ab6-4a71-9f9e-b605bde4a264
+
+	measure 'Deuda con intereses (%)' = DIVIDE ( [Deuda con intereses último (USD mil M)], [Deuda con intereses último (USD mil M)] + [Deuda sin intereses último (USD mil M)] )
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: 2e30cb29-ba77-440a-801b-0c8bf4c07e24
+
+	measure 'Deuda sin intereses (%)' = DIVIDE ( [Deuda sin intereses último (USD mil M)], [Deuda con intereses último (USD mil M)] + [Deuda sin intereses último (USD mil M)] )
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: 4c58c69b-eb36-4fab-8d6b-57f9e0ae4414
+
+	measure 'Deuda en moneda extranjera (%)' = DIVIDE ( [Deuda en moneda extranjera último (USD mil M)], [Deuda con intereses último (USD mil M)] + [Deuda sin intereses último (USD mil M)] )
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: 9ff4c15b-9b96-4ccc-bd08-95158bd7e97a
+
+	measure 'Intereses pagados 12 meses (USD mil M)' =
+			VAR fx = [Fecha de la deuda]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( SUM ( deuda[valor] ), deuda[id] IN { "pago_mn_interes", "pago_me_interes" },
+			            deuda[fecha] > EDATE ( fx, -12 ), deuda[fecha] <= fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ),
+			        1000
+			    )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: 8810752b-662a-43d4-9e61-a609befe971d
+
+	measure 'Deuda total hace 12 meses (USD mil M)' =
+			VAR fx = EDATE ( [Fecha de la deuda], -12 )
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( deuda[valor] ), deuda[id] = "deuda_total", deuda[fecha] = fx, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) ), 1000 )
+		formatString: #,0.0
+		displayFolder: Deuda
+		lineageTag: ea8d7875-fcb7-454e-9891-e220fb73c88c
+
+	measure 'Deuda total var. interanual (%)' = DIVIDE ( [Deuda total último (USD mil M)], [Deuda total hace 12 meses (USD mil M)] ) - 1
+		formatString: 0.0%
+		displayFolder: Deuda
+		lineageTag: 00cd6d3d-0bd1-49f9-9d2c-7c773a28c875
+
+	measure 'Etiqueta Deuda' = "Deuda total bruta · " & FORMAT ( [Fecha de la deuda], "mmmm yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 8fec7456-649e-46f2-811a-82094dc352ed
+
+	measure 'Etiqueta Deuda externa' = "Externa, ley extranjera: " & FORMAT ( [Deuda externa (%)], "0%" ) & " del total"
+		displayFolder: Etiquetas
+		lineageTag: 69b25b4f-1b22-469d-8931-5f212e10b468
+
+	measure 'Etiqueta Deuda interna' = "Interna, ley argentina: " & FORMAT ( [Deuda interna (%)], "0%" ) & " del total"
+		displayFolder: Etiquetas
+		lineageTag: 14f32709-f5f5-4912-8a44-853cd7cf377a
+
+	measure 'Etiqueta Deuda con intereses' = "Paga intereses: " & FORMAT ( [Deuda con intereses (%)], "0%" ) & " del total"
+		displayFolder: Etiquetas
+		lineageTag: 50bae305-37b9-4281-ab8d-5c8a6b030367
+
+	measure 'Etiqueta Deuda sin intereses' = "Sin intereses, cupón cero: " & FORMAT ( [Deuda sin intereses (%)], "0%" ) & " del total"
+		displayFolder: Etiquetas
+		lineageTag: f3283ab5-d158-40ac-afa7-0771669b6a32
+
+	measure 'Etiqueta Deuda intereses pagados' = "Intereses pagados, últimos 12 meses"
+		displayFolder: Etiquetas
+		lineageTag: 377768c0-9eea-4b24-aab7-62ead832fc66
+
+	measure 'Lectura de la deuda' = VAR f = [Fecha de la deuda] VAR total = [Deuda total último (USD mil M)] VAR variacion = [Deuda total var. interanual (%)] RETURN IF ( ISBLANK ( f ), "No hay datos de deuda en la ventana elegida.", "En " & FORMAT ( f, "mmmm yyyy" ) & " la deuda bruta era de USD " & FORMAT ( total, "#,0.0" ) & " mil millones" & IF ( ISBLANK ( variacion ), "", " (" & IF ( variacion >= 0, "+", "" ) & FORMAT ( variacion, "0.0%" ) & " en 12 meses)" ) & ". El " & FORMAT ( [Deuda externa (%)], "0%" ) & " es externa (ley extranjera) y el " & FORMAT ( [Deuda interna (%)], "0%" ) & " interna (ley argentina); el " & FORMAT ( [Deuda en moneda extranjera (%)], "0%" ) & " está en moneda extranjera. El " & FORMAT ( [Deuda sin intereses (%)], "0%" ) & " es de cupón cero y el " & FORMAT ( [Deuda con intereses (%)], "0%" ) & " paga tasa fija o variable." )
+		displayFolder: Etiquetas
+		lineageTag: 348016f1-c067-4d7d-9680-1aa642a0489f
+
+	measure 'Valor Deuda total' = "USD " & FORMAT ( [Deuda total último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: 30fa1f41-bd25-414c-ba9c-17fdc35b6ad0
+
+	measure 'Valor Deuda externa' = "USD " & FORMAT ( [Deuda externa último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: b54dafb0-bc6f-490e-9914-e9b468a49546
+
+	measure 'Valor Deuda interna' = "USD " & FORMAT ( [Deuda interna último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: 659d6ec4-b5e6-48ac-8b4b-a2551a420bf4
+
+	measure 'Valor Deuda con intereses' = "USD " & FORMAT ( [Deuda con intereses último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: 83b8a739-431b-41d2-875f-82fe87bbe6cc
+
+	measure 'Valor Deuda sin intereses' = "USD " & FORMAT ( [Deuda sin intereses último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: c5cb07e7-d542-4579-822b-f1278b38ba01
+
+	measure 'Valor Deuda intereses pagados' = "USD " & FORMAT ( [Intereses pagados 12 meses (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: 1d891124-305b-483a-b8e1-fed244f863b5
+
+	measure 'Valor Deuda en moneda extranjera' = "USD " & FORMAT ( [Deuda en moneda extranjera último (USD mil M)], "#,0.0" ) & " mil M"
+		displayFolder: Etiquetas
+		lineageTag: a3917500-ea63-4f49-8e86-87d12c7e8734
+
+	measure 'Valor Deuda variación interanual' = IF ( ISBLANK ( [Deuda total var. interanual (%)] ), "s/d", IF ( [Deuda total var. interanual (%)] >= 0, "+", "" ) & FORMAT ( [Deuda total var. interanual (%)], "0.0%" ) )
+		displayFolder: Etiquetas
+		lineageTag: a8601744-658b-4a96-8fc1-0dbc14fa1cc6
+
+	measure 'Var. interanual sectores' = AVERAGE(kpis[var_interanual])
+		formatString: 0.0"%"
+		displayFolder: Actividad
+		lineageTag: dc351c87-ff51-46ad-beb2-e1068415a35e
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: efd71b75-ad5f-4433-a98b-3221769c9b55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Medidas = calculated
+		mode: import
+		source = { 1 }
+

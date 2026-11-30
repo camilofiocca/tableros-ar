@@ -1,0 +1,100 @@
+table series
+	lineageTag: d1cb6f2b-0afa-4c75-9030-aa25f53a9833
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5d0ebef4-cf6b-4c4e-b580-4f6ee8943502
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_indicador
+		dataType: string
+		lineageTag: afd1eb08-4124-4d30-b4a2-689a02c6ff7a
+		summarizeBy: none
+		sourceColumn: id_indicador
+
+	column valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 887b9fb8-3317-40b2-8775-be396aacc275
+		summarizeBy: none
+		sourceColumn: valor
+
+	column var_mensual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d4ee528a-2baa-480e-ae58-4be8fbbdf08a
+		summarizeBy: none
+		sourceColumn: var_mensual
+
+	column var_interanual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fc1f3b78-cd17-45fe-a722-f1e214deff12
+		summarizeBy: none
+		sourceColumn: var_interanual
+
+	column acum_anio_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 83cd2cb2-3eb1-4d3b-af7c-7440cebbe38c
+		summarizeBy: none
+		sourceColumn: acum_anio_pct
+
+	column suma_anio
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 22928a86-414b-4787-85bf-4a4f6d8d5d10
+		summarizeBy: none
+		sourceColumn: suma_anio
+
+	column suma_12m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 68b7b9f3-2dfe-46e1-8df0-bba860e30543
+		summarizeBy: none
+		sourceColumn: suma_12m
+
+	column valor_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f84997dc-6386-43ef-9623-8809a0b064dd
+		summarizeBy: none
+		sourceColumn: valor_real
+
+	column var_real_interanual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1f9f2f0b-7ed0-426b-954f-4883c2886a31
+		summarizeBy: none
+		sourceColumn: var_real_interanual
+
+	column frecuencia
+		dataType: string
+		lineageTag: c04be276-0e7d-4525-9801-012cec9b092d
+		summarizeBy: none
+		sourceColumn: frecuencia
+
+	column Año-Mes = FORMAT ( series[fecha], "yyyy-mm" )
+		dataType: string
+		isHidden
+		lineageTag: a75c9c5a-dcea-4f06-b9b7-c6c2c857e734
+		summarizeBy: none
+
+	partition series = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="series",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"fecha", "id_indicador", "valor", "var_mensual", "var_interanual", "acum_anio_pct", "suma_anio", "suma_12m", "valor_real", "var_real_interanual", "frecuencia"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"fecha", "id_indicador", "valor", "var_mensual", "var_interanual", "acum_anio_pct", "suma_anio", "suma_12m", "valor_real", "var_real_interanual", "frecuencia"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"fecha", type date}, {"id_indicador", type text}, {"valor", type number}, {"var_mensual", type number}, {"var_interanual", type number}, {"acum_anio_pct", type number}, {"suma_anio", type number}, {"suma_12m", type number}, {"valor_real", type number}, {"var_real_interanual", type number}, {"frecuencia", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

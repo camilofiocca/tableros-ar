@@ -1,0 +1,55 @@
+table prov_indicadores
+	lineageTag: 4e4fcda1-503c-4b28-8db6-674ffeb84b5e
+
+	column indicador
+		dataType: string
+		lineageTag: 7939e355-4520-4796-91c3-797b3cc69bcb
+		summarizeBy: none
+		sourceColumn: indicador
+
+	column nombre
+		dataType: string
+		lineageTag: c030a9d7-76c8-4ea1-8ade-58ed25e74696
+		summarizeBy: none
+		sourceColumn: nombre
+		sortByColumn: orden
+
+	column unidad
+		dataType: string
+		lineageTag: bc3768ee-3e3a-416f-95bb-d1770bd55962
+		summarizeBy: none
+		sourceColumn: unidad
+
+	column fuente
+		dataType: string
+		lineageTag: e4c7ded4-1c8c-4c1e-9be8-6fb69ffee974
+		summarizeBy: none
+		sourceColumn: fuente
+
+	column frecuencia
+		dataType: string
+		lineageTag: 997544a1-8a8c-484f-b23c-6bccf30a84ff
+		summarizeBy: none
+		sourceColumn: frecuencia
+
+	column orden
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 13f9322f-4e56-4964-a495-ac5ebd028454
+		summarizeBy: none
+		sourceColumn: orden
+
+	partition prov_indicadores = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="prov_indicadores",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"indicador", "nombre", "unidad", "fuente", "frecuencia", "orden"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"indicador", "nombre", "unidad", "fuente", "frecuencia", "orden"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"indicador", type text}, {"nombre", type text}, {"unidad", type text}, {"fuente", type text}, {"frecuencia", type text}, {"orden", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

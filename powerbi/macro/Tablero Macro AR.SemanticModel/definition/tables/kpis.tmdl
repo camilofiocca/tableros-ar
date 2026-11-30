@@ -1,0 +1,160 @@
+table kpis
+	lineageTag: dbcb6530-13a6-4cc7-a4e1-005314f8a03d
+
+	column id_indicador
+		dataType: string
+		lineageTag: 87077270-580d-4baa-956e-5119a86e52a4
+		summarizeBy: none
+		sourceColumn: id_indicador
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: deee0165-3c02-4443-a458-6b726d20ed4b
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6ec0145-f382-461f-ad12-653569b06f12
+		summarizeBy: none
+		sourceColumn: valor
+
+	column var_mensual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 245c2834-a9af-4c2c-8e4c-c0c15c6af1a6
+		summarizeBy: none
+		sourceColumn: var_mensual
+
+	column var_interanual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b7d14233-4ec5-44b5-9b1e-314349913c18
+		summarizeBy: none
+		sourceColumn: var_interanual
+
+	column var_real_interanual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 305d63d9-58c0-4acd-b18b-16897429f723
+		summarizeBy: none
+		sourceColumn: var_real_interanual
+
+	column acum_anio_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f206df44-66c7-4a13-8086-902920e5499a
+		summarizeBy: none
+		sourceColumn: acum_anio_pct
+
+	column suma_12m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 69874555-a628-4c5a-89d3-e24e9f3cafc3
+		summarizeBy: none
+		sourceColumn: suma_12m
+
+	column valor_real
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 593a89e9-0a2d-4291-bf94-e7d857cfae06
+		summarizeBy: none
+		sourceColumn: valor_real
+
+	column tendencia_3m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a872036-6327-4ddd-90f3-bd548ad837ba
+		summarizeBy: none
+		sourceColumn: tendencia_3m
+
+	column senal
+		dataType: string
+		lineageTag: 185c744e-7f75-4f96-a210-7221f444642c
+		summarizeBy: none
+		sourceColumn: senal
+
+	column Icono = SWITCH ( kpis[senal], "verde", "🟢", "amarillo", "🟡", "rojo", "🔴", "⚪" )
+		dataType: string
+		lineageTag: d03c7b5c-1a44-4099-bbf1-ce08f70f88c2
+		summarizeBy: none
+
+	column Período = FORMAT ( kpis[fecha], "mmm yyyy" )
+		dataType: string
+		lineageTag: a0519490-5d32-4cef-a9b5-9c7a708b3af4
+		summarizeBy: none
+
+	column Orden = RELATED ( indicadores[orden] )
+		dataType: double
+		isHidden
+		lineageTag: f487fcbc-63c1-43fc-bc15-336e58c4556c
+		summarizeBy: none
+
+	column Indicador = RELATED ( indicadores[nombre] )
+		dataType: string
+		lineageTag: 6708bb62-1dcf-4c2b-9237-37c9833603f0
+		summarizeBy: none
+		sortByColumn: Orden
+
+	column Bloque = RELATED ( indicadores[bloque] )
+		dataType: string
+		lineageTag: 331b339c-5ac1-4fa2-aa6a-31f86e48cce7
+		summarizeBy: none
+
+	column 'Último dato' =
+			VAR t = RELATED ( indicadores[tipo] )
+			VAR u = RELATED ( indicadores[unidad] )
+			RETURN
+			    SWITCH (
+			        t,
+			        "indice_precios", FORMAT ( kpis[var_mensual], "0.0" ) & "% mensual",
+			        "indice_real", FORMAT ( kpis[var_interanual], "0.0" ) & "% i.a.",
+			        "fraccion", FORMAT ( kpis[valor], "0.0" ) & "%",
+			        "tasa_pct", FORMAT ( kpis[valor], "0.0" ) & " " & u,
+			        "tipo_cambio", "$ " & FORMAT ( kpis[valor], "#,0.0" ),
+			        "saldo_pesos", "$ " & FORMAT ( kpis[valor] / 1000, "#,0" ) & " mil M",
+			        "nominal_pesos", IF ( u = "Millones de $", "$ " & FORMAT ( kpis[valor] / 1000, "#,0" ) & " mil M", FORMAT ( kpis[valor], "#,0" ) ),
+			        "stock_usd", "USD " & FORMAT ( kpis[valor], "#,0" ) & " M",
+			        "flujo_usd", "USD " & FORMAT ( kpis[valor], "#,0" ) & " M",
+			        "saldo_usd", "USD " & FORMAT ( kpis[valor], "#,0" ) & " M",
+			        FORMAT ( kpis[valor], "#,0.0" ) & " " & u
+			    )
+		dataType: string
+		lineageTag: 5690b839-b512-4557-94e1-35d277af49c1
+		summarizeBy: none
+
+	column Variación =
+			VAR t = RELATED ( indicadores[tipo] )
+			RETURN
+			    SWITCH (
+			        t,
+			        "indice_precios", FORMAT ( kpis[var_interanual], "0.0" ) & "% i.a.",
+			        "nominal_pesos", IF ( ISBLANK ( kpis[var_real_interanual] ), BLANK (), FORMAT ( kpis[var_real_interanual], "+0.0;-0.0;0.0" ) & "% real i.a." ),
+			        "fraccion", FORMAT ( kpis[var_interanual], "+0.0;-0.0;0.0" ) & " pp i.a.",
+			        "tasa_pct", FORMAT ( kpis[var_mensual], "+0.00;-0.00;0.00" ) & " pp en el mes",
+			        "saldo_usd", "12 meses: USD " & FORMAT ( kpis[suma_12m], "#,0" ) & " M",
+			        "saldo_pesos", "12 meses: $ " & FORMAT ( kpis[suma_12m] / 1000, "#,0" ) & " mil M (real)",
+			        IF ( ISBLANK ( kpis[var_interanual] ), BLANK (), FORMAT ( kpis[var_interanual], "+0.0;-0.0;0.0" ) & "% i.a." )
+			    )
+		dataType: string
+		lineageTag: 82de812b-bf92-4c87-8eea-70e88aa94dae
+		summarizeBy: none
+
+	partition kpis = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="kpis",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_indicador", "fecha", "valor", "var_mensual", "var_interanual", "var_real_interanual", "acum_anio_pct", "suma_12m", "valor_real", "tendencia_3m", "senal"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_indicador", "fecha", "valor", "var_mensual", "var_interanual", "var_real_interanual", "acum_anio_pct", "suma_12m", "valor_real", "tendencia_3m", "senal"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_indicador", type text}, {"fecha", type date}, {"valor", type number}, {"var_mensual", type number}, {"var_interanual", type number}, {"var_real_interanual", type number}, {"acum_anio_pct", type number}, {"suma_12m", type number}, {"valor_real", type number}, {"tendencia_3m", type number}, {"senal", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

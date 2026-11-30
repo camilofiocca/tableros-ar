@@ -1,0 +1,84 @@
+table indicadores
+	lineageTag: 83304d6c-7ead-4ffc-ac35-0404522af8ce
+
+	column id_indicador
+		dataType: string
+		lineageTag: 2ed7889a-520c-4699-a46d-52532717f9cb
+		summarizeBy: none
+		sourceColumn: id_indicador
+
+	column nombre
+		dataType: string
+		lineageTag: 259e5417-95cc-4000-9b33-558d221eaebe
+		summarizeBy: none
+		sourceColumn: nombre
+		sortByColumn: orden
+
+	column bloque
+		dataType: string
+		lineageTag: a6d6b084-48a0-40f3-aa01-b6ea3187813f
+		summarizeBy: none
+		sourceColumn: bloque
+
+	column unidad
+		dataType: string
+		lineageTag: bed12fe5-0b05-4c28-ad0d-55e7514b2b24
+		summarizeBy: none
+		sourceColumn: unidad
+
+	column fuente
+		dataType: string
+		lineageTag: 1dec510c-c072-4ed2-af46-9dfa2d938e8c
+		summarizeBy: none
+		sourceColumn: fuente
+
+	column tipo
+		dataType: string
+		lineageTag: 9ab0c29c-c06d-4671-a0c1-9a9808bbc1c2
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column polaridad
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4c812c74-15c1-4ba7-aa52-5fff76b6d38d
+		summarizeBy: none
+		sourceColumn: polaridad
+
+	column orden
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d1b8833c-55a2-475f-abb7-c73d2e67f009
+		summarizeBy: none
+		sourceColumn: orden
+
+	column valor_real_significa
+		dataType: string
+		lineageTag: 47e12ff1-5a50-4555-ab87-1a4bd5183635
+		summarizeBy: none
+		sourceColumn: valor_real_significa
+
+	column 'Grupo actividad' = IF(LEFT([id_indicador],5)="emae_" && NOT([id_indicador] IN {"emae_desest","emae_original"}), "Sector EMAE", "Otro")
+		dataType: string
+		lineageTag: 286275a5-d5cf-40d0-8bdf-31e06c5c6011
+		summarizeBy: none
+
+	column 'Sector EMAE corto' = SUBSTITUTE([nombre], "EMAE ", "")
+		dataType: string
+		lineageTag: 4339bcff-36cd-4463-a274-f0993ee3a2b4
+		summarizeBy: none
+
+	partition indicadores = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="indicadores",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_indicador", "nombre", "bloque", "unidad", "fuente", "tipo", "polaridad", "orden", "valor_real_significa"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_indicador", "nombre", "bloque", "unidad", "fuente", "tipo", "polaridad", "orden", "valor_real_significa"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_indicador", type text}, {"nombre", type text}, {"bloque", type text}, {"unidad", type text}, {"fuente", type text}, {"tipo", type text}, {"polaridad", type number}, {"orden", type number}, {"valor_real_significa", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "resumen",
+    "pulso",
+    "precios",
+    "actividad",
+    "dolar",
+    "convertibilidad",
+    "cambiario",
+    "externo",
+    "024fedf5bc3159d112a4",
+    "mapa",
+    "explorador",
+    "datos",
+    "tt_indicador",
+    "3cc377281dbfc63a070f"
+  ],
+  "activePageName": "resumen"
+}

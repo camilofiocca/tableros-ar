@@ -1,0 +1,55 @@
+table provincias
+	lineageTag: 131bc7b2-c7c1-46b0-8c3d-5c974ffffd5d
+
+	column prov_id
+		dataType: string
+		lineageTag: dd4b19df-0f7e-4a74-821c-d42aeea7739a
+		summarizeBy: none
+		sourceColumn: prov_id
+
+	column provincia
+		dataType: string
+		lineageTag: 3d183658-1eb5-49f0-a1a7-1025681b90a4
+		summarizeBy: none
+		sourceColumn: provincia
+
+	column region
+		dataType: string
+		lineageTag: b0980758-1b23-44a6-99ee-aa7f9b726e48
+		summarizeBy: none
+		sourceColumn: region
+
+	column svg_path
+		dataType: string
+		lineageTag: 712a318e-69cb-4eea-985f-6183eb4e407c
+		summarizeBy: none
+		sourceColumn: svg_path
+
+	column cx
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7825495a-a48b-4b5a-87c4-29552753cc07
+		summarizeBy: none
+		sourceColumn: cx
+
+	column cy
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 378edb5e-b650-43db-a917-7b12aea826e8
+		summarizeBy: none
+		sourceColumn: cy
+
+	partition provincias = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="provincias",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"prov_id", "provincia", "region", "svg_path", "cx", "cy"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"prov_id", "provincia", "region", "svg_path", "cx", "cy"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"prov_id", type text}, {"provincia", type text}, {"region", type text}, {"svg_path", type text}, {"cx", type number}, {"cy", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Tablero Macro AR"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5bd510df-29f0-47c4-a796-1b469ca6309a"
+  }
+}

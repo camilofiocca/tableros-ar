@@ -1,0 +1,45 @@
+table prov_datos
+	lineageTag: be76fa89-efce-46df-8726-769443685551
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 7ae7f630-8607-4bba-aab3-494084872784
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column prov_id
+		dataType: string
+		lineageTag: 210e784d-06f2-438b-aa9d-79fe9c61a8c5
+		summarizeBy: none
+		sourceColumn: prov_id
+
+	column indicador
+		dataType: string
+		lineageTag: d4d951b1-c0d5-4de7-9e3a-a39e382fef0a
+		summarizeBy: none
+		sourceColumn: indicador
+
+	column valor
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3232b2b5-0b17-4427-bbf6-8218d6d2e6bd
+		summarizeBy: none
+		sourceColumn: valor
+
+	partition prov_datos = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="prov_datos",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"fecha", "prov_id", "indicador", "valor"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"fecha", "prov_id", "indicador", "valor"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"fecha", type date}, {"prov_id", type text}, {"indicador", type text}, {"valor", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,271 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e71916be89045f313c2a",
+  "position": {
+    "x": 648,
+    "y": 254,
+    "z": 16000,
+    "height": 200,
+    "width": 616,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "stackedAreaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deuda"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "deuda.fecha",
+              "nativeQueryRef": "fecha",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda en pesos con intereses (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda en pesos con intereses (USD mil M)",
+              "nativeQueryRef": "Pesos con intereses",
+              "displayName": "Pesos con intereses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda en pesos sin intereses (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda en pesos sin intereses (USD mil M)",
+              "nativeQueryRef": "Pesos sin intereses",
+              "displayName": "Pesos sin intereses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda en moneda extranjera con intereses (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda en moneda extranjera con intereses (USD mil M)",
+              "nativeQueryRef": "Extranjera con intereses",
+              "displayName": "Extranjera con intereses"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda en moneda extranjera sin intereses (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda en moneda extranjera sin intereses (USD mil M)",
+              "nativeQueryRef": "Extranjera sin intereses",
+              "displayName": "Extranjera sin intereses"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "deuda"
+                  }
+                },
+                "Property": "fecha"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿En qué moneda y si paga intereses? · USD mil M'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué es: la deuda pública bruta de la Administración Central es todo lo que debe el Estado nacional: bonos, letras del Tesoro y préstamos de organismos internacionales y otros acreedores. Con intereses = paga cupón (tasa fija o variable); sin intereses = cupón cero (LECAP, letras y bonos CER sin cupón).\nQué muestra este gráfico: la deuda total según en qué moneda está (pesos o moneda extranjera) y si paga intereses o no, en miles de millones de dólares.\nCómo leerlo: son cuatro capas apiladas y su suma es la deuda total.\nComparación: pesos contra moneda extranjera, y con contra sin intereses.\nFuente: Boletín Mensual de la Secretaría de Finanzas.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

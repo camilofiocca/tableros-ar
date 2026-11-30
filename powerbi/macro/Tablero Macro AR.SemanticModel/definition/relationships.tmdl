@@ -1,0 +1,47 @@
+relationship f6e901da-51f5-4c45-b17d-9bcd50c21a1c
+	toCardinality: many
+	fromColumn: series.Año-Mes
+	toColumn: Calendario.Año-Mes
+
+relationship dc0d8813-dbda-4f8c-b91c-e979b5118508
+	fromColumn: series_diarias.fecha
+	toColumn: Calendario.Fecha
+
+relationship 9712f954-b466-485c-81d1-31863d8c9d2e
+	fromColumn: series.id_indicador
+	toColumn: indicadores.id_indicador
+
+relationship 699995dc-9805-4fc3-b4b6-bad0abe4c0d7
+	fromColumn: series_diarias.id_indicador
+	toColumn: indicadores.id_indicador
+
+relationship 2be07de4-7bef-4df9-ba67-be29d824c39f
+	fromColumn: kpis.id_indicador
+	toColumn: indicadores.id_indicador
+
+relationship ba108af5-88f7-4ff2-8dc5-ceea8f6a3b25
+	fromColumn: prov_datos.prov_id
+	toColumn: provincias.prov_id
+
+relationship 6603875a-07f4-49ae-b557-30825a1efce5
+	fromColumn: prov_datos.indicador
+	toColumn: prov_indicadores.indicador
+
+relationship 9fb5a99a-8649-4e28-9408-07a4bc06d208
+	fromColumn: prov_datos.fecha
+	toColumn: Calendario.Fecha
+
+relationship 526f4c68-b97a-552c-9f7a-5e5313f76b50
+	crossFilteringBehavior: bothDirections
+	fromColumn: Rangos.Fecha
+	toColumn: Calendario.Fecha
+
+relationship 47671cbe-3337-59cd-bcdc-baefe4b9b3ba
+	toCardinality: many
+	fromColumn: deuda.Año-Mes
+	toColumn: Calendario.Año-Mes
+
+relationship 20d37b95-e1c0-5624-b061-a0425471c1e9
+	fromColumn: deuda.id
+	toColumn: deuda_series.id
+
