@@ -33,10 +33,10 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 - [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
 
 ## Fase 4 — Automatización confiable (Macro)
-- [x] 4.1 Disparador: workflow "Reloj Macro" (dispara el ETL de Macro a las :07 y :37, 08:07–20:07, días hábiles); reemplaza la idea de Apps Script (2026-11-29). Revisar el lunes 30/11 que haya 25 corridas.
+- [x] 4.1 Disparador: workflow "Reloj Macro" (probado el 29/11: disparó el ETL, esperó el resultado y terminó en verde) (dispara el ETL de Macro a las :07 y :37, 08:07–20:07, días hábiles); reemplaza la idea de Apps Script (2026-11-29). Plan B sin uso: proyecto de Apps Script "Disparador tableros" y token fine-grained "Disparador tableros" (vence 2027-11-29), que Camilo decidió conservar. Revisar el lunes 30/11 que haya 25 corridas.
 - [x] 4.2 concurrency por tablero (`tableros-macro`, `tableros-energia`, `tableros-ambos`), sin cortar corridas en curso; el Reloj Macro tiene su propio grupo (2026-11-29)
-- [ ] 4.3 Avisos de fallas: [x] control de calidad al final del ETL de Macro (falla si hay más de 3 series con error, si tc_mayorista, reservas, base_monetaria, dolar_mep o riesgo_pais tienen más de 7 días sin dato, o si faltan ipc_general o emae_desest) · [ ] confirmar mails de Actions en GitHub → Settings → Notifications
-- [ ] 4.4 Revisar Power BI web (8 refrescos diarios)
+- [x] 4.3 Avisos de fallas (2026-11-29): control de calidad al final del ETL de Macro (falla si hay más de 3 series con error, si tc_mayorista, reservas, base_monetaria, dolar_mep o riesgo_pais tienen más de 7 días sin dato, o si faltan ipc_general o emae_desest) · mails de Actions activados (solo corridas fallidas) · el Reloj revisa los ETL que dispara y queda en rojo si alguno falla (las corridas del bot no avisan solas)
+- [x] 4.4 Power BI web: refresco programado activo en Macro (próximo 30/11 8:30); sin cambios (2026-11-29)
 
 ## Fase 5 — Backlog de Macro
 - [ ] 5.3 Reservas netas según D4 (espera la decisión de Camilo) — con PR

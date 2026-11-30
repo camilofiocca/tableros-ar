@@ -81,6 +81,28 @@ No llevan "?" los segmentadores, el navegador de páginas, los cuadros de texto,
 - Si el navegador deja de devolver capturas de pantalla (error de tiempo de espera), el trabajo por JavaScript sigue funcionando; la confirmación se lee del DOM.
 - El informe se abre en la última página en la que se guardó: antes de terminar, guardar parado en **Resumen** para que abra ahí.
 
+## Automatización confiable de Macro (29/11/2026)
+
+- **Problema:** las corridas programadas (cron) de GitHub llegaban tarde o se salteaban: unas 4 por día hábil en vez de 26.
+- **Reloj Macro** (`.github/workflows/reloj-macro.yml` + `scripts/automatizacion/reloj_macro.sh`): arranca a las 07:52
+  (con respaldo 08:52 y 09:52) y dispara el ETL de Macro con `workflow_dispatch` a las :07 y :37, de 08:07 a 20:07 ART,
+  días hábiles (25 turnos). Cubre el día con tres tramos encadenados de hasta 5 h 15 min (un trabajo de GitHub dura
+  como máximo 6 h). Las corridas por `workflow_dispatch` arrancan en el momento. El repo es público: sin costo de minutos.
+- **Avisos:** al final de cada tramo el Reloj revisa los ETL que disparó; si alguno falló, el Reloj queda en rojo y GitHub
+  manda el mail (GitHub → Settings → Notifications → Actions: Email, solo fallidas). Hace falta porque las corridas
+  disparadas por el Reloj figuran a nombre de github-actions[bot] y no avisan solas.
+- **Control de calidad del ETL de Macro** (última celda del notebook): falla si hay más de 3 series con error, si
+  `tc_mayorista`, `reservas`, `base_monetaria`, `dolar_mep` o `riesgo_pais` tienen más de 7 días sin dato, o si faltan
+  `ipc_general` o `emae_desest`. Las planillas igual quedan escritas con lo que sí se bajó.
+- **Concurrencia:** un grupo por tablero (`tableros-macro`, `tableros-energia`, `tableros-ambos`) sin cortar corridas en
+  curso; así una corrida de Macro en espera no reemplaza a una de Energía. El Reloj tiene su propio grupo.
+- **Probar:** Actions → "Reloj Macro" → Run workflow con "probar" tildado (dispara el ETL una vez y espera el resultado).
+  Simular un día sin disparar nada: `SIMULAR=1 AHORA=$(date -d '2026-11-30 07:52' +%s) bash scripts/automatizacion/reloj_macro.sh`.
+- Los cron originales de `actualizar.yml` siguen como respaldo. Después de una semana con el Reloj andando, decidir si se
+  quitan los de Macro (con la OK de Camilo).
+- **Ojo:** GitHub desactiva los workflows programados de repos públicos tras 60 días sin actividad en el repo. Si eso
+  pasa, GitHub avisa por mail: reactivarlos en Actions.
+
 ## Archivos y sincronización (desde 29/11/2026: PBIP en el repo)
 
 **Fuente de verdad del informe y del modelo de Macro:** el proyecto PBIP de `powerbi/macro/` en este repo
