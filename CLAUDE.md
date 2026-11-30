@@ -72,5 +72,7 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - 2026-11-29 D2: el PBIP de cada tablero en el repo es la fuente de verdad (empezando por Macro).
 - 2026-11-29 D3: disparador externo del workflow dentro de GitHub ("Reloj Macro"), sin Google Apps Script
   (Camilo prefirió no sumar Google; el repo es público, así que los minutos de Actions no cuestan).
-- Pendientes de decisión: D4 (definición principal de reservas netas), D5 (PR #1 Elecciones),
-  D6 (bajar el .pbix de Energía), D7 (borrados, uno por uno con lista previa).
+- 2026-11-30 D4: la tarjeta principal del dólar de convertibilidad muestra los tres escalones juntos
+  (sobre brutas, sobre netas sin deuda de corto plazo, sobre netas estrictas).
+- 2026-11-29 D7: borrados uno por uno con lista previa (hecho para Macro).
+- Pendientes de decisión: D5 (PR #1 Elecciones), D6 (bajar el .pbix de Energía).
