@@ -81,7 +81,32 @@ No llevan "?" los segmentadores, el navegador de páginas, los cuadros de texto,
 - Si el navegador deja de devolver capturas de pantalla (error de tiempo de espera), el trabajo por JavaScript sigue funcionando; la confirmación se lee del DOM.
 - El informe se abre en la última página en la que se guardó: antes de terminar, guardar parado en **Resumen** para que abra ahí.
 
-## Archivos locales y sincronización (24/11/2026)
+## Archivos y sincronización (desde 29/11/2026: PBIP en el repo)
+
+**Fuente de verdad del informe y del modelo de Macro:** el proyecto PBIP de `powerbi/macro/` en este repo
+(informe en PBIR, modelo en TMDL). Copia de trabajo local: `C:\Users\Usuario\Proyectos\tableros-ar`
+(fuera de OneDrive). Energía y Elecciones todavía siguen con la regla anterior (abajo) hasta que se pasen a PBIP.
+
+- **Para cambiar algo:** traer lo último (pull) → editar el PBIP (en Power BI Desktop o con Claude) → abrir
+  `powerbi/macro/Tablero Macro AR.pbip` en Desktop y revisar → commit → publicar desde Desktop
+  (Publicar → Mi área de trabajo → Reemplazar), con la OK de Camilo.
+- **Si se editó en Power BI web:** bajar el `.pbix` (Archivo → Descargar este archivo → copia con datos) → abrirlo en
+  Desktop → Guardar como → "Archivos de proyecto Power BI (*.pbip)" **encima** de `powerbi/macro/Tablero Macro AR.pbip`
+  → revisar el diff → `python scripts/powerbi/auditar_ayuda.py powerbi/macro docs/ayuda_macro.json` → commit
+  "Trae cambios hechos en Power BI web: …".
+- **Nunca** publicar desde un PBIP sin antes hacer pull, ni desde un archivo viejo.
+- El `.pbix` de `Tableros Argentina\01 Macro AR` (OneDrive) queda solo como **respaldo de lo publicado**; se reemplaza
+  cuando se publica algo nuevo (el anterior va a `_respaldo`). Estado al 29/11/2026: copia bajada de la web ese día
+  (sin cambios de definición respecto del 24/11; solo datos más nuevos), abre en Resumen.
+- Git ignora `*.pbix`, `**/.pbi/localSettings.json` y `**/.pbi/cache.abf` (ver `.gitignore`).
+
+**Auditoría de los "?"** (`scripts/powerbi/auditar_ayuda.py`): recorre los `visual.json` del PBIP y controla que cada
+texto de ayuda empiece con "Qué es:", tenga las cinco partes (Qué es, Qué muestra, Cómo leerlo, Comparación, Fuente),
+no esté repetido y coincida con `docs/ayuda_macro.json`. Sale con código 1 si hay problemas. Con `--exportar` regenera
+el JSON de referencia cuando un cambio de texto es intencional. Resultado del 29/11/2026: 102/102 OK.
+
+### Regla anterior (24/11/2026), vigente para Energía y Elecciones
+
 
 Carpeta única en la computadora de Camilo: `Documentos\BI INTELLIGENCE\POWER BI\Tableros Argentina` (01 Macro AR, 02 Energia AR, 03 Automatizacion GitHub y `LEEME.md`). Los `.pbix` son copias completas (informe y datos) de la versión publicada. La versión principal es la de Power BI web; web y Desktop no se sincronizan solos:
 

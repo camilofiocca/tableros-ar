@@ -23,13 +23,13 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 - [ ] 2.1 PR #1 Elecciones (D5) — fuera del alcance actual
 - [x] 2.2 .gitignore revisado (credenciales, .env, *.pbix, .pbi/localSettings.json y cache.abf, CLAUDE.local.md); historial de todas las ramas sin claves ni tokens (2026-11-29)
 - [ ] 2.3 Carpeta "03 Automatizacion GitHub" de OneDrive vs. repo — fuera del alcance actual
-- [ ] 2.4 Limpieza de Macro: copias de "Tablero Macro AR*.pbix" en Descargas y clave JSON suelta (D7, con lista y OK)
+- [x] 2.4 Limpieza de Macro (D7, con OK de Camilo): 6 copias de "Tablero Macro AR*.pbix" e instaladores de Descargas a la Papelera; la clave JSON ya no estaba en disco (se cerró su pestaña en el Bloc de notas) (2026-11-29)
 
 ## Fase 3 — Power BI como código (Macro)
-- [ ] 3.1 Revisar si Macro cambió en la web después del 24/11; si cambió, bajar el .pbix
-- [ ] 3.2 Tablero Macro AR como PBIP en powerbi/macro
-- [ ] 3.3 Nueva regla de sincronización adoptada (CLAUDE.md, docs, instrucciones del proyecto)
-- [ ] 3.4 scripts/powerbi/auditar_ayuda.py: auditoría de los "?" de Macro contra docs/ayuda_macro.json
+- [x] 3.1 Macro en la web sin cambios de definición desde el 24/11 (comparado informe y modelo); .pbix de OneDrive reemplazado por la copia del 29/11, anterior en _respaldo (2026-11-29)
+- [x] 3.2 Tablero Macro AR como PBIP en powerbi/macro: 14 páginas, 194 visuales, 16 tablas, 219 medidas (commit 613e8cb, 2026-11-29)
+- [x] 3.3 Nueva regla de sincronización en CLAUDE.md y docs/README.md (falta que Camilo la copie a las instrucciones del proyecto en Claude) (2026-11-29)
+- [x] 3.4 scripts/powerbi/auditar_ayuda.py: 102/102 "?" de Macro OK contra docs/ayuda_macro.json (2026-11-29)
 - [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
 
 ## Fase 4 — Automatización confiable (Macro)
