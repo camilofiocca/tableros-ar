@@ -17,8 +17,11 @@ on:
         options: [ambos, macro, energia]
         default: ambos
 
-concurrency:                       # si una corrida se demora, la siguiente espera en vez de pisarla
-  group: tableros
+concurrency:                       # una corrida por tablero a la vez: si una se demora, la siguiente espera
+  # Grupo por tablero (macro / energia / ambos): así una corrida de Macro en espera nunca reemplaza
+  # a una de Energía (GitHub deja una sola corrida en espera por grupo y cancela la más vieja).
+  # cancel-in-progress: false para no cortar un ETL a mitad de escritura en la planilla.
+  group: tableros-${{ github.event_name == 'workflow_dispatch' && inputs.tablero || (github.event.schedule == '17 12,21 * * 1-5' && 'energia' || 'macro') }}
   cancel-in-progress: false
 
 jobs:
