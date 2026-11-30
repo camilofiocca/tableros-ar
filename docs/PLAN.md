@@ -40,10 +40,10 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 
 ## Fase 5 — Backlog de Macro
 - [ ] 5.3 Reservas netas según D4 (espera la decisión de Camilo) — con PR
-- [ ] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — con PR
-- [ ] 5.5 Compras del BCRA acumuladas contra la meta con el FMI — con PR
-- [ ] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP)
-- [ ] 5.7 Medidas sin uso: Series atrasadas, Aviso fuentes, Color aviso fuentes
+- [ ] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — PR #2 abierto, espera merge
+- [ ] 5.5 Compras del BCRA (serie 78 de la API v4) en el ETL — PR #3 abierto, espera merge; visual a definir (meta oficial de compras USD 10.000 M vs. meta FMI sobre reservas netas)
+- [x] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP) + "Cómo actualizar" al día (2026-11-29; falta publicar)
+- [x] 5.7 Aviso visible de fuentes atrasadas en Datos (tarjeta dat_aviso con Aviso fuentes y Color aviso fuentes, con su "?") (2026-11-29; falta publicar)
 - [ ] 5.1, 5.2, 5.8 a 5.11 — Energía, Elecciones y Google Doc: fuera del alcance actual
 
 ## Fase 6 — Usos extra

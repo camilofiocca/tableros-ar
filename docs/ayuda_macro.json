@@ -809,10 +809,18 @@
  },
  {
   "pagina": "Datos",
+  "visual": "dat_aviso",
+  "tipo": "card",
+  "x": 16,
+  "y": 112,
+  "texto": "Qué es: el aviso de fuentes resume la columna Alerta de la tabla de cobertura: una serie está atrasada cuando pasaron más meses sin dato nuevo que el rezago normal con el que publica su organismo.\nQué muestra esta tarjeta: cuántas series del tablero tienen hoy la fuente atrasada, o que todas están al día.\nCómo leerlo: en verde, todas las fuentes publicaron a tiempo; en rojo, hay series que no se actualizan como deberían y conviene buscarlas en la tabla de abajo (columna Alerta).\nComparación: el último dato de cada serie contra la fecha de hoy y contra el rezago habitual de su organismo.\nFuente: elaboración propia a partir de la hoja cobertura que arma el ETL en cada corrida automática."
+ },
+ {
+  "pagina": "Datos",
   "visual": "dat_cobertura",
   "tipo": "tableEx",
   "x": 16,
-  "y": 112,
+  "y": 152,
   "texto": "Qué es: la cobertura de datos es el inventario de todos los indicadores que alimentan el tablero, con el período que abarca cada uno. Es una tabla de control, no un indicador económico.\nQué muestra esta tabla: de cada indicador, a qué bloque temático pertenece, cada cuánto se publica (frecuencia), desde y hasta qué fecha hay datos y cuál es la fuente oficial.\nCómo leerlo: la columna Hasta muestra el último dato disponible de cada indicador; las fechas no coinciden entre indicadores porque cada organismo publica con un rezago distinto.\nComparación: unos indicadores contra otros según qué tan actualizados están (Hasta más viejo = dato menos reciente) y según la fuente.\nFuente: elaboración propia a partir de las APIs oficiales (INDEC, BCRA, Secretaría de Finanzas, ArgentinaDatos y otras), actualizada con cada corrida automática."
  }
 ]

@@ -137,6 +137,27 @@
               {
                 "textRuns": [
                   {
+                    "value": "• Secretaría de Finanzas (Boletín Mensual de deuda pública): ",
+                    "textStyle": {
+                      "fontFamily": "Arial",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#242C4F"
+                    }
+                  },
+                  {
+                    "value": "deuda pública bruta de la Administración Central.",
+                    "textStyle": {
+                      "fontFamily": "Arial",
+                      "fontSize": "9pt",
+                      "color": "#1B1F3B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
                     "value": " ",
                     "textStyle": {
                       "fontFamily": "Arial",
@@ -292,7 +313,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Automático: GitHub Actions corre el notebook en días hábiles y Power BI web refresca 8 veces por día.",
+                    "value": "Automático: en días hábiles GitHub Actions corre el notebook cada 30 minutos (08:07 a 20:07) y Power BI web refresca 8 veces por día.",
                     "textStyle": {
                       "fontFamily": "Arial",
                       "fontSize": "9pt",
