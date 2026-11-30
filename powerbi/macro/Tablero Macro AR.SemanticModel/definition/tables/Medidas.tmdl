@@ -682,6 +682,102 @@ table Medidas
 		displayFolder: Mapa
 		lineageTag: 92993361-2729-4a90-8632-29485cce1001
 
+	measure 'Evolución provincia' =
+			VAR _ind = SELECTEDVALUE ( prov_indicadores[indicador], "emp_priv" )
+			VAR _p = SELECTEDVALUE ( provincias[provincia] )
+			VAR _sel = CALCULATETABLE ( VALUES ( provincias[provincia] ), ALLSELECTED ( provincias ) )
+			VAR _todas = COUNTROWS ( _sel ) >= COUNTROWS ( ALL ( provincias[provincia] ) )
+			VAR _rank = ADDCOLUMNS ( ALL ( provincias[provincia] ), "@v", CALCULATE ( [Valor provincia], ALLSELECTED ( prov_datos[fecha] ) ) )
+			VAR _top = SELECTCOLUMNS ( TOPN ( 5, FILTER ( _rank, NOT ISBLANK ( [@v] ) ), [@v], DESC ), "p", provincias[provincia] )
+			VAR _mostrar = IF ( _todas, _p IN _top, TRUE () )
+			RETURN
+			    IF ( _mostrar, CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = _ind ) )
+		formatString: #,0.0
+		displayFolder: Mapa
+		lineageTag: 8e732044-d2e7-4574-9023-f8f4c3aa97b9
+
+	measure 'Título evolución provincias' =
+			VAR _ind = SELECTEDVALUE ( prov_indicadores[indicador], "emp_priv" )
+			VAR _sel = CALCULATETABLE ( VALUES ( provincias[provincia] ), ALLSELECTED ( provincias ) )
+			VAR _todas = COUNTROWS ( _sel ) >= COUNTROWS ( ALL ( provincias[provincia] ) )
+			RETURN
+			    "Evolución: " & CALCULATE ( MAX ( prov_indicadores[nombre] ), prov_indicadores[indicador] = _ind ) & " (" & CALCULATE ( MAX ( prov_indicadores[unidad] ), prov_indicadores[indicador] = _ind ) & ")"
+			        & IF ( _todas, " · las 5 provincias con mayor valor", " · provincias elegidas" )
+		displayFolder: Mapa
+		lineageTag: 318b2d96-6d80-4d22-b3e9-fde56bd39228
+
+	measure 'Prov: empleo privado' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "emp_priv", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "emp_priv", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0.0
+		displayFolder: Mapa
+		lineageTag: 21e56a02-4973-449f-87dc-989ac7994624
+
+	measure 'Prov: empleo privado var. i.a.' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "emp_priv_ia", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "emp_priv_ia", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: 0.0
+		displayFolder: Mapa
+		lineageTag: c78db595-d83c-426e-a2d2-0b6d3ec3dfbc
+
+	measure 'Prov: exportaciones totales' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_total", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_total", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0
+		displayFolder: Mapa
+		lineageTag: 0a9d61fb-fada-4207-b8a1-b0067677f4d7
+
+	measure 'Prov: exportaciones var. anual' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_ia", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_ia", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: 0.0
+		displayFolder: Mapa
+		lineageTag: 9ab5d4f7-44b5-4f45-887e-2d6634c0a867
+
+	measure 'Prov: expo productos primarios' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_pp", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_pp", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0
+		displayFolder: Mapa
+		lineageTag: 694fa521-dbc8-471d-8f6f-bfc8d52b804e
+
+	measure 'Prov: expo MOA' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_moa", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_moa", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0
+		displayFolder: Mapa
+		lineageTag: 7abd7442-617d-42b6-9c01-11964dc5a7c4
+
+	measure 'Prov: expo MOI' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_moi", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_moi", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0
+		displayFolder: Mapa
+		lineageTag: 1d527214-c08c-494c-a3f6-88af9e003995
+
+	measure 'Prov: expo combustibles y energía' =
+			VAR _f = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_cye", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    CALCULATE ( SUM ( prov_datos[valor] ), prov_datos[indicador] = "expo_cye", prov_datos[fecha] = _f, REMOVEFILTERS ( prov_indicadores ) )
+		formatString: #,0
+		displayFolder: Mapa
+		lineageTag: 72b3a3e2-66d6-496e-8221-0608f149a361
+
+	measure 'Título comparación provincias' =
+			VAR _fe = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "emp_priv", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			VAR _fx = CALCULATE ( MAX ( prov_datos[fecha] ), prov_datos[indicador] = "expo_total", REMOVEFILTERS ( provincias ), REMOVEFILTERS ( prov_indicadores ) )
+			RETURN
+			    "Todos los indicadores por provincia · empleo: " & FORMAT ( _fe, "mmm yyyy" ) & " · exportaciones: " & FORMAT ( _fx, "yyyy" )
+		displayFolder: Mapa
+		lineageTag: ed886363-3fd4-484b-9f76-71b39bf112ee
+
 	measure 'Total país (mapa)' =
 			VAR _u = SELECTEDVALUE ( prov_indicadores[unidad], "miles de personas" )
 			VAR _tot = SUMX ( ALL ( provincias[provincia] ), [Valor provincia] )
@@ -1739,6 +1835,60 @@ table Medidas
 			    IF ( NOT ISBLANK ( e1 ), FORMAT ( e1, "#,0" ) & " · " & IF ( ISBLANK ( e2 ), "s/d", FORMAT ( e2, "#,0" ) ) & " · " & IF ( ISBLANK ( e3 ), "s/d", FORMAT ( e3, "#,0" ) ) )
 		displayFolder: Convertibilidad
 		lineageTag: db2cad75-c8aa-49e7-b826-91abc7a2d355
+
+	measure 'Compras BCRA (diario)' =
+			CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "compras_bcra" )
+		formatString: #,0
+		displayFolder: Compras BCRA
+		lineageTag: 348aec56-7355-480f-ac54-a15536127aa6
+
+	measure 'Compras BCRA acumuladas en el año' =
+			VAR d = MAX ( series_diarias[fecha] )
+			VAR hay = NOT ISBLANK ( [Compras BCRA (diario)] )
+			RETURN
+			    IF ( hay, CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "compras_bcra", REMOVEFILTERS ( series_diarias[fecha] ), REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] >= DATE ( YEAR ( d ), 1, 1 ), series_diarias[fecha] <= d ) )
+		formatString: #,0
+		displayFolder: Compras BCRA
+		lineageTag: 258afff5-94a0-404e-8279-c7141021afc9
+
+	measure 'Meta de compras del año (USD M)' =
+			VAR d = MAX ( series_diarias[fecha] )
+			RETURN
+			    IF ( YEAR ( d ) = 2026 && NOT ISBLANK ( [Compras BCRA (diario)] ), 10000 )
+		formatString: #,0
+		displayFolder: Compras BCRA
+		lineageTag: c7e38857-94ca-4a31-99c9-e569948f99de
+
+	measure 'Proyección alta de compras (USD M)' =
+			VAR d = MAX ( series_diarias[fecha] )
+			RETURN
+			    IF ( YEAR ( d ) = 2026 && NOT ISBLANK ( [Compras BCRA (diario)] ), 17000 )
+		formatString: #,0
+		displayFolder: Compras BCRA
+		lineageTag: 1e49c4b7-0f1b-4bb2-b1a3-6d70c1d325e2
+
+	measure 'Fecha de compras BCRA' =
+			VAR fin = [Fin del período]
+			RETURN
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "compras_bcra", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+		formatString: dd/mm/yyyy
+		displayFolder: Compras BCRA
+		lineageTag: d1df4b03-7311-48df-9411-abb47dbc4264
+
+	measure 'Compras BCRA en el año (USD M)' =
+			VAR f = [Fecha de compras BCRA]
+			RETURN
+			    IF ( NOT ISBLANK ( f ), CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "compras_bcra", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] >= DATE ( YEAR ( f ), 1, 1 ), series_diarias[fecha] <= f ) )
+		formatString: #,0
+		displayFolder: Compras BCRA
+		lineageTag: b91301ee-2249-41b9-a9b5-71af57dbbe3d
+
+	measure 'Etiqueta Compras BCRA' =
+			VAR f = [Fecha de compras BCRA]
+			RETURN
+			    "Compras " & YEAR ( f ) & " · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: 3600f18b-811f-4017-891e-fd4706e36069
 
 	measure 'Etiqueta Convertibilidad escalones' = "Convertibilidad ($) · " & FORMAT ( [Fecha de los escalones], "dd/mm/yyyy" )
 		displayFolder: Etiquetas

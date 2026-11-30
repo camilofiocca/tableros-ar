@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cam_k2",
   "position": {
-    "x": 519.2,
+    "x": 435.3,
     "y": 112,
     "z": 700,
     "height": 84,
-    "width": 241.6,
+    "width": 199.7,
     "tabOrder": 8000
   },
   "visual": {

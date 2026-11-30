@@ -346,7 +346,7 @@
  {
   "pagina": "Dólar",
   "visual": "dol_k4",
-  "tipo": "multiRowCard",
+  "tipo": "card",
   "x": 854.7,
   "y": 112,
   "texto": "Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor en pesos por dólar, al último dato, en tres escalones según qué reservas se cuenten: Brutas (todas las reservas); Netas (brutas menos los encajes en dólares y el swap con China, sin restar deuda de corto plazo); Estrictas (además se restan repos, BOPREAL y organismos de corto plazo).\nCómo leerlo: no es una cotización de mercado. Cuanto más se restan pasivos, menos reservas quedan y más alto sale el escalón; si el oficial está por encima de un escalón, esas reservas alcanzan para cubrir la base monetaria. Si las reservas quedan por debajo del mínimo para calcularlo, el escalón queda vacío.\nComparación: contra el dólar oficial mayorista (primera tarjeta de la fila); el detalle de cada escalón está en la página Convertibilidad.\nFuente: BCRA; cálculo propio."
@@ -475,7 +475,7 @@
   "pagina": "Monetario",
   "visual": "cam_k1",
   "tipo": "card",
-  "x": 267.6,
+  "x": 225.7,
   "y": 112,
   "texto": "Qué es: la banda cambiaria es el esquema en el que el dólar mayorista se mueve libremente entre un piso y un techo, y el BCRA interviene en los límites; ambos valores se ajustan con el tiempo.\nQué muestra esta tarjeta: cuánto tendría que subir el dólar mayorista para tocar el techo de la banda (techo dividido mayorista, menos 1).\nCómo leerlo: cuanto más alto el porcentaje, más lejos está el dólar del techo; 0% sería estar tocándolo.\nComparación: mayorista contra el techo vigente de la banda en la última fecha.\nFuente: BCRA."
  },
@@ -483,7 +483,7 @@
   "pagina": "Monetario",
   "visual": "cam_k2",
   "tipo": "card",
-  "x": 519.2,
+  "x": 435.3,
   "y": 112,
   "texto": "Qué es: las reservas internacionales son los activos en moneda extranjera que tiene el BCRA. Las brutas son el total, sin descontar compromisos; las netas (estimación propia) restan encajes en dólares, swap con China y deuda de corto plazo.\nQué muestra esta tarjeta: el total de reservas brutas, en millones de USD (dato diario).\nCómo leerlo: incluye dólares que no son del BCRA (encajes de depósitos en dólares) y activos comprometidos (swap con China), por eso no es lo que el Banco puede usar libremente.\nComparación: contra las reservas netas, que se ven en el gráfico de reservas brutas y netas.\nFuente: BCRA."
  },
@@ -491,7 +491,7 @@
   "pagina": "Monetario",
   "visual": "cam_k3",
   "tipo": "card",
-  "x": 770.8,
+  "x": 645,
   "y": 112,
   "texto": "Qué es: la TAMAR es la tasa de interés que pagan los bancos privados por plazos fijos de montos grandes. La TNA (tasa nominal anual) es el rendimiento de un año sin descontar la inflación.\nQué muestra esta tarjeta: la TNA de la TAMAR, último dato disponible.\nCómo leerlo: es un rendimiento nominal, sin descontar inflación; sirve de referencia para la tasa en pesos de la economía.\nComparación: contra la inflación (la tarjeta de al lado muestra la tasa real del mes, que ya descuenta los precios).\nFuente: BCRA."
  },
@@ -499,9 +499,17 @@
   "pagina": "Monetario",
   "visual": "cam_k4",
   "tipo": "card",
-  "x": 1022.4,
+  "x": 854.7,
   "y": 112,
   "texto": "Qué es: la tasa real es la tasa de interés descontada la inflación: dice si quien ahorró en pesos le ganó o le perdió a los precios. la TAMAR es la tasa de interés que pagan los bancos privados por plazos fijos de montos grandes.\nQué muestra esta tarjeta: lo que rindió la TAMAR en el último mes, una vez descontada la inflación mensual.\nCómo leerlo: negativo = la tasa en pesos le perdió a los precios del mes; positivo = les ganó.\nComparación: TAMAR mensual contra IPC mensual (el gráfico de TAMAR vs. inflación muestra la serie completa).\nFuente: BCRA e INDEC."
+ },
+ {
+  "pagina": "Monetario",
+  "visual": "cam_k5",
+  "tipo": "card",
+  "x": 1064.3,
+  "y": 112,
+  "texto": "Qué es: las compras netas de divisas del BCRA son los dólares que el Banco Central compra en el mercado de cambios menos los que vende. Desde enero de 2026 compra todos los días como parte de la fase 4 del programa monetario.\nQué muestra esta tarjeta: cuánto compró en neto en lo que va del año, en millones de dólares, al último dato.\nCómo leerlo: un número positivo y creciente quiere decir que el BCRA suma dólares; esas compras no son todas reservas netas, porque una parte se usa para pagar deuda.\nComparación: contra el piso de USD 10.000 M de compras fijado para 2026 (es la meta con el FMI) y la proyección alta de USD 17.000 M; ver el gráfico de compras de esta página.\nFuente: BCRA (API v4, variación de reservas por compra de divisas)."
  },
  {
   "pagina": "Monetario",
@@ -531,7 +539,7 @@
   "pagina": "Monetario",
   "visual": "cam_tasas",
   "tipo": "lineChart",
-  "x": 435.3,
+  "x": 330.5,
   "y": 471.8,
   "texto": "Qué es: la TAMAR es la tasa de interés que pagan los bancos privados por plazos fijos de montos grandes. La inflación mensual es la variación del IPC de un mes contra el anterior.\nQué muestra este gráfico: lo que rinde por mes la TAMAR frente a la inflación mensual.\nCómo leerlo: cuando la línea de la TAMAR está por encima de la de inflación, la tasa en pesos le gana a los precios (tasa real positiva); cuando está por debajo, les pierde.\nComparación: TAMAR mensual contra IPC mensual, mes a mes.\nFuente: BCRA e INDEC."
  },
@@ -539,9 +547,17 @@
   "pagina": "Monetario",
   "visual": "cam_credito",
   "tipo": "lineChart",
-  "x": 854.7,
+  "x": 645,
   "y": 471.8,
   "texto": "Qué es: la variación real interanual es cuánto creció cada magnitud en 12 meses, descontada la inflación. Préstamos = crédito en pesos al sector privado; plazos fijos = ahorro en pesos; base monetaria = pesos emitidos por el BCRA.\nQué muestra este gráfico: cómo evolucionan en términos reales el crédito, el ahorro en pesos y la emisión.\nCómo leerlo: sobre 0% = la serie crece por encima de la inflación; bajo 0% = cae en términos reales.\nComparación: las tres series entre sí y contra el 0%.\nFuente: BCRA e INDEC."
+ },
+ {
+  "pagina": "Monetario",
+  "visual": "cam_compras",
+  "tipo": "lineChart",
+  "x": 959.5,
+  "y": 471.8,
+  "texto": "Qué es: las compras netas de divisas del BCRA son los dólares que el Banco Central compra en el mercado de cambios menos los que vende. Desde enero de 2026 compra todos los días como parte de la fase 4 del programa monetario.\nQué muestra este gráfico: las compras acumuladas desde el 1 de enero de cada año, día por día, junto al piso de USD 10.000 M fijado para 2026 y la proyección alta de USD 17.000 M.\nCómo leerlo: la línea violeta arranca de cero cada 1 de enero; cuando cruza la línea amarilla, el BCRA ya cumplió el piso anual. Las líneas punteadas solo se dibujan en 2026.\nComparación: compras acumuladas contra la meta y la proyección alta; para ver cuánto se transforma en reservas, mirar el gráfico de reservas brutas y netas.\nFuente: BCRA (API v4, variación de reservas por compra de divisas); meta y proyección: programa monetario del BCRA para 2026."
  },
  {
   "pagina": "Externo y fiscal",
@@ -594,10 +610,10 @@
  {
   "pagina": "Externo y fiscal",
   "visual": "ext_comercio",
-  "tipo": "clusteredColumnChart",
+  "tipo": "lineChart",
   "x": 16,
   "y": 206,
-  "texto": "Qué es: las exportaciones son los bienes que el país vende al exterior y las importaciones, los que compra. Ambas se miden en millones de dólares.\nQué muestra este gráfico: lo que Argentina vende y compra de bienes cada mes.\nCómo leerlo: barras más altas = más comercio; cuando la barra de exportaciones supera a la de importaciones el mes cierra con superávit.\nComparación: exportaciones contra importaciones, mes a mes; las importaciones suelen moverse con la actividad y las exportaciones con la cosecha y los precios internacionales.\nFuente: INDEC."
+  "texto": "Qué es: las exportaciones son los bienes que el país vende al exterior y las importaciones, los que compra. Ambas se miden en millones de dólares.\nQué muestra este gráfico: lo que Argentina vende y compra de bienes cada mes.\nCómo leerlo: líneas más altas = más comercio; cuando la línea de exportaciones está por encima de la de importaciones el mes cierra con superávit, y la distancia entre las dos es el saldo.\nComparación: exportaciones contra importaciones, mes a mes; las importaciones suelen moverse con la actividad y las exportaciones con la cosecha y los precios internacionales.\nFuente: INDEC."
  },
  {
   "pagina": "Externo y fiscal",
@@ -749,14 +765,14 @@
   "tipo": "clusteredBarChart",
   "x": 674.6,
   "y": 172,
-  "texto": "Qué es: un ranking de provincias: ordena a las 24 jurisdicciones según el valor del indicador elegido (empleo privado registrado del SIPA o exportaciones del INDEC).\nQué muestra este gráfico: el valor de cada provincia en ese indicador, de mayor a menor.\nCómo leerlo: la barra más larga es la provincia con mayor valor; al hacer clic en una barra, esa provincia se resalta en el mapa.\nComparación: cada provincia contra las demás; los valores absolutos dependen del tamaño de la provincia, por eso conviene mirar también los indicadores en variación %.\nFuente: SIPA e INDEC."
+  "texto": "Qué es: un ranking de provincias: ordena a las 24 jurisdicciones según el valor del indicador elegido (empleo privado registrado del SIPA o exportaciones del INDEC).\nQué muestra este gráfico: el valor de cada provincia en ese indicador, de mayor a menor.\nCómo leerlo: la barra más larga es la provincia con mayor valor; al hacer clic en una barra, esa provincia se resalta en el mapa y pasa a la comparación de abajo; con Ctrl + clic se eligen varias.\nComparación: cada provincia contra las demás; los valores absolutos dependen del tamaño de la provincia, por eso conviene mirar también los indicadores en variación %.\nFuente: SIPA e INDEC."
  },
  {
   "pagina": "Mapa",
   "visual": "map_total",
   "tipo": "card",
   "x": 16,
-  "y": 524.2,
+  "y": 494,
   "texto": "Qué es: el total país es la suma de todas las provincias en el indicador elegido (por ejemplo, miles de personas con empleo privado registrado del SIPA, o millones de USD exportados según el INDEC).\nQué muestra esta tarjeta: ese total, con el último dato disponible.\nCómo leerlo: es el número del país entero; cambia con el filtro de Región, así que si elegiste una región muestra solo el total de esa región.\nComparación: contra la provincia líder de la tarjeta de abajo y contra cada barra del ranking.\nFuente: SIPA e INDEC."
  },
  {
@@ -764,8 +780,24 @@
   "visual": "map_lider",
   "tipo": "card",
   "x": 16,
-  "y": 621.1,
+  "y": 606,
   "texto": "Qué es: la provincia líder es la que ocupa el primer puesto del ranking en el indicador elegido (empleo privado registrado del SIPA o exportaciones del INDEC).\nQué muestra esta tarjeta: el nombre de esa provincia y cuánto vale su indicador, en la unidad del indicador (miles de personas, USD, etc.).\nCómo leerlo: si el indicador es una variación %, la líder es la provincia que más creció, no la más grande.\nComparación: contra el total país de la tarjeta de arriba, para ver cuánto pesa la líder en el conjunto.\nFuente: SIPA e INDEC."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_evol",
+  "tipo": "lineChart",
+  "x": 16,
+  "y": 720,
+  "texto": "Qué es: la evolución en el tiempo del indicador elegido a la izquierda (empleo privado registrado del SIPA o exportaciones del INDEC), provincia por provincia.\nQué muestra este gráfico: una línea por provincia: las que elegiste en \"Provincias a comparar\" o en el ranking; si no elegiste ninguna, las 5 de mayor valor.\nCómo leerlo: cada punto es el dato de esa fecha (mensual en empleo, anual en exportaciones); si una línea sube más rápido que otra, esa provincia crece más. El período lo marcan los botones y el filtro de fechas de arriba.\nComparación: provincias entre sí a lo largo del tiempo; para comparar tamaños distintos conviene elegir los indicadores en variación %.\nFuente: SIPA (Secretaría de Trabajo) e INDEC."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_comp",
+  "tipo": "tableEx",
+  "x": 642,
+  "y": 720,
+  "texto": "Qué es: una tabla con los 8 indicadores provinciales del tablero: empleo privado registrado (SIPA) y exportaciones (INDEC) en total, en variación y por rubro (productos primarios, manufacturas de origen agropecuario MOA, manufacturas de origen industrial MOI, combustibles y energía).\nQué muestra esta tabla: el último dato de cada indicador para las provincias elegidas (todas, si no elegiste ninguna); el título dice el mes del empleo y el año de las exportaciones.\nCómo leerlo: cada fila es una provincia; se puede ordenar por cualquier columna con un clic en el encabezado. Empleo en miles de personas, exportaciones en millones de USD y variaciones en %.\nComparación: provincias entre sí en todos los indicadores a la vez, sin cambiar el indicador del mapa.\nFuente: SIPA (Secretaría de Trabajo) e INDEC."
  },
  {
   "pagina": "Explorador",

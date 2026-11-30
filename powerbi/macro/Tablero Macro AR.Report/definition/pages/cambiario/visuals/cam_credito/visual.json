@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cam_credito",
   "position": {
-    "x": 854.7,
+    "x": 645,
     "y": 471.8,
     "z": 1400,
     "height": 236.2,
-    "width": 409.3,
+    "width": 304.5,
     "tabOrder": 15000
   },
   "visual": {
@@ -349,7 +349,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -381,7 +381,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Crédito, depósitos y base: var. real interanual (%)'"
+                  "Value": "'Crédito, depósitos y base: var. real i.a. (%)'"
                 }
               }
             }

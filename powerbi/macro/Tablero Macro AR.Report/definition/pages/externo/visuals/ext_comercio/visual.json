@@ -10,7 +10,7 @@
     "tabOrder": 12000
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -162,13 +162,6 @@
                   "Value": "false"
                 }
               }
-            },
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "18D"
-                }
-              }
             }
           }
         }
@@ -285,6 +278,19 @@
           },
           "selector": {
             "metadata": "Medidas.Importaciones"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
           }
         }
       ]
@@ -509,7 +515,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: las exportaciones son los bienes que el país vende al exterior y las importaciones, los que compra. Ambas se miden en millones de dólares.\nQué muestra este gráfico: lo que Argentina vende y compra de bienes cada mes.\nCómo leerlo: barras más altas = más comercio; cuando la barra de exportaciones supera a la de importaciones el mes cierra con superávit.\nComparación: exportaciones contra importaciones, mes a mes; las importaciones suelen moverse con la actividad y las exportaciones con la cosecha y los precios internacionales.\nFuente: INDEC.'"
+                  "Value": "'Qué es: las exportaciones son los bienes que el país vende al exterior y las importaciones, los que compra. Ambas se miden en millones de dólares.\nQué muestra este gráfico: lo que Argentina vende y compra de bienes cada mes.\nCómo leerlo: líneas más altas = más comercio; cuando la línea de exportaciones está por encima de la de importaciones el mes cierra con superávit, y la distancia entre las dos es el saldo.\nComparación: exportaciones contra importaciones, mes a mes; las importaciones suelen moverse con la actividad y las exportaciones con la cosecha y los precios internacionales.\nFuente: INDEC.'"
                 }
               }
             }

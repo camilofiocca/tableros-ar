@@ -317,7 +317,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ranking provincial (hacé clic para resaltar en el mapa)'"
+                  "Value": "'Ranking provincial (clic para resaltar en el mapa; Ctrl + clic para elegir varias)'"
                 }
               }
             }
@@ -484,7 +484,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: un ranking de provincias: ordena a las 24 jurisdicciones según el valor del indicador elegido (empleo privado registrado del SIPA o exportaciones del INDEC).\nQué muestra este gráfico: el valor de cada provincia en ese indicador, de mayor a menor.\nCómo leerlo: la barra más larga es la provincia con mayor valor; al hacer clic en una barra, esa provincia se resalta en el mapa.\nComparación: cada provincia contra las demás; los valores absolutos dependen del tamaño de la provincia, por eso conviene mirar también los indicadores en variación %.\nFuente: SIPA e INDEC.'"
+                  "Value": "'Qué es: un ranking de provincias: ordena a las 24 jurisdicciones según el valor del indicador elegido (empleo privado registrado del SIPA o exportaciones del INDEC).\nQué muestra este gráfico: el valor de cada provincia en ese indicador, de mayor a menor.\nCómo leerlo: la barra más larga es la provincia con mayor valor; al hacer clic en una barra, esa provincia se resalta en el mapa y pasa a la comparación de abajo; con Ctrl + clic se eligen varias.\nComparación: cada provincia contra las demás; los valores absolutos dependen del tamaño de la provincia, por eso conviene mirar también los indicadores en variación %.\nFuente: SIPA e INDEC.'"
                 }
               }
             }
