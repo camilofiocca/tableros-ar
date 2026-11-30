@@ -35,7 +35,7 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 ## Fase 4 — Automatización confiable (Macro)
 - [x] 4.1 Disparador: workflow "Reloj Macro" (dispara el ETL de Macro a las :07 y :37, 08:07–20:07, días hábiles); reemplaza la idea de Apps Script (2026-11-29). Revisar el lunes 30/11 que haya 25 corridas.
 - [x] 4.2 concurrency por tablero (`tableros-macro`, `tableros-energia`, `tableros-ambos`), sin cortar corridas en curso; el Reloj Macro tiene su propio grupo (2026-11-29)
-- [ ] 4.3 Avisos de fallas: notificaciones de Actions por mail + chequeo de series clave en el ETL de Macro
+- [ ] 4.3 Avisos de fallas: [x] control de calidad al final del ETL de Macro (falla si hay más de 3 series con error, si tc_mayorista, reservas, base_monetaria, dolar_mep o riesgo_pais tienen más de 7 días sin dato, o si faltan ipc_general o emae_desest) · [ ] confirmar mails de Actions en GitHub → Settings → Notifications
 - [ ] 4.4 Revisar Power BI web (8 refrescos diarios)
 
 ## Fase 5 — Backlog de Macro
