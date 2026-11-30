@@ -351,7 +351,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: un texto que se redacta solo, en cada actualización de datos, con los últimos valores. Compara el dólar oficial y el MEP con el dólar de convertibilidad (base monetaria dividida reservas netas, estimación propia).\nQué muestra esta tarjeta: cuánto valdría el dólar si la base monetaria estuviera respaldada por reservas netas, qué tan por debajo de ese valor está el oficial y cuál es la brecha del MEP.\nCómo leerlo: es una explicación en palabras de lo que muestran las tarjetas y gráficos de esta página; no es una opinión.\nComparación: oficial y MEP contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos.'"
+                  "Value": "'Qué es: un texto que se redacta solo, en cada actualización de datos, con los últimos valores. Compara el dólar oficial y el MEP con el dólar de convertibilidad (base monetaria dividida reservas, estimación propia) en sus tres escalones: sobre reservas brutas, sobre netas sin deuda de corto plazo y sobre netas estrictas.\nQué muestra esta tarjeta: cuánto valdría el dólar en cada escalón, cuáles supera el oficial y cuál es la brecha del MEP.\nCómo leerlo: es una explicación en palabras de lo que muestran las tarjetas y gráficos de esta página; no es una opinión.\nComparación: oficial y MEP contra los tres escalones del dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio.'"
                 }
               }
             }

@@ -10,7 +10,7 @@
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "multiRowCard",
     "query": {
       "queryState": {
         "Values": {
@@ -23,25 +23,55 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Convertibilidad ($ por USD)"
+                  "Property": "Escalón 1 sobre brutas ($ por USD)"
                 }
               },
-              "queryRef": "Medidas.Convertibilidad ($ por USD)",
-              "nativeQueryRef": "Convertibilidad ($ por USD)",
-              "displayName": "Dólar convertibilidad"
+              "queryRef": "Medidas.Escalón 1 sobre brutas ($ por USD)",
+              "nativeQueryRef": "Escalón 1 sobre brutas ($ por USD)",
+              "displayName": "Brutas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Escalón 2 netas sin deuda corta ($ por USD)"
+                }
+              },
+              "queryRef": "Medidas.Escalón 2 netas sin deuda corta ($ por USD)",
+              "nativeQueryRef": "Escalón 2 netas sin deuda corta ($ por USD)",
+              "displayName": "Netas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Escalón 3 netas estrictas ($ por USD)"
+                }
+              },
+              "queryRef": "Medidas.Escalón 3 netas estrictas ($ por USD)",
+              "nativeQueryRef": "Escalón 3 netas estrictas ($ por USD)",
+              "displayName": "Estrictas"
             }
           ]
         }
       }
     },
     "objects": {
-      "labels": [
+      "dataLabels": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "21D"
+                  "Value": "14D"
                 }
               }
             },
@@ -56,24 +86,10 @@
                 }
               }
             },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
             "fontFamily": {
               "expr": {
                 "Literal": {
                   "Value": "'Arial'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -93,14 +109,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Arial'"
+                  "Value": "8D"
                 }
               }
             },
@@ -112,6 +121,26 @@
                       "Value": "'#6B6F8A'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Arial'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "card": [
+        {
+          "properties": {
+            "barShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -177,7 +206,7 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Etiqueta Convertibilidad"
+                  "Property": "Etiqueta Convertibilidad escalones"
                 }
               }
             }
@@ -351,7 +380,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas netas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor, en pesos por dólar, al último dato.\nCómo leerlo: no es una cotización de mercado; cuanto más alto respecto del oficial, menos cubren las reservas netas a los pesos en circulación.\nComparación: contra el dólar oficial mayorista (tarjeta de la izquierda).\nFuente: BCRA; cálculo propio.'"
+                  "Value": "'Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor en pesos por dólar, al último dato, en tres escalones según qué reservas se cuenten: Brutas (todas las reservas); Netas (brutas menos los encajes en dólares y el swap con China, sin restar deuda de corto plazo); Estrictas (además se restan repos, BOPREAL y organismos de corto plazo).\nCómo leerlo: no es una cotización de mercado. Cuanto más se restan pasivos, menos reservas quedan y más alto sale el escalón; si el oficial está por encima de un escalón, esas reservas alcanzan para cubrir la base monetaria. Si las reservas quedan por debajo del mínimo para calcularlo, el escalón queda vacío.\nComparación: contra el dólar oficial mayorista (primera tarjeta de la fila); el detalle de cada escalón está en la página Convertibilidad.\nFuente: BCRA; cálculo propio.'"
                 }
               }
             }

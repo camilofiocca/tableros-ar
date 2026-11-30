@@ -107,7 +107,7 @@
               },
               "queryRef": "Medidas.Dólar convertibilidad",
               "nativeQueryRef": "Dólar convertibilidad",
-              "displayName": "Convertibilidad"
+              "displayName": "Convertibilidad (estrictas)"
             }
           ]
         }
@@ -614,7 +614,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qué es: este gráfico compara cuatro precios de mercado del dólar (oficial mayorista, MEP, contado con liquidación y blue) con el dólar de convertibilidad, un valor teórico de estimación propia (base monetaria dividida reservas netas).\nQué muestra este gráfico: cuántos pesos cuesta un dólar en cada fecha según cada cotización.\nCómo leerlo: las cuatro primeras se mueven juntas y su distancia es la brecha; la de convertibilidad es lo que valdría el dólar si cada peso emitido estuviera respaldado por reservas netas.\nComparación: cotizaciones de mercado entre sí y contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio.'"
+                  "Value": "'Qué es: este gráfico compara cuatro precios de mercado del dólar (oficial mayorista, MEP, contado con liquidación y blue) con el dólar de convertibilidad, un valor teórico de estimación propia; acá se grafica el escalón más exigente: base monetaria dividida reservas netas estrictas.\nQué muestra este gráfico: cuántos pesos cuesta un dólar en cada fecha según cada cotización.\nCómo leerlo: las cuatro primeras se mueven juntas y su distancia es la brecha; la de convertibilidad es lo que valdría el dólar si cada peso emitido estuviera respaldado por reservas netas estrictas (los otros dos escalones están en la tarjeta de arriba y en la página Convertibilidad).\nComparación: cotizaciones de mercado entre sí y contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio.'"
                 }
               }
             }

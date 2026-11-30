@@ -644,17 +644,21 @@ table Medidas
 		lineageTag: aa128726-0894-4dc2-9906-42fb971a64fc
 
 	measure 'Lectura del dólar' =
-			VAR c = [Convertibilidad ($ por USD)]
+			VAR e1 = [Escalón 1 sobre brutas ($ por USD)]
+			VAR e2 = [Escalón 2 netas sin deuda corta ($ por USD)]
+			VAR e3 = [Escalón 3 netas estrictas ($ por USD)]
 			VAR o = [Dólar mayorista ($ por USD)]
 			VAR m = [MEP ($ por USD)]
-			VAR dif = DIVIDE ( o, c ) - 1
+			VAR cubre = IF ( o >= e1, 1, 0 ) + IF ( NOT ISBLANK ( e2 ) && o >= e2, 1, 0 ) + IF ( NOT ISBLANK ( e3 ) && o >= e3, 1, 0 )
 			RETURN
-			    "Si el BCRA tuviera que respaldar cada peso de la base monetaria con sus reservas netas (estimación), el dólar valdría $ "
-			        & FORMAT ( c, "#,0" ) & ". Hoy el oficial mayorista ($ " & FORMAT ( o, "#,0" ) & ") está "
-			        & FORMAT ( ABS ( dif ), "0%" ) & IF ( dif >= 0, " por encima", " por debajo" )
-			        & " de ese valor y el MEP ($ " & FORMAT ( m, "#,0" ) & ") marca una brecha de "
-			        & FORMAT ( [Brecha MEP hoy] / 100, "0.0%" ) & " con el oficial. "
-			        & IF ( dif >= 0, "Con las reservas actuales, el tipo de cambio cubre con holgura la base monetaria.", "El tipo de cambio quedaría corto frente a la base monetaria." )
+			    "Si el BCRA tuviera que respaldar cada peso de la base monetaria con sus reservas, el dólar valdría $ "
+			        & FORMAT ( e1, "#,0" ) & " con las brutas, "
+			        & IF ( ISBLANK ( e2 ), "sin dato", "$ " & FORMAT ( e2, "#,0" ) ) & " con las netas sin deuda de corto plazo y "
+			        & IF ( ISBLANK ( e3 ), "sin dato", "$ " & FORMAT ( e3, "#,0" ) ) & " con las netas estrictas. "
+			        & "El oficial mayorista ($ " & FORMAT ( o, "#,0" ) & ") "
+			        & SWITCH ( cubre, 3, "supera los tres escalones", 2, "supera los escalones de brutas y de netas sin deuda corta, pero no el de netas estrictas", 1, "supera solo el escalón de reservas brutas", "no llega a ningún escalón" )
+			        & " y el MEP ($ " & FORMAT ( m, "#,0" ) & ") marca una brecha de " & FORMAT ( [Brecha MEP hoy] / 100, "0.0%" ) & " con el oficial. "
+			        & IF ( cubre = 3, "Las reservas alcanzan para cubrir la base monetaria con cualquier definición.", IF ( cubre = 0, "Ni siquiera las reservas brutas alcanzarían a cubrir la base al tipo de cambio actual.", "Las reservas brutas cubren la base, pero las netas no alcanzan al tipo de cambio actual." ) )
 		displayFolder: Dólar
 		lineageTag: ce26080b-a9f5-4189-8ff4-4839f9fced5c
 
@@ -999,6 +1003,10 @@ table Medidas
 	measure 'Etiqueta Escalones' = "Base y reservas · " & FORMAT ( [Fecha de los escalones], "dd/mm/yyyy" )
 		displayFolder: Etiquetas
 		lineageTag: f10fc5a8-367c-517d-94d1-08dba0635366
+
+	measure 'Etiqueta Convertibilidad escalones' = "Convertibilidad ($) · " & FORMAT ( [Fecha de los escalones], "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: a923ca01-d250-4a20-b7a6-412c6415cab8
 
 	measure 'Lectura de la convertibilidad' =
 			VAR e1 = [Escalón 1 sobre brutas ($ por USD)]

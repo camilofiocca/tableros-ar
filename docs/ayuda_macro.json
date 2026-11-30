@@ -346,10 +346,10 @@
  {
   "pagina": "Dólar",
   "visual": "dol_k4",
-  "tipo": "card",
+  "tipo": "multiRowCard",
   "x": 854.7,
   "y": 112,
-  "texto": "Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas netas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor, en pesos por dólar, al último dato.\nCómo leerlo: no es una cotización de mercado; cuanto más alto respecto del oficial, menos cubren las reservas netas a los pesos en circulación.\nComparación: contra el dólar oficial mayorista (tarjeta de la izquierda).\nFuente: BCRA; cálculo propio."
+  "texto": "Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor en pesos por dólar, al último dato, en tres escalones según qué reservas se cuenten: Brutas (todas las reservas); Netas (brutas menos los encajes en dólares y el swap con China, sin restar deuda de corto plazo); Estrictas (además se restan repos, BOPREAL y organismos de corto plazo).\nCómo leerlo: no es una cotización de mercado. Cuanto más se restan pasivos, menos reservas quedan y más alto sale el escalón; si el oficial está por encima de un escalón, esas reservas alcanzan para cubrir la base monetaria. Si las reservas quedan por debajo del mínimo para calcularlo, el escalón queda vacío.\nComparación: contra el dólar oficial mayorista (primera tarjeta de la fila); el detalle de cada escalón está en la página Convertibilidad.\nFuente: BCRA; cálculo propio."
  },
  {
   "pagina": "Dólar",
@@ -365,7 +365,7 @@
   "tipo": "lineChart",
   "x": 16,
   "y": 206,
-  "texto": "Qué es: este gráfico compara cuatro precios de mercado del dólar (oficial mayorista, MEP, contado con liquidación y blue) con el dólar de convertibilidad, un valor teórico de estimación propia (base monetaria dividida reservas netas).\nQué muestra este gráfico: cuántos pesos cuesta un dólar en cada fecha según cada cotización.\nCómo leerlo: las cuatro primeras se mueven juntas y su distancia es la brecha; la de convertibilidad es lo que valdría el dólar si cada peso emitido estuviera respaldado por reservas netas.\nComparación: cotizaciones de mercado entre sí y contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio."
+  "texto": "Qué es: este gráfico compara cuatro precios de mercado del dólar (oficial mayorista, MEP, contado con liquidación y blue) con el dólar de convertibilidad, un valor teórico de estimación propia; acá se grafica el escalón más exigente: base monetaria dividida reservas netas estrictas.\nQué muestra este gráfico: cuántos pesos cuesta un dólar en cada fecha según cada cotización.\nCómo leerlo: las cuatro primeras se mueven juntas y su distancia es la brecha; la de convertibilidad es lo que valdría el dólar si cada peso emitido estuviera respaldado por reservas netas estrictas (los otros dos escalones están en la tarjeta de arriba y en la página Convertibilidad).\nComparación: cotizaciones de mercado entre sí y contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio."
  },
  {
   "pagina": "Dólar",
@@ -373,7 +373,7 @@
   "tipo": "card",
   "x": 843.1,
   "y": 358.6,
-  "texto": "Qué es: un texto que se redacta solo, en cada actualización de datos, con los últimos valores. Compara el dólar oficial y el MEP con el dólar de convertibilidad (base monetaria dividida reservas netas, estimación propia).\nQué muestra esta tarjeta: cuánto valdría el dólar si la base monetaria estuviera respaldada por reservas netas, qué tan por debajo de ese valor está el oficial y cuál es la brecha del MEP.\nCómo leerlo: es una explicación en palabras de lo que muestran las tarjetas y gráficos de esta página; no es una opinión.\nComparación: oficial y MEP contra el dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos."
+  "texto": "Qué es: un texto que se redacta solo, en cada actualización de datos, con los últimos valores. Compara el dólar oficial y el MEP con el dólar de convertibilidad (base monetaria dividida reservas, estimación propia) en sus tres escalones: sobre reservas brutas, sobre netas sin deuda de corto plazo y sobre netas estrictas.\nQué muestra esta tarjeta: cuánto valdría el dólar en cada escalón, cuáles supera el oficial y cuál es la brecha del MEP.\nCómo leerlo: es una explicación en palabras de lo que muestran las tarjetas y gráficos de esta página; no es una opinión.\nComparación: oficial y MEP contra los tres escalones del dólar de convertibilidad.\nFuente: BCRA y ArgentinaDatos; convertibilidad: cálculo propio."
  },
  {
   "pagina": "Dólar",
@@ -389,7 +389,7 @@
   "tipo": "lineChart",
   "x": 645,
   "y": 511.2,
-  "texto": "Qué es: el dólar real (o a pesos constantes) es el precio del dólar corregido por inflación: cuántos pesos de hoy costaba un dólar en cada mes (promedio mensual deflactado por el IPC).\nQué muestra este gráfico: el oficial, el MEP y el dólar de convertibilidad en pesos constantes.\nCómo leerlo: si la línea sube, el dólar se encareció más que los precios; si baja, se abarató en términos reales (el peso se aprecia).\nComparación: permite comparar épocas distintas sin el efecto de la inflación, y las tres series entre sí.\nFuente: BCRA, ArgentinaDatos e INDEC; cálculo propio."
+  "texto": "Qué es: el dólar real (o a pesos constantes) es el precio del dólar corregido por inflación: cuántos pesos de hoy costaba un dólar en cada mes (promedio mensual deflactado por el IPC).\nQué muestra este gráfico: el oficial, el MEP y el dólar de convertibilidad sobre reservas netas estrictas, en pesos constantes.\nCómo leerlo: si la línea sube, el dólar se encareció más que los precios; si baja, se abarató en términos reales (el peso se aprecia).\nComparación: permite comparar épocas distintas sin el efecto de la inflación, y las tres series entre sí.\nFuente: BCRA, ArgentinaDatos e INDEC; cálculo propio."
  },
  {
   "pagina": "Convertibilidad",

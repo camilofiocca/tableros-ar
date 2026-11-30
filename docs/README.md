@@ -81,6 +81,18 @@ No llevan "?" los segmentadores, el navegador de páginas, los cuadros de texto,
 - Si el navegador deja de devolver capturas de pantalla (error de tiempo de espera), el trabajo por JavaScript sigue funcionando; la confirmación se lee del DOM.
 - El informe se abre en la última página en la que se guardó: antes de terminar, guardar parado en **Resumen** para que abra ahí.
 
+## Dólar de convertibilidad en tres escalones (decisión D4, 30/11/2026)
+
+- La tarjeta principal de la página **Dólar** (`dol_k4`, tarjeta de varias filas) muestra los tres escalones juntos, al último dato:
+  **Brutas** = base monetaria / reservas brutas; **Netas** = base / (brutas − encajes en dólares − swap con China), sin restar
+  la deuda de corto plazo; **Estrictas** = base / (netas − repos, BOPREAL y organismos de corto plazo). Medidas
+  `Escalón 1 sobre brutas`, `Escalón 2 netas sin deuda corta` y `Escalón 3 netas estrictas`; título `Etiqueta Convertibilidad escalones`.
+- Constantes (iguales en notebook y DAX): swap 18.000, deuda de corto plazo 6.000, piso de netas 5.000 (por debajo, el escalón queda vacío).
+- La serie diaria `dolar_convertibilidad` de la planilla sigue siendo la estricta: es la que grafican "Dólar oficial, de mercado
+  y de convertibilidad" y "Dólar a pesos de hoy" (en la leyenda: "Convertibilidad (estrictas)").
+- "Lectura del dólar", el recuadro "¿Qué es el dólar de convertibilidad?", el Glosario y el texto automático del notebook
+  (hoja `resumen`, fila Cambiario y monetario) dicen los tres valores y cuáles supera el oficial mayorista.
+
 ## Automatización confiable de Macro (29/11/2026)
 
 - **Problema:** las corridas programadas (cron) de GitHub llegaban tarde o se salteaban: unas 4 por día hábil en vez de 26.
