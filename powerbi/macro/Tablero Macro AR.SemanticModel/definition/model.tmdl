@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["UrlPlanilla","series","series_diarias","indicadores","kpis","resumen","provincias","prov_datos","prov_indicadores","cobertura","actualizacion"]
+annotation PBI_QueryOrder = ["UrlPlanilla","series","series_diarias","indicadores","kpis","resumen","provincias","prov_datos","prov_indicadores","cobertura","actualizacion","deuda","deuda_series"]
 
 annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop","DaxQueryView_Desktop"]
 
