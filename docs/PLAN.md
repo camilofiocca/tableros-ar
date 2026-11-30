@@ -3,8 +3,8 @@
 Plan completo y prompts: doc 'Plan maestro' del proyecto Tableros Power BI en Claude.
 
 Alcance actual (desde 2026-11-29): **solo Tablero Macro AR**. Energía y Elecciones quedan para después.
-Decisiones: D1 (a) repo fuera de OneDrive · D2 (a) PBIP en el repo es la fuente de verdad · D3: disparador dentro de GitHub ("Reloj Macro"), sin Apps Script.
-Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7 (borrados).
+Decisiones: D1 (a) repo fuera de OneDrive · D2 (a) PBIP en el repo es la fuente de verdad · D3: disparador dentro de GitHub ("Reloj Macro"), sin Apps Script · D4 (2026-11-30): la tarjeta principal de convertibilidad muestra los tres escalones juntos (brutas, netas sin deuda de corto plazo, netas estrictas) · D7: borrados de Macro hechos con lista previa.
+Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 
 ## Fase 0 — Preparar la computadora
 - [x] 0.1 Git 2.56.1 y GitHub CLI 2.106.0 instalados; `gh auth status` = camilofiocca (2026-11-29)
@@ -29,7 +29,7 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 - [x] 3.1 Macro en la web sin cambios de definición desde el 24/11 (comparado informe y modelo); .pbix de OneDrive reemplazado por la copia del 29/11, anterior en _respaldo (2026-11-29)
 - [x] 3.2 Tablero Macro AR como PBIP en powerbi/macro: 14 páginas, 194 visuales, 16 tablas, 219 medidas (commit 613e8cb, 2026-11-29)
 - [x] 3.3 Nueva regla de sincronización en CLAUDE.md y docs/README.md (falta que Camilo la copie a las instrucciones del proyecto en Claude) (2026-11-29)
-- [x] 3.4 scripts/powerbi/auditar_ayuda.py: 102/102 "?" de Macro OK contra docs/ayuda_macro.json (2026-11-29)
+- [x] 3.4 scripts/powerbi/auditar_ayuda.py: 103/103 (con dat_aviso) "?" de Macro OK contra docs/ayuda_macro.json (2026-11-29)
 - [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
 
 ## Fase 4 — Automatización confiable (Macro)
@@ -39,12 +39,15 @@ Pendientes de decisión: D4 (reservas netas), D5 (PR #1), D6 (pbix Energía), D7
 - [x] 4.4 Power BI web: refresco programado activo en Macro (próximo 30/11 8:30); sin cambios (2026-11-29)
 
 ## Fase 5 — Backlog de Macro
-- [ ] 5.3 Reservas netas según D4 (espera la decisión de Camilo) — con PR
-- [ ] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — PR #2 abierto, espera merge
-- [ ] 5.5 Compras del BCRA (serie 78 de la API v4) en el ETL — PR #3 abierto, espera merge; visual a definir (meta oficial de compras USD 10.000 M vs. meta FMI sobre reservas netas)
-- [x] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP) + "Cómo actualizar" al día (2026-11-29; falta publicar)
-- [x] 5.7 Aviso visible de fuentes atrasadas en Datos (tarjeta dat_aviso con Aviso fuentes y Color aviso fuentes, con su "?") (2026-11-29; falta publicar)
+- [ ] 5.3 Reservas netas según D4: tarjeta principal con los tres escalones (Resumen y Dólar), Glosario, "?" y docs — en rama + PR
+- [x] 5.4 Tres escalones de convertibilidad y "qué cambió esta semana" en el notebook — PR #2 mergeado (906e6a6, 2026-11-30)
+- [x] 5.5 Compras del BCRA (serie 78 de la API v4) en el ETL — PR #3 mergeado (6bb6feb, 2026-11-30); queda definir el visual (meta oficial de compras USD 10.000 M vs. meta FMI sobre reservas netas)
+- [x] 5.6 Boletín Mensual de Finanzas en "Datos y fuentes" (PBIP) + "Cómo actualizar" al día (2026-11-29; publicado el 30/11)
+- [x] 5.7 Aviso visible de fuentes atrasadas en Datos (tarjeta dat_aviso con Aviso fuentes y Color aviso fuentes, con su "?") (2026-11-29; publicado el 30/11)
 - [ ] 5.1, 5.2, 5.8 a 5.11 — Energía, Elecciones y Google Doc: fuera del alcance actual
+
+## Publicación
+- [x] 2026-11-30 Macro publicado desde el PBIP (Mi área de trabajo → Reemplazar); refresco web OK; .pbix de OneDrive reemplazado por la copia publicada (anterior en _respaldo) y duplicado de Descargas a la Papelera
 
 ## Fase 6 — Usos extra
 - [ ] 6.1 a 6.5 — más adelante
