@@ -6,7 +6,7 @@
     "y": 471.8,
     "z": 1200,
     "height": 236.2,
-    "width": 409.3,
+    "width": 304.5,
     "tabOrder": 13000
   },
   "visual": {
@@ -316,7 +316,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -348,7 +348,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dólar mayorista: nominal y a pesos de hoy ($ por USD)'"
+                  "Value": "'Dólar mayorista: nominal y real ($ por USD)'"
                 }
               }
             }

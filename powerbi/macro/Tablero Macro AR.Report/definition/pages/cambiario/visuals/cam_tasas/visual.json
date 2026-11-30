@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cam_tasas",
   "position": {
-    "x": 435.3,
+    "x": 330.5,
     "y": 471.8,
     "z": 1300,
     "height": 236.2,
-    "width": 409.3,
+    "width": 304.5,
     "tabOrder": 14000
   },
   "visual": {
@@ -316,7 +316,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
