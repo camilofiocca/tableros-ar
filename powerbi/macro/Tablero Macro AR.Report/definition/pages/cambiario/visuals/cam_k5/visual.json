@@ -28,7 +28,7 @@
               },
               "queryRef": "Medidas.Compras BCRA en el año (USD M)",
               "nativeQueryRef": "Compras BCRA en el año (USD M)",
-              "displayName": "Compras netas del BCRA (USD M)"
+              "displayName": "Compras netas (USD M)"
             }
           ]
         }

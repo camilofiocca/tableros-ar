@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "map_comp",
   "position": {
-    "x": 642,
+    "x": 546,
     "y": 720,
     "z": 1700,
     "height": 360,
-    "width": 622,
+    "width": 718,
     "tabOrder": 18000
   },
   "visual": {
@@ -43,7 +43,7 @@
               },
               "queryRef": "Medidas.Prov: empleo privado",
               "nativeQueryRef": "Prov: empleo privado",
-              "displayName": "Empleo privado (miles)"
+              "displayName": "Empleo (miles)"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "Medidas.Prov: empleo privado var. i.a.",
               "nativeQueryRef": "Prov: empleo privado var. i.a.",
-              "displayName": "Empleo var. % i.a."
+              "displayName": "Empleo % i.a."
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "Medidas.Prov: exportaciones totales",
               "nativeQueryRef": "Prov: exportaciones totales",
-              "displayName": "Expo. totales (USD M)"
+              "displayName": "Expo. (USD M)"
             },
             {
               "field": {
@@ -88,7 +88,7 @@
               },
               "queryRef": "Medidas.Prov: exportaciones var. anual",
               "nativeQueryRef": "Prov: exportaciones var. anual",
-              "displayName": "Expo. var. % anual"
+              "displayName": "Expo. % anual"
             },
             {
               "field": {
@@ -148,7 +148,7 @@
               },
               "queryRef": "Medidas.Prov: expo combustibles y energía",
               "nativeQueryRef": "Prov: expo combustibles y energía",
-              "displayName": "Combust. y energía"
+              "displayName": "Energía"
             }
           ]
         }

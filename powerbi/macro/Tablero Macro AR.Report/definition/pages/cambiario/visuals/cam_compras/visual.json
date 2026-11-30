@@ -47,7 +47,7 @@
               },
               "queryRef": "Medidas.Compras BCRA acumuladas en el año",
               "nativeQueryRef": "Compras BCRA acumuladas en el año",
-              "displayName": "Compras acumuladas"
+              "displayName": "Acumulado"
             },
             {
               "field": {
@@ -62,7 +62,7 @@
               },
               "queryRef": "Medidas.Meta de compras del año (USD M)",
               "nativeQueryRef": "Meta de compras del año (USD M)",
-              "displayName": "Meta 2026 (piso)"
+              "displayName": "Meta"
             },
             {
               "field": {
@@ -77,7 +77,7 @@
               },
               "queryRef": "Medidas.Proyección alta de compras (USD M)",
               "nativeQueryRef": "Proyección alta de compras (USD M)",
-              "displayName": "Proyección alta"
+              "displayName": "Proy. alta"
             }
           ]
         }
@@ -409,7 +409,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Compras del BCRA en el año vs. meta (USD M)'"
+                  "Value": "'Compras del BCRA vs. meta (USD M)'"
                 }
               }
             }
