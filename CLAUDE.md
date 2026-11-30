@@ -45,6 +45,8 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - Medidas de "último dato": parten de `Fin del período` =
   `CALCULATE ( MAX ( Calendario[Fecha] ), REMOVEFILTERS ( Rangos[Rango] ) )`.
   Nunca `REMOVEFILTERS ( Rangos )` entero (tira también el filtro del segmentador de fechas).
+- Segmentadores de fecha ("desde/hasta") sin rango guardado: la ventana por defecto la da el botón de período
+  "3 años". Si un `*_periodo/visual.json` trae `startDate`/`endDate` o un `filter` con fechas, quitarlo antes del commit.
 - Tablas mensuales se relacionan con `Calendario` por la columna oculta `'Año-Mes'`
   (muchos a muchos, filtro Calendario → tabla).
 - Los "?" de cada visual tienen cinco partes: Qué es, Qué muestra, Cómo leerlo, Comparación,
