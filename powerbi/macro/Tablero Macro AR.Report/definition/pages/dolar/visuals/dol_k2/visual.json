@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "dol_k2",
   "position": {
-    "x": 435.3,
+    "x": 525.1,
     "y": 112,
-    "z": 700,
+    "z": 800,
     "height": 84,
-    "width": 199.7,
-    "tabOrder": 8000
+    "width": 159.7,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",

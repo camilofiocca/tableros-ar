@@ -57,6 +57,21 @@
                       "Entity": "Medidas"
                     }
                   },
+                  "Property": "Dólar BNA"
+                }
+              },
+              "queryRef": "Medidas.Dólar BNA",
+              "nativeQueryRef": "Dólar BNA",
+              "displayName": "BNA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
                   "Property": "Dólar MEP"
                 }
               },
@@ -305,6 +320,24 @@
           },
           "selector": {
             "metadata": "Medidas.Oficial mayorista"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F8A70'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Dólar BNA"
           }
         },
         {

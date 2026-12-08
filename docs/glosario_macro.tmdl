@@ -56,7 +56,7 @@ createOrReplace
 					{25, "3. Actividad y empleo", "Salario real", "Salario nominal corregido por inflación. Si crece más que el IPC, los salarios le ganan a los precios y mejora el poder de compra."},
 					{26, "3. Actividad y empleo", "Empleo privado registrado", "Cantidad de trabajadores asalariados del sector privado registrados en la seguridad social."},
 					{27, "4. Dólar y reservas", "Dólar mayorista (A3500)", "Tipo de cambio de referencia que publica el BCRA para el mercado mayorista (Comunicación A 3500). Es la base de muchos contratos y de los bonos atados al dólar."},
-					{28, "4. Dólar y reservas", "Dólar minorista", "Cotización a la que las personas compran y venden dólares en los bancos."},
+					{28, "4. Dólar y reservas", "Dólar minorista", "Cotización a la que las personas compran y venden dólares en los bancos. En el tablero figura el del Banco Nación (dólar oficial BNA, precio de venta sin impuestos)."},
 					{29, "4. Dólar y reservas", "Dólar blue", "Cotización del dólar en el mercado informal, fuera del circuito oficial."},
 					{30, "4. Dólar y reservas", "Dólar MEP (bolsa)", "Dólar que se obtiene de forma legal comprando un bono o una acción en pesos y vendiéndolo en dólares dentro del país."},
 					{31, "4. Dólar y reservas", "Dólar CCL (contado con liquidación)", "Similar al MEP, pero los dólares se liquidan en una cuenta del exterior."},

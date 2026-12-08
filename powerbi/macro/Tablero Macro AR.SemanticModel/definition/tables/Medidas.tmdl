@@ -555,6 +555,11 @@ table Medidas
 		displayFolder: Dólar
 		lineageTag: 4b1b13b9-1d31-4f0d-8890-7ba7da0378e2
 
+	measure 'Dólar BNA' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_bna" )
+		formatString: #,0.0
+		displayFolder: Dólar
+		lineageTag: d3b4cee0-a140-49af-9977-f7b68a379a96
+
 	measure 'Dólar convertibilidad' = CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_convertibilidad" )
 		formatString: #,0.0
 		displayFolder: Dólar
@@ -610,6 +615,16 @@ table Medidas
 		displayFolder: Últimos datos
 		lineageTag: c881828e-64ba-45d6-b6e2-17e32bb81875
 
+	measure 'BNA ($ por USD)' =
+			VAR fin = [Fin del período]
+			VAR f =
+			    CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_bna", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin )
+			RETURN
+			    CALCULATE ( SUM ( series_diarias[valor] ), series_diarias[id_indicador] = "dolar_bna", series_diarias[fecha] = f, REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ) )
+		formatString: #,0.0
+		displayFolder: Últimos datos
+		lineageTag: 3ea7156f-2136-431f-af89-c1c06aea216e
+
 	measure 'Convertibilidad ($ por USD)' =
 			VAR fin = [Fin del período]
 			VAR f =
@@ -638,6 +653,10 @@ table Medidas
 	measure 'Etiqueta MEP' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_mep", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Mercado · " & FORMAT ( f, "dd/mm/yyyy" )
 		displayFolder: Etiquetas
 		lineageTag: b9a93729-707b-4570-86eb-9fb4cd372373
+
+	measure 'Etiqueta BNA' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_bna", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Banco Nación · " & FORMAT ( f, "dd/mm/yyyy" )
+		displayFolder: Etiquetas
+		lineageTag: d13b1f97-2b0c-4b55-80d5-864214626607
 
 	measure 'Etiqueta Convertibilidad' = VAR fin = [Fin del período] VAR f = CALCULATE ( MAX ( series_diarias[fecha] ), series_diarias[id_indicador] = "dolar_convertibilidad", REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Rangos ), series_diarias[fecha] <= fin ) RETURN "Convertibilidad · " & FORMAT ( f, "dd/mm/yyyy" )
 		displayFolder: Etiquetas
