@@ -86,18 +86,43 @@ proximo_turno() {
   done
 }
 
+# Día hábil cuyos turnos le tocan a esta corrida del Reloj: hoy si todavía quedan turnos
+# (y no es sábado ni domingo); si no, el próximo día de lunes a viernes. Formato AAAA-MM-DD.
+dia_objetivo() {
+  local t=$1 d
+  d=$(date -d "@$t" +%Y-%m-%d)
+  if (( 10#$(date -d "@$t" +%H%M) >= 10#$ULTIMO_TURNO )); then d=$(date -d "$d +1 day" +%Y-%m-%d); fi
+  while (( $(date -d "$d" +%u) > 5 )); do d=$(date -d "$d +1 day" +%Y-%m-%d); done
+  echo "$d"
+}
+
+# Modo CALCULAR_DIA=1: solo decide el día de la corrida (lo usa el primer trabajo del workflow).
+if [[ "${CALCULAR_DIA:-0}" == "1" ]]; then
+  d=$(dia_objetivo "$inicio")
+  echo "Día de esta corrida del Reloj: $d"
+  [[ -n "${GITHUB_OUTPUT:-}" ]] && echo "dia=$d" >> "$GITHUB_OUTPUT"
+  exit 0
+fi
+
+DIA=${DIA:-$(dia_objetivo "$inicio")}
+primero=$(date -d "$DIA ${PRIMER_TURNO:0:2}:${PRIMER_TURNO:2:2}" +%s)
+ultimo=$(date -d "$DIA ${ULTIMO_TURNO:0:2}:${ULTIMO_TURNO:2:2}" +%s)
+fin_tramo=$((inicio + TRAMO_SEG))
+echo "Turnos del $DIA (de $PRIMER_TURNO a $ULTIMO_TURNO)"
+
 disparados=0
 while true; do
   t=$(proximo_turno)
-  dia=$(date -d "@$t" +%u)
-  hm=$((10#$(date -d "@$t" +%H%M)))
-  if (( dia > 5 )); then echo "Fin de semana: no hay turnos."; break; fi
-  if (( hm > 10#$ULTIMO_TURNO )); then echo "Terminaron los turnos de hoy."; break; fi
-  if (( hm < 10#$PRIMER_TURNO )); then
-    t=$(date -d "$(date -d "@$t" +%Y-%m-%d) 08:07" +%s)
-  fi
-  if (( t - inicio > TRAMO_SEG )); then
-    echo "Fin del tramo: el próximo turno ($(date -d "@$t" +%H:%M)) lo toma el tramo siguiente."
+  (( t < primero )) && t=$primero
+  if (( t > ultimo )); then echo "Terminaron los turnos del $DIA."; break; fi
+  if (( t > fin_tramo )); then
+    # El próximo turno cae después de este tramo (por ejemplo, de noche o en el fin de semana):
+    # se espera hasta el final del tramo y sigue el tramo siguiente.
+    espera=$((fin_tramo - $(ahora)))
+    if (( espera > 0 )); then
+      echo "Próximo turno $(date -d "@$t" '+%a %d/%m %H:%M'): lo toma un tramo siguiente (espero ${espera} s)"
+      esperar "$espera"
+    fi
     break
   fi
   espera=$((t - $(ahora)))
@@ -116,3 +141,6 @@ if (( disparados > 0 )); then
   prueba || sleep 20
   revisar_resultados "$inicio"
 fi
+
+[[ "${SIMULAR:-0}" == "1" ]] && echo "FIN_VIRTUAL=$(ahora)"
+exit 0

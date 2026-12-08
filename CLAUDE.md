@@ -23,7 +23,8 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - Horarios (UTC): Macro `7,37 11-22 * * 1-5` y `7 23 * * 1-5`; Energía `17 12,21 * * 1-5`.
   Además, "Reloj Macro" (`.github/workflows/reloj-macro.yml` + `scripts/automatizacion/reloj_macro.sh`):
   arranca a la mañana y dispara el ETL de Macro con workflow_dispatch a las :07 y :37, de 08:07 a 20:07 ART,
-  días hábiles (los cron solos llegan tarde o se saltean), en tres tramos dentro de una misma corrida.
+  días hábiles (los cron solos llegan tarde o se saltean). Cada corrida cubre un día hábil en tramos encadenados
+  y al final se relanza sola para el día hábil siguiente (el cron del Reloj queda solo de respaldo).
   Si un ETL disparado falla, el Reloj queda en rojo y llega el mail. Probarlo: Run workflow con "probar" tildado.
 - La credencial de Google vive solo en el secreto `GOOGLE_SA_JSON` (cuenta de servicio
   `etl-tableros@tableros-ar.iam.gserviceaccount.com`).
