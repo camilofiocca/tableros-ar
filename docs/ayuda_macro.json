@@ -315,15 +315,23 @@
   "pagina": "Dólar",
   "visual": "dol_k0",
   "tipo": "card",
-  "x": 16,
+  "x": 16.0,
   "y": 112,
   "texto": "Qué es: el dólar oficial mayorista es la cotización con la que operan bancos y empresas en el mercado de cambios; el BCRA la publica como Comunicación A 3500. Es la referencia del tipo de cambio oficial.\nQué muestra esta tarjeta: cuántos pesos cuesta un dólar según ese precio, último dato disponible.\nCómo leerlo: si sube, el peso se deprecia. Es la cotización de referencia de la banda cambiaria.\nComparación: contra el MEP, el CCL y el blue, y contra el dólar de convertibilidad.\nFuente: BCRA."
  },
  {
   "pagina": "Dólar",
+  "visual": "dol_k6",
+  "tipo": "card",
+  "x": 185.7,
+  "y": 112,
+  "texto": "Qué es: el dólar oficial del Banco Nación es la cotización minorista a la que el banco le vende dólares a las personas (precio de venta, sin impuestos).\nQué muestra esta tarjeta: cuántos pesos cuesta un dólar en el Banco Nación, último dato disponible (la fecha figura en el título).\nCómo leerlo: es el precio oficial al público; suele estar unos pesos por encima del mayorista, que es el que usan los bancos y las empresas entre sí.\nComparación: contra el oficial mayorista (primera tarjeta de la fila), el MEP, el CCL y el blue, y en el gráfico de cotizaciones de abajo a la izquierda.\nFuente: ArgentinaDatos (cotización del Banco Nación)."
+ },
+ {
+  "pagina": "Dólar",
   "visual": "dol_k1",
   "tipo": "card",
-  "x": 225.7,
+  "x": 355.4,
   "y": 112,
   "texto": "Qué es: el dólar MEP (Mercado Electrónico de Pagos) es un dólar financiero legal: se obtiene comprando un bono o una acción en pesos y vendiéndolo por dólares dentro del país.\nQué muestra esta tarjeta: cuántos pesos cuesta un dólar MEP, último dato disponible.\nCómo leerlo: es el dólar financiero más usado como referencia; si se aleja del oficial, crece la brecha.\nComparación: contra el oficial mayorista (la diferencia es la brecha MEP, tarjeta de la derecha) y contra el CCL.\nFuente: ArgentinaDatos."
  },
@@ -331,7 +339,7 @@
   "pagina": "Dólar",
   "visual": "dol_k2",
   "tipo": "card",
-  "x": 435.3,
+  "x": 525.1,
   "y": 112,
   "texto": "Qué es: el dólar CCL (contado con liquidación) se obtiene comprando un activo en pesos y vendiéndolo por dólares en el exterior; permite sacar dólares del país.\nQué muestra esta tarjeta: cuántos pesos cuesta un dólar CCL, último dato disponible.\nCómo leerlo: es una referencia del dólar financiero para operar fuera del país; suele estar cerca del MEP.\nComparación: contra el MEP (el otro dólar financiero) y contra el oficial mayorista.\nFuente: ArgentinaDatos."
  },
@@ -339,7 +347,7 @@
   "pagina": "Dólar",
   "visual": "dol_k3",
   "tipo": "card",
-  "x": 645,
+  "x": 694.8,
   "y": 112,
   "texto": "Qué es: el dólar blue es el que se compra y vende en el mercado informal, fuera del sistema bancario y sin registro oficial.\nQué muestra esta tarjeta: cuántos pesos cuesta un dólar blue, último dato disponible (la fecha figura en el título).\nCómo leerlo: refleja el precio informal; su distancia con el oficial indica tensión cambiaria.\nComparación: contra el oficial mayorista, el MEP y el CCL, y en el gráfico de cotizaciones de abajo a la izquierda.\nFuente: ArgentinaDatos."
  },
@@ -347,7 +355,7 @@
   "pagina": "Dólar",
   "visual": "dol_k4",
   "tipo": "card",
-  "x": 854.7,
+  "x": 864.5,
   "y": 112,
   "texto": "Qué es: el dólar de convertibilidad es un valor teórico, de estimación propia: la base monetaria (los pesos emitidos) dividida por las reservas del BCRA. Dice a qué precio se podrían respaldar todos los pesos en circulación con esas reservas.\nQué muestra esta tarjeta: ese valor en pesos por dólar, al último dato, en tres escalones según qué reservas se cuenten: Brutas (todas las reservas); Netas (brutas menos los encajes en dólares y el swap con China, sin restar deuda de corto plazo); Estrictas (además se restan repos, BOPREAL y organismos de corto plazo).\nCómo leerlo: no es una cotización de mercado. Cuanto más se restan pasivos, menos reservas quedan y más alto sale el escalón; si el oficial está por encima de un escalón, esas reservas alcanzan para cubrir la base monetaria. Si las reservas quedan por debajo del mínimo para calcularlo, el escalón queda vacío.\nComparación: contra el dólar oficial mayorista (primera tarjeta de la fila); el detalle de cada escalón está en la página Convertibilidad.\nFuente: BCRA; cálculo propio."
  },
@@ -355,7 +363,7 @@
   "pagina": "Dólar",
   "visual": "dol_k5",
   "tipo": "card",
-  "x": 1064.3,
+  "x": 1104.3,
   "y": 112,
   "texto": "Qué es: la brecha cambiaria es la diferencia porcentual entre el dólar MEP (financiero) y el oficial mayorista: MEP dividido oficial, menos 1.\nQué muestra esta tarjeta: cuánto más caro es hoy el MEP que el oficial.\nCómo leerlo: 0% = valen lo mismo; cuanto mayor, más se separa el dólar financiero del oficial, lo que suele reflejar tensión o restricciones cambiarias.\nComparación: MEP contra oficial en el último dato; el gráfico de brecha de abajo muestra cómo evolucionó.\nFuente: BCRA y ArgentinaDatos; cálculo propio."
  },
@@ -795,7 +803,7 @@
   "pagina": "Mapa",
   "visual": "map_comp",
   "tipo": "tableEx",
-  "x": 642,
+  "x": 546,
   "y": 720,
   "texto": "Qué es: una tabla con los 8 indicadores provinciales del tablero: empleo privado registrado (SIPA) y exportaciones (INDEC) en total, en variación y por rubro (productos primarios, manufacturas de origen agropecuario MOA, manufacturas de origen industrial MOI, combustibles y energía).\nQué muestra esta tabla: el último dato de cada indicador para las provincias elegidas (todas, si no elegiste ninguna); el título dice el mes del empleo y el año de las exportaciones.\nCómo leerlo: cada fila es una provincia; se puede ordenar por cualquier columna con un clic en el encabezado. Empleo en miles de personas, exportaciones en millones de USD y variaciones en %.\nComparación: provincias entre sí en todos los indicadores a la vez, sin cambiar el indicador del mapa.\nFuente: SIPA (Secretaría de Trabajo) e INDEC."
  },
