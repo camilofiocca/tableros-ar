@@ -1,0 +1,62 @@
+createOrReplace
+
+	table Glosario
+
+		column Orden
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: [Orden]
+			isHidden
+
+		column Bloque
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Bloque]
+
+		column Término
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Término]
+			sortByColumn: Orden
+
+		column Significado
+			dataType: string
+			summarizeBy: none
+			sourceColumn: [Significado]
+
+		partition Glosario = calculated
+			mode: import
+			source =
+					DATATABLE("Orden", INTEGER, "Bloque", STRING, "Término", STRING, "Significado", STRING,
+					{
+					{1, "1. Conceptos generales", "Variación interanual (i.a.)", "Cuánto cambió un dato respecto del mismo mes del año anterior. En energía es la comparación clave, porque el consumo de gas y electricidad depende mucho de la época del año."},
+					{2, "1. Conceptos generales", "Suma de 12 meses (acumulado móvil)", "Suma de los últimos doce meses disponibles. Quita la estacionalidad y muestra la tendencia del año completo."},
+					{3, "1. Conceptos generales", "Fuente atrasada", "Serie cuyo último dato tiene más meses de rezago que lo normal para esa fuente. El tablero la marca con ⚠ en la página de cobertura."},
+					{4, "1. Conceptos generales", "Polaridad", "Define si que un indicador suba es bueno (+1, por ejemplo la producción), malo (-1, por ejemplo las importaciones) o neutro (0). Se usa para pintar los semáforos."},
+					{5, "2. Electricidad", "Potencia instalada (MW)", "Capacidad máxima que pueden entregar al mismo tiempo todas las centrales conectadas al sistema, en megavatios. No es lo que se genera, sino lo que se podría generar."},
+					{6, "2. Electricidad", "Megavatio (MW) y gigavatio hora (GWh)", "El MW mide potencia (capacidad en un instante). El GWh mide energía (potencia sostenida en el tiempo): 1 GWh es 1.000 MW funcionando una hora."},
+					{7, "2. Electricidad", "Demanda eléctrica", "Energía que consumen los usuarios del sistema interconectado en el mes, en GWh. Se abre en residencial, comercio e industria chica, y grandes usuarios."},
+					{8, "2. Electricidad", "Grandes usuarios (GUMA/GUME)", "Industrias y comercios grandes que compran la energía directamente en el mercado mayorista, sin pasar por la distribuidora."},
+					{9, "2. Electricidad", "Potencia máxima (pico de demanda)", "Mayor potencia que pidió el sistema en un momento del mes. Suele darse en olas de calor o de frío y marca cuánta capacidad hace falta."},
+					{10, "2. Electricidad", "Matriz eléctrica", "Composición de la potencia instalada por tecnología: térmica fósil, hidráulica, nuclear y renovables (eólica, solar, biomasa, pequeños aprovechamientos hidráulicos)."},
+					{11, "2. Electricidad", "Renovables (Ley 27.191)", "Eólica, solar, biomasa, biogás y pequeñas hidráulicas de hasta 50 MW. La ley fija metas de participación en el consumo eléctrico. Las grandes represas no cuentan como renovables a ese fin."},
+					{12, "2. Electricidad", "Térmica fósil", "Centrales que queman gas, gasoil, fueloil o carbón: ciclos combinados, turbinas de gas, turbovapor y motores diésel."},
+					{13, "2. Electricidad", "CAMMESA", "Compañía Administradora del Mercado Mayorista Eléctrico. Despacha las centrales y publica los datos de demanda, generación y potencia."},
+					{14, "3. Petróleo y gas", "Miles de barriles por día (kbbl/d)", "Unidad de producción de petróleo. Un barril tiene 159 litros. Se expresa por día para comparar meses de distinta duración."},
+					{15, "3. Petróleo y gas", "Millones de m³ por día (MMm³/d)", "Unidad de producción y consumo de gas natural. Se expresa por día para comparar meses de distinta duración; multiplicada por los días del mes da el volumen mensual."},
+					{16, "3. Petróleo y gas", "Operadora", "Empresa que opera las áreas de producción (YPF, Vista, Pan American, Tecpetrol, etc.). La producción por empresa se toma de la Secretaría de Energía."},
+					{17, "3. Petróleo y gas", "Concentración (tres mayores)", "Porcentaje de la producción total que aportan las tres operadoras más grandes. Cuanto más alto, más depende el sector de pocas empresas."},
+					{18, "3. Petróleo y gas", "Empalme del petróleo", "Desde 12/2025 el total país oficial dejó de publicarse a tiempo. El tablero lo estima sumando las principales operadoras y ajustando por su cobertura histórica (factor ×1,408). Cuando vuelva el dato oficial, se usa ese."},
+					{19, "3. Petróleo y gas", "Cobertura de las operadoras", "Parte de la producción total que explican las empresas que se suman en el empalme. Sirve para escalar la suma al total país."},
+					{20, "3. Petróleo y gas", "Refinación (petróleo procesado)", "Petróleo crudo que entra a las refinerías para producir combustibles. Fuente: SESCO (Secretaría de Energía)."},
+					{21, "3. Petróleo y gas", "SESCO", "Sistema de la Secretaría de Energía con datos de refinación y ventas de combustibles. No responde desde noviembre de 2025; el ETL lo retoma solo cuando vuelve."},
+					{22, "4. Gas natural", "Consumo de gas por sector", "Gas entregado a residenciales, industria, centrales eléctricas, GNC, comercios, entes oficiales y subdistribuidoras. Fuente: ENARGAS."},
+					{23, "4. Gas natural", "GNC", "Gas natural comprimido: gas que se usa como combustible para vehículos en las estaciones de servicio."},
+					{24, "4. Gas natural", "Subdistribuidoras", "Empresas o cooperativas que compran gas a una distribuidora y lo reparten en localidades chicas."},
+					{25, "4. Gas natural", "Balance de gas", "Producción menos consumo del mes, en MMm³/d. Negativo significa que el país consumió más de lo que produjo y tuvo que importar (GNL o gas de Bolivia) o usar reservas del sistema."},
+					{26, "4. Gas natural", "Meses con déficit (últ. 12)", "Cantidad de meses, en el último año, con balance de gas negativo. No cuenta exportaciones ni importaciones de gas."},
+					{27, "4. Gas natural", "ENARGAS", "Ente Nacional Regulador del Gas. Controla el transporte y la distribución y publica el gas entregado por sector."},
+					{28, "5. Comercio exterior", "Exportaciones de combustibles y energía", "Ventas al exterior del rubro Combustibles y energía del INDEC (petróleo crudo, gas, naftas, electricidad), en millones de dólares."},
+					{29, "5. Comercio exterior", "Importaciones de combustibles y lubricantes", "Compras al exterior de ese rubro del INDEC (gas natural licuado, gasoil, fueloil, lubricantes), en millones de dólares."},
+					{30, "5. Comercio exterior", "Saldo energético", "Exportaciones menos importaciones de energía. Positivo es superávit: el sector aporta dólares netos a la economía."}
+					})
