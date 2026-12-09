@@ -61,7 +61,11 @@ def registrar(med, PCT, PP, GRIS_VACIO):
                 ADDCOLUMNS ( ALL ( espacios ),
                     "@b", CALCULATE ( SUM ( bancas[bancas] ), bancas[camara] = "%s", bancas[vigente] = TRUE () ) ),
                 [@b] > 0 )
-        RETURN CONCATENATEX ( t, espacios[espacio_corto] & " " & [@b], " · ", [@b], DESC )""" % camara
+        VAR top3 = TOPN ( 3, t, [@b], DESC, espacios[orden], ASC )
+        VAR resto = SUMX ( t, [@b] ) - SUMX ( top3, [@b] )
+        RETURN
+            CONCATENATEX ( top3, espacios[espacio_corto] & " " & [@b], " · ", [@b], DESC )
+                & IF ( resto > 0, " · otros " & resto )""" % camara
 
     med('Diputados hoy (por espacio)', bancas_hoy('Diputados'), None, 'Congreso')
     med('Senadores hoy (por espacio)', bancas_hoy('Senado'), None, 'Congreso')
