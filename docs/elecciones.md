@@ -19,7 +19,7 @@ Google Sheets "Elecciones AR - Datos limpios"  ──►  Power BI (Tablero Elec
 | Base histórica | `data/elecciones/base_listas.csv` y `base_totales.csv` (`scripts/etl/elecciones_base.py`) |
 | Reglas de espacios | `data/elecciones/reglas_espacios.csv` y `espacios.csv` |
 | Mapa | `data/elecciones/mapa/provincias_ar.topojson` (lo lee Power BI por URL) y `provincias_svg.csv` (mapa SVG) |
-| Proyecto Power BI | se genera con `scripts/powerbi/build_elecciones.py`; copia en Drive: Tableros AR → Elecciones AR → 02 Power BI |
+| Proyecto Power BI | `powerbi/elecciones/` (PBIP; fuente de verdad del informe y del modelo, igual que Macro). Se generó con `scripts/powerbi/build_elecciones.py` |
 
 ## Fuentes y cobertura
 
@@ -61,7 +61,7 @@ Además, en GitHub Actions el notebook consulta la API pública de resultados de
 ## Modelo de Power BI
 
 - Conexión a la planilla por enlace público (`UrlPlanilla` = export xlsx), como Macro y Energía. En Power BI web: credencial **Anónima**, privacidad **Pública**.
-- Tablas: `elecciones`, `provincias`, `espacios`, `resultados` (provincia × lista o fórmula), `prov_eleccion` (provincia × elección: participación, ganador, margen, NEP), `nacional` (país × espacio o fórmula), `kpis`, `resumen`, `control`, `info`, `gob_elecciones`, `gob_resultados`, `gob_mapa`, `bancas`, `composicion`, `camara_anio`, `hemiciclo`, `presidentes` y `Medidas` (142 medidas; las nuevas están en `scripts/powerbi/elecciones_medidas_nuevas.py`).
+- Tablas: `elecciones`, `provincias`, `espacios`, `resultados` (provincia × lista o fórmula), `prov_eleccion` (provincia × elección: participación, ganador, margen, NEP), `nacional` (país × espacio o fórmula), `kpis`, `resumen`, `control`, `info`, `gob_elecciones`, `gob_resultados`, `gob_mapa`, `bancas`, `composicion`, `camara_anio`, `hemiciclo`, `presidentes` `Glosario` (tabla calculada, ver abajo) y `Medidas` (142 medidas; las nuevas están en `scripts/powerbi/elecciones_medidas_nuevas.py`).
 - Relaciones: `resultados`, `prov_eleccion` y `nacional` → `elecciones`; `resultados`, `prov_eleccion`, `gob_elecciones`, `gob_mapa` y `bancas` → `provincias`; `resultados`, `nacional`, `gob_elecciones`, `gob_mapa`, `bancas`, `composicion` y `presidentes` → `espacios`; `gob_resultados` → `gob_elecciones`; `bancas` y `composicion` → `camara_anio`.
 - **Segmentador de provincia** en Mapa, Provincia, Presidenciales, Intermedias, Congreso, Gobernadores, Por espacio, Evolución y Participación, sincronizado entre páginas (grupo `provincia`). Vacío = todo el país. Las series por espacio y la participación siguen a la provincia elegida (segmentador o clic en el mapa).
 - La elección elegida sale de `[Id elección]` (la de mayor `orden` dentro del filtro); los segmentadores son de selección única y arrancan en la última elección.
@@ -83,7 +83,16 @@ Además, en GitHub Actions el notebook consulta la API pública de resultados de
 11. **Gobernadores**: mapa de quién gobernaba cada provincia en el año elegido, provincias por espacio, gobernadores en ejercicio, historia de las elecciones a gobernador y evolución 1983-2025.
 12. **Presidentes**: tarjetas de los diez mandatos surgidos de las urnas, detalle de cada uno y años de gobierno por espacio.
 
-Orden en el navegador: Resumen, Mapa, Provincia, Presidenciales, Intermedias, Congreso, Gobernadores, Presidentes, Por espacio, Evolución, Participación, Datos.
+13. **Glosario**: 47 términos en cinco bloques (elecciones y cargos, votos y resultados, bancas y Congreso, espacios políticos, cómo leer el tablero), con segmentador por bloque.
+
+Orden en el navegador: Resumen, Mapa, Provincia, Presidenciales, Intermedias, Congreso, Gobernadores, Presidentes, Por espacio, Evolución, Participación, Datos, Glosario.
+
+## Ayuda "?" y Glosario (09/12/2026)
+
+- **73 visuales con "?"** en el encabezado (todas las tarjetas, gráficos, mapas, tablas y lecturas automáticas; no llevan los segmentadores, el navegador, los cuadros de texto, las notas de la elección, la tarjeta "Actualizado" ni la página oculta del mapa). Mismo formato de cinco partes que Macro y Energía: *Qué es / Qué muestra / Cómo leerlo / Comparación / Fuente*, sin valores fijos.
+- Textos en `scripts/powerbi/elecciones_ayuda.py` (las definiciones repetidas, como espacio político, intermedia, balotaje, votos positivos, margen, participación, D'Hondt o composición, están en `DEF` y se usan con la misma redacción). Copia de referencia: [`docs/ayuda_elecciones.json`](ayuda_elecciones.json). Auditoría: `python scripts/powerbi/auditar_ayuda.py powerbi/elecciones docs/ayuda_elecciones.json` (73/73 OK).
+- **Glosario:** tabla calculada `Glosario` (`DATATABLE` con Orden, Bloque, Término y Significado), generada por `scripts/powerbi/elecciones_glosario.py`; los diez espacios se toman de `data/elecciones/espacios.csv`. Si cambia una definición, actualizar el término, el "?" que la usa y este documento.
+- Arreglos de la misma tanda: columnas de espacio más anchas en las tablas de gobernadores, Congreso, Mapa e Intermedias (ya no cortan "Peronism o"); las tarjetas "Diputados hoy" y "Senadores hoy" muestran los tres espacios con más bancas y el resto como "otros" (en "Total del país" ya no quedan cortadas).
 
 Página oculta `tt_provincia`: información emergente del mapa (resultado de la provincia).
 
@@ -91,14 +100,21 @@ Página oculta `tt_provincia`: información emergente del mapa (resultado de la 
 
 Paso a paso en [elecciones_instalacion.md](elecciones_instalacion.md): carpeta `04 Elecciones AR` en la PC, abrir el PBIP, guardar como `.pbix`, publicar en Mi área de trabajo y configurar credenciales y actualización.
 
+## Sincronización (desde 09/12/2026)
+
+Igual que Macro: el PBIP de `powerbi/elecciones/` es la fuente de verdad. Para cambiar algo: pull → editar el PBIP (en Desktop o con Claude) → abrir `powerbi/elecciones/Tablero Elecciones AR.pbip` en Desktop y revisar → commit → publicar desde Desktop (Mi área de trabajo → Reemplazar), con la OK de Camilo. Si se edita en la web: bajar el `.pbix`, "Guardar como" PBIP encima de `powerbi/elecciones/`, revisar el diff, correr la auditoría de los "?" y hacer commit. El `.pbix` de `Tableros Argentina\04 Elecciones AR` queda solo como respaldo de lo publicado.
+
+`build_elecciones.py` genera el proyecto desde cero: sirve para armarlo de nuevo, pero **pisa** los cambios hechos a mano en Desktop o en la web. Una vez que el PBIP se guarde desde Desktop, editar el PBIP y no volver a regenerarlo sin comparar el diff.
+
 ## Cómo regenerar
 
 ```bash
 python scripts/etl/elecciones_base.py --cache /tmp/cache     # base histórica (solo si hay elección nueva)
 python scripts/etl/elecciones_mapa.py                        # geometría (una vez)
 python scripts/etl/elecciones_a_notebook.py                  # notebook desde el .py
-python scripts/powerbi/build_elecciones.py "out/Tablero Elecciones Argentina"
-python scripts/powerbi/pbir_validate.py "out/Tablero Elecciones Argentina" /ruta/json-schemas
+python scripts/powerbi/build_elecciones.py powerbi/elecciones   # ojo: pisa cambios hechos a mano
+python scripts/powerbi/pbir_validate.py powerbi/elecciones /ruta/json-schemas
+python scripts/powerbi/auditar_ayuda.py powerbi/elecciones docs/ayuda_elecciones.json
 ```
 
 `scripts/powerbi/tmdlcheck/` valida el modelo con la librería oficial de Microsoft (TOM): `dotnet run -- "<carpeta>/definition"`.

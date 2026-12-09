@@ -2,25 +2,27 @@
 
 ## Qué es
 ETL, automatización y proyectos de Power BI de los tableros de Argentina de Camilo Fiocca:
-Macro AR, Energía AR y Elecciones AR (este último todavía en el PR #1, rama `tablero-elecciones`).
+Macro AR, Energía AR y Elecciones AR (este último sin publicar todavía; documentación en `docs/elecciones.md`).
 Los notebooks bajan datos de APIs oficiales (INDEC/datos.gob.ar, BCRA API v4, ArgentinaDatos,
 CAMMESA/SSPM, Secretaría de Energía, Secretaría de Finanzas, fuentes electorales) y escriben en
-Google Sheets ("Macro AR - Datos limpios", "Energía AR - Datos limpios"). Power BI web lee esas
+Google Sheets ("Macro AR - Datos limpios", "Energía AR - Datos limpios", "Elecciones AR - Datos limpios"). Power BI web lee esas
 planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 
 ## Estructura
 - `notebooks/`: ETL de cada tablero (versión de referencia; Colab solo para mirar).
   Macro: `Tablero Macro AR - ETL v3.ipynb`. Energía: `Tablero Energia AR - ETL v2.1.ipynb`.
-- `scripts/etl/`: pasos auxiliares del ETL (`deuda_etl.py`, Boletín Mensual de Finanzas).
+  Elecciones: `Tablero Elecciones AR - ETL v1.ipynb` (se genera desde `scripts/etl/elecciones_etl_fuente.py`).
+- `scripts/etl/`: pasos auxiliares del ETL (`deuda_etl.py`, Boletín Mensual de Finanzas) y armado de la base electoral (`elecciones_*.py`).
+- `data/elecciones/`: bases, reglas de espacios y mapa de Elecciones.
 - `scripts/powerbi/`: scripts sobre los modelos de Power BI (filtro de fechas, auditoría de "?").
 - `powerbi/<tablero>/`: proyecto PBIP (informe PBIR + modelo TMDL). Fuente de verdad del informe.
 - `.github/workflows/actualizar.yml`: corridas programadas y manuales.
 - `docs/`: README técnico, PLAN.md (casillas del plan), glosario, textos de ayuda (`ayuda_*.json`).
 
 ## Cómo se corre
-- ETL en GitHub: Actions → "Actualizar tableros" → Run workflow. Input `tablero`: `ambos`, `macro`, `energia`.
+- ETL en GitHub: Actions → "Actualizar tableros" → Run workflow. Input `tablero`: `ambos`, `macro`, `energia`, `elecciones`, `todos`.
   Desde la terminal: `gh workflow run actualizar.yml -f tablero=macro`.
-- Horarios (UTC): Macro `7,37 11-22 * * 1-5` y `7 23 * * 1-5`; Energía `17 12,21 * * 1-5`.
+- Horarios (UTC): Macro `7,37 11-22 * * 1-5` y `7 23 * * 1-5`; Energía `17 12,21 * * 1-5`; Elecciones `47 12 * * 1` (lunes 09:47 ART).
   Además, "Reloj Macro" (`.github/workflows/reloj-macro.yml` + `scripts/automatizacion/reloj_macro.sh`):
   arranca a la mañana y dispara el ETL de Macro con workflow_dispatch a las :07 y :37, de 08:07 a 20:07 ART,
   días hábiles (los cron solos llegan tarde o se saltean). Cada corrida cubre un día hábil en tramos encadenados
@@ -53,6 +55,8 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - Los "?" de cada visual tienen cinco partes: Qué es, Qué muestra, Cómo leerlo, Comparación,
   Fuente. Sin valores fijos. Si cambia una definición, actualizar el "?", el Glosario
   (tabla calculada `Glosario`, respaldo en `docs/glosario_macro.tmdl`) y docs/.
+  En Elecciones, los "?" y el Glosario salen de `scripts/powerbi/elecciones_ayuda.py` y `elecciones_glosario.py`
+  (referencia: `docs/ayuda_elecciones.json`).
 - No uses "?" en nombres de archivo (Windows no los admite).
 - No subas .pbix al repo; los PBIP sí (sin cache.abf ni localSettings.json).
 - Publicar en Power BI web, mergear un PR, cambiar horarios o borrar algo: solo con mi OK.
@@ -66,6 +70,8 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
   `powerbi/<tablero>/`; revisar el diff y hacer commit "Trae cambios hechos en Power BI web: …".
 - Nunca publicar desde un PBIP sin antes hacer pull.
 - Los .pbix de OneDrive (`Tableros Argentina\0X ...`) quedan solo como respaldo de lo publicado.
+- Elecciones sigue la misma regla desde 2026-12-09 (`powerbi/elecciones/`). `build_elecciones.py` regenera el
+  proyecto desde cero y pisa los cambios hechos a mano: no correrlo encima sin revisar el diff.
 
 ## Decisiones tomadas
 - 2026-11-20 Cron en minutos 7 y 37.
@@ -78,4 +84,5 @@ planillas (8 refrescos programados por día, lunes a viernes, licencia Pro).
 - 2026-11-30 D4: la tarjeta principal del dólar de convertibilidad muestra los tres escalones juntos
   (sobre brutas, sobre netas sin deuda de corto plazo, sobre netas estrictas).
 - 2026-11-29 D7: borrados uno por uno con lista previa (hecho para Macro).
-- Pendientes de decisión: D5 (PR #1 Elecciones), D6 (bajar el .pbix de Energía).
+- 2026-12-09 Elecciones AR: alcance A + B (ordenar, publicar y nivel Macro: PBIP en el repo, "?" y Glosario).
+- Pendientes de decisión: D5 (mergear el PR #1 de Elecciones), D6 (bajar el .pbix de Energía).
