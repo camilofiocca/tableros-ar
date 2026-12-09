@@ -1,0 +1,76 @@
+table nacional
+	lineageTag: f41d5d7e-5fc6-51cb-a214-331f57806164
+
+	column id_eleccion
+		dataType: string
+		lineageTag: f6f3af62-9ab5-5ce5-8e62-881a98288d6b
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column nivel
+		dataType: string
+		lineageTag: 22ffc383-290d-5fe2-a1c6-f46531fc63bc
+		summarizeBy: none
+		sourceColumn: nivel
+
+	column opcion
+		dataType: string
+		lineageTag: 8dcf3cef-b96e-5e9a-a14c-99b64c20c855
+		summarizeBy: none
+		sourceColumn: opcion
+
+	column id_espacio
+		dataType: string
+		lineageTag: 89e7a48a-57fe-5d2e-894e-f413be1c0a99
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column votos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 706200be-4e9c-5fc1-8f91-e300f4fea026
+		summarizeBy: none
+		sourceColumn: votos
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 170f956e-d393-5f92-93c7-2d7fae1c3555
+		summarizeBy: none
+		sourceColumn: pct
+
+	column posicion
+		dataType: int64
+		formatString: 0
+		lineageTag: c3fb6151-5b75-50db-bc63-7f76fa6d08dc
+		summarizeBy: none
+		sourceColumn: posicion
+
+	column pct_anterior
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37de3d42-a43d-50ce-a368-c6d4617baf83
+		summarizeBy: none
+		sourceColumn: pct_anterior
+
+	column var_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7962180e-9ee6-5b56-9577-0d98e0928b9c
+		summarizeBy: none
+		sourceColumn: var_pp
+
+	partition nacional = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="nacional",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_eleccion", "nivel", "opcion", "id_espacio", "votos", "pct", "posicion", "pct_anterior", "var_pp"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_eleccion", "nivel", "opcion", "id_espacio", "votos", "pct", "posicion", "pct_anterior", "var_pp"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_eleccion") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_eleccion", type text}, {"nivel", type text}, {"opcion", type text}, {"id_espacio", type text}, {"votos", type number}, {"pct", type number}, {"posicion", Int64.Type}, {"pct_anterior", type number}, {"var_pp", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,86 @@
+table espacios
+	lineageTag: 5a12de08-4b2e-5d40-bc77-0855ab049b29
+
+	column id_espacio
+		dataType: string
+		lineageTag: f528ec2a-2527-53cf-a516-e37ba52df541
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column espacio
+		dataType: string
+		lineageTag: 1d7371c7-134f-5295-b509-3a505381b4d2
+		summarizeBy: none
+		sourceColumn: espacio
+		sortByColumn: orden
+
+	column espacio_corto
+		dataType: string
+		lineageTag: 029ccf07-c5d8-5357-b2b4-25b13431b703
+		summarizeBy: none
+		sourceColumn: espacio_corto
+		sortByColumn: orden
+
+	column color
+		dataType: string
+		lineageTag: ab9df0eb-bbf7-5908-aade-c27600cda6b7
+		summarizeBy: none
+		sourceColumn: color
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 7351671a-d35c-52d9-9cb7-356341627e56
+		summarizeBy: none
+		sourceColumn: orden
+
+	column descripcion
+		dataType: string
+		lineageTag: caa619c1-dbbf-5b49-b5ac-ca1c4ed8fd14
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column tono1
+		dataType: string
+		lineageTag: 7f9f490a-dedf-5be3-b902-71ebfa215fd0
+		summarizeBy: none
+		sourceColumn: tono1
+
+	column tono2
+		dataType: string
+		lineageTag: d333696e-e52b-54c7-8d94-e86b554d43e4
+		summarizeBy: none
+		sourceColumn: tono2
+
+	column tono3
+		dataType: string
+		lineageTag: d0983634-1aa4-5d04-bda8-c2bae77f69fd
+		summarizeBy: none
+		sourceColumn: tono3
+
+	column tono4
+		dataType: string
+		lineageTag: aba5f2e7-10f9-5e2e-b1e6-ca0c9bca94f5
+		summarizeBy: none
+		sourceColumn: tono4
+
+	column tono5
+		dataType: string
+		lineageTag: 9e9288fd-d146-573c-8524-5867ff7576fa
+		summarizeBy: none
+		sourceColumn: tono5
+
+	partition espacios = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="espacios",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_espacio", "espacio", "espacio_corto", "color", "orden", "descripcion", "tono1", "tono2", "tono3", "tono4", "tono5"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_espacio", "espacio", "espacio_corto", "color", "orden", "descripcion", "tono1", "tono2", "tono3", "tono4", "tono5"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_espacio") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_espacio", type text}, {"espacio", type text}, {"espacio_corto", type text}, {"color", type text}, {"orden", Int64.Type}, {"descripcion", type text}, {"tono1", type text}, {"tono2", type text}, {"tono3", type text}, {"tono4", type text}, {"tono5", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

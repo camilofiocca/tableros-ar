@@ -1,0 +1,112 @@
+table presidentes
+	lineageTag: ef7adf28-5139-56d2-89fd-db8dd911da42
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f4eb483-bf79-52d1-a807-98c75e8df8a5
+		summarizeBy: none
+		sourceColumn: orden
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 12d0b44e-86ac-5dfc-bdc1-c1019b633c26
+		summarizeBy: none
+		sourceColumn: anio
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 4a22cfbf-0d28-58ce-b012-04649200e8c5
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column presidente
+		dataType: string
+		lineageTag: f751e2cc-1c30-5400-b182-e3e8da1045b7
+		summarizeBy: none
+		sourceColumn: presidente
+
+	column formula
+		dataType: string
+		lineageTag: e80fe64f-67b0-5ba8-a5fe-0fa2251e4e0f
+		summarizeBy: none
+		sourceColumn: formula
+
+	column id_espacio
+		dataType: string
+		lineageTag: 6ebb5dfc-b199-5ee5-9141-0109cad5bc9e
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dff28ace-1d41-5e5d-b767-c5342aaf5793
+		summarizeBy: none
+		sourceColumn: pct
+
+	column instancia
+		dataType: string
+		lineageTag: 10d60530-7719-529e-bef7-098caf81f265
+		summarizeBy: none
+		sourceColumn: instancia
+
+	column desde
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: c1d928be-23dd-5f6c-89ac-b675d0ba3e55
+		summarizeBy: none
+		sourceColumn: desde
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hasta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 740e970e-496b-5a50-9a9c-ad5ded458798
+		summarizeBy: none
+		sourceColumn: hasta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column mandato
+		dataType: string
+		lineageTag: 0c4be7ce-3979-5b57-9b37-ed9bd78e71e9
+		summarizeBy: none
+		sourceColumn: mandato
+		sortByColumn: orden
+
+	column nota
+		dataType: string
+		lineageTag: fbd32e6a-409e-51e0-89c3-f349e9091c32
+		summarizeBy: none
+		sourceColumn: nota
+
+	column foto_url
+		dataType: string
+		lineageTag: 77812d2f-742f-5610-ae99-592f43a59577
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_url
+
+	column iniciales
+		dataType: string
+		lineageTag: 1aaca0ff-2464-5157-a333-7e7cf9231d80
+		summarizeBy: none
+		sourceColumn: iniciales
+
+	partition presidentes = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="presidentes",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"orden", "anio", "id_eleccion", "presidente", "formula", "id_espacio", "pct", "instancia", "desde", "hasta", "mandato", "nota", "foto_url", "iniciales"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"orden", "anio", "id_eleccion", "presidente", "formula", "id_espacio", "pct", "instancia", "desde", "hasta", "mandato", "nota", "foto_url", "iniciales"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "orden") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"orden", Int64.Type}, {"anio", Int64.Type}, {"id_eleccion", type text}, {"presidente", type text}, {"formula", type text}, {"id_espacio", type text}, {"pct", type number}, {"instancia", type text}, {"desde", type date}, {"hasta", type date}, {"mandato", type text}, {"nota", type text}, {"foto_url", type text}, {"iniciales", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

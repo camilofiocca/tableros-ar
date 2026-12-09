@@ -1,0 +1,56 @@
+table control
+	lineageTag: 66685ac8-1693-5ff8-8fcf-6c65093ae1b4
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 9df97a38-7d08-53a2-82a2-e8ac1c58dec7
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column control
+		dataType: string
+		lineageTag: 8eba8a20-70f2-5b48-bf29-c0f0d70f8398
+		summarizeBy: none
+		sourceColumn: control
+
+	column oficial_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4afd3042-eabd-5437-804c-5b5670c2bab6
+		summarizeBy: none
+		sourceColumn: oficial_pct
+
+	column tablero_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b9986740-c74d-5b04-b66a-d11cf587c720
+		summarizeBy: none
+		sourceColumn: tablero_pct
+
+	column diferencia_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec1f67d0-5caa-5607-9c12-95c876a06370
+		summarizeBy: none
+		sourceColumn: diferencia_pp
+
+	column estado
+		dataType: string
+		lineageTag: 076514d7-5fb8-5b1a-8918-09e661692711
+		summarizeBy: none
+		sourceColumn: estado
+
+	partition control = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="control",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_eleccion", "control", "oficial_pct", "tablero_pct", "diferencia_pp", "estado"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_eleccion", "control", "oficial_pct", "tablero_pct", "diferencia_pp", "estado"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_eleccion") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_eleccion", type text}, {"control", type text}, {"oficial_pct", type number}, {"tablero_pct", type number}, {"diferencia_pp", type number}, {"estado", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

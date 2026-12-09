@@ -20,7 +20,7 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 - [x] 1.3 CLAUDE.local.md en .gitignore (2026-11-29)
 
 ## Fase 2 — Ordenar el repo y los archivos
-- [ ] 2.1 PR #1 Elecciones (D5) — fuera del alcance actual
+- [ ] 2.1 PR #1 Elecciones (D5): rama al día con main y conflictos resueltos (2026-12-09); falta el merge (OK de Camilo)
 - [x] 2.2 .gitignore revisado (credenciales, .env, *.pbix, .pbi/localSettings.json y cache.abf, CLAUDE.local.md); historial de todas las ramas sin claves ni tokens (2026-11-29)
 - [ ] 2.3 Carpeta "03 Automatizacion GitHub" de OneDrive vs. repo — fuera del alcance actual
 - [x] 2.4 Limpieza de Macro (D7, con OK de Camilo): 6 copias de "Tablero Macro AR*.pbix" e instaladores de Descargas a la Papelera; la clave JSON ya no estaba en disco (se cerró su pestaña en el Bloc de notas) (2026-11-29)
@@ -30,7 +30,11 @@ Pendientes de decisión: D5 (PR #1), D6 (pbix Energía).
 - [x] 3.2 Tablero Macro AR como PBIP en powerbi/macro: 14 páginas, 194 visuales, 16 tablas, 219 medidas (commit 613e8cb, 2026-11-29)
 - [x] 3.3 Nueva regla de sincronización en CLAUDE.md y docs/README.md y en las instrucciones del proyecto en Claude (2026-11-30) (2026-11-29)
 - [x] 3.4 scripts/powerbi/auditar_ayuda.py: 103/103 (con dat_aviso) "?" de Macro OK contra docs/ayuda_macro.json (2026-11-29)
-- [ ] 3.x Energía y Elecciones como PBIP — pendiente (fuera del alcance actual)
+- [x] 3.x Elecciones como PBIP en `powerbi/elecciones` (2026-12-09, en el PR #1; falta abrirlo en Desktop)
+- [ ] 3.x Energía como PBIP — pendiente
+- [x] Elecciones: 73 "?" de cinco partes (auditoría 73/73 OK) y página Glosario con 47 términos (2026-12-09, PR #1)
+- [x] Elecciones: columnas que cortaban palabras y tarjetas de bancas cortadas en "Total del país" (5.10, 2026-12-09, PR #1)
+- [ ] Elecciones: publicar en Power BI web (3.5) — después del merge, con la OK de Camilo
 
 ## Fase 4 — Automatización confiable (Macro)
 - [ ] 4.1 Disparador: workflow "Reloj Macro" (probado el 29/11: disparó el ETL, esperó el resultado y terminó en verde) (dispara el ETL de Macro a las :07 y :37, 08:07–20:07, días hábiles); reemplaza la idea de Apps Script (2026-11-29). Plan B sin uso: proyecto de Apps Script "Disparador tableros" y token fine-grained "Disparador tableros" (vence 2027-11-29), que Camilo decidió conservar. Revisar el lunes 30/11 que haya 25 corridas.

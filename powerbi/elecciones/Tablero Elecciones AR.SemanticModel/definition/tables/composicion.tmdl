@@ -1,0 +1,70 @@
+table composicion
+	lineageTag: 2dcd9fc2-c040-591d-bffa-d5d6f5710cdf
+
+	column camara
+		dataType: string
+		lineageTag: f3d52279-c086-5e24-90e6-807b1db875ae
+		summarizeBy: none
+		sourceColumn: camara
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 780af488-9a36-518c-839a-74b2720c6e44
+		summarizeBy: none
+		sourceColumn: anio
+
+	column id_espacio
+		dataType: string
+		lineageTag: 3a30c199-4a0a-52a2-acdc-3d42fcc949d2
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column bancas
+		dataType: int64
+		formatString: 0
+		lineageTag: 91c5265a-3db2-5f46-a387-ab6447ac237c
+		summarizeBy: none
+		sourceColumn: bancas
+
+	column total_bancas
+		dataType: int64
+		formatString: 0
+		lineageTag: 41e7d416-1a89-547c-8d9b-69e910ba1d1f
+		summarizeBy: none
+		sourceColumn: total_bancas
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: edebedb8-8202-5938-8bbc-fac11404dd6a
+		summarizeBy: none
+		sourceColumn: pct
+
+	column mayoria
+		dataType: int64
+		formatString: 0
+		lineageTag: b7e19c41-1a73-5087-9c9e-a267127f98da
+		summarizeBy: none
+		sourceColumn: mayoria
+
+	column id_camara_anio
+		dataType: string
+		lineageTag: 5c9ca8ba-6634-51b8-b97e-d5a2053b4973
+		summarizeBy: none
+		sourceColumn: id_camara_anio
+
+	partition composicion = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="composicion",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"camara", "anio", "id_espacio", "bancas", "total_bancas", "pct", "mayoria", "id_camara_anio"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"camara", "anio", "id_espacio", "bancas", "total_bancas", "pct", "mayoria", "id_camara_anio"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "camara") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"camara", type text}, {"anio", Int64.Type}, {"id_espacio", type text}, {"bancas", Int64.Type}, {"total_bancas", Int64.Type}, {"pct", type number}, {"mayoria", Int64.Type}, {"id_camara_anio", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

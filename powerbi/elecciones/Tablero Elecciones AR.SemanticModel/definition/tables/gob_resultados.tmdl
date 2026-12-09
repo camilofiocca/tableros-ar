@@ -1,0 +1,100 @@
+table gob_resultados
+	lineageTag: ea80b1d6-be96-59cc-9a42-43e7b1e3f3d2
+
+	column id_gob
+		dataType: string
+		lineageTag: a3f77ab1-3df2-5d14-a25a-a40ee50bd9c1
+		summarizeBy: none
+		sourceColumn: id_gob
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: cbd69313-6ed5-5e87-8e15-4977fa4518db
+		summarizeBy: none
+		sourceColumn: anio
+
+	column id_prov
+		dataType: string
+		lineageTag: 373443c4-3097-5404-95de-53d6e509ad0f
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column vuelta
+		dataType: string
+		lineageTag: 0a0467ee-62e5-54d7-a848-382562cd0525
+		summarizeBy: none
+		sourceColumn: vuelta
+
+	column vuelta_txt
+		dataType: string
+		lineageTag: 47b882e6-6b9e-594a-8b7b-2da49fde04bb
+		summarizeBy: none
+		sourceColumn: vuelta_txt
+
+	column etiqueta
+		dataType: string
+		lineageTag: 92d882b6-2d01-5823-8670-bf15a70d8e71
+		summarizeBy: none
+		sourceColumn: etiqueta
+
+	column lista
+		dataType: string
+		lineageTag: 3b9bfcc7-a49c-5805-b7ee-a172e3035990
+		summarizeBy: none
+		sourceColumn: lista
+
+	column candidato
+		dataType: string
+		lineageTag: 1bdcb41b-a088-50e0-a4fd-7a0c4dc87146
+		summarizeBy: none
+		sourceColumn: candidato
+
+	column id_espacio
+		dataType: string
+		lineageTag: a58c837f-347e-5802-8ebf-95a159cc8971
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column votos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d3b37072-7ea6-5ec0-a4e1-e0bd138f87c3
+		summarizeBy: none
+		sourceColumn: votos
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3917759c-f430-5800-9475-99e8987deb07
+		summarizeBy: none
+		sourceColumn: pct
+
+	column posicion
+		dataType: int64
+		formatString: 0
+		lineageTag: c7a212a0-1c96-522b-8d37-67650b8e2e7b
+		summarizeBy: none
+		sourceColumn: posicion
+
+	column fuente
+		dataType: string
+		lineageTag: 6d0babd4-deed-50ca-8da9-e53d1db5632c
+		summarizeBy: none
+		sourceColumn: fuente
+
+	partition gob_resultados = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="gob_resultados",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_gob", "anio", "id_prov", "vuelta", "vuelta_txt", "etiqueta", "lista", "candidato", "id_espacio", "votos", "pct", "posicion", "fuente"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_gob", "anio", "id_prov", "vuelta", "vuelta_txt", "etiqueta", "lista", "candidato", "id_espacio", "votos", "pct", "posicion", "fuente"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_gob") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"id_gob", type text}, {"anio", Int64.Type}, {"vuelta", type text}, {"vuelta_txt", type text}, {"etiqueta", type text}, {"lista", type text}, {"candidato", type text}, {"id_espacio", type text}, {"votos", type number}, {"pct", type number}, {"posicion", Int64.Type}, {"fuente", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

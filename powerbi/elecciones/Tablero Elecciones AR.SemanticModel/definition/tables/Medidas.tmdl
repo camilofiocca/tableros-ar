@@ -1,0 +1,983 @@
+table Medidas
+	lineageTag: a7bce703-5bed-533c-b39c-1ea4b08a3bb9
+
+	measure 'Orden elección' = MAX ( elecciones[orden] )
+		isHidden
+		formatString: 0
+		displayFolder: Base
+		lineageTag: 6fc096b5-8433-5389-ab95-b4029357d8ae
+
+	measure 'Id elección' =
+			VAR o = [Orden elección]
+			RETURN CALCULATE ( MAX ( elecciones[id_eleccion] ), REMOVEFILTERS ( elecciones ), elecciones[orden] = o )
+		displayFolder: Base
+		lineageTag: 44571f5e-5bf2-560a-b440-2483a5b9d28d
+
+	measure 'Etiqueta elección' =
+			VAR e = [Id elección]
+			RETURN CALCULATE ( MAX ( elecciones[etiqueta] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+		displayFolder: Base
+		lineageTag: 8297132d-3662-5a44-b511-a9d80ff0b220
+
+	measure 'Hay provincia' = HASONEVALUE ( provincias[id_prov] )
+		isHidden
+		displayFolder: Base
+		lineageTag: a5377859-7704-519f-9891-d67cdf644c12
+
+	measure 'Ámbito' = IF ( [Hay provincia], SELECTEDVALUE ( provincias[provincia] ), "Total del país" )
+		displayFolder: Base
+		lineageTag: 71cb217e-e136-5c0b-ad2e-05a9a3ba1339
+
+	measure 'Etiqueta ámbito' = [Ámbito] & " · " & [Etiqueta elección]
+		displayFolder: Etiquetas
+		lineageTag: a5130091-0c10-5a71-87cb-4b89c896683c
+
+	measure 'Votos' = SUM ( resultados[votos] )
+		formatString: #,0
+		displayFolder: Votos
+		lineageTag: f9e2e746-69e7-5de3-81d1-05ee1d9d356c
+
+	measure 'Votos positivos' =
+			CALCULATE (
+			    SUM ( resultados[votos] ),
+			    REMOVEFILTERS ( espacios ),
+			    REMOVEFILTERS ( resultados[opcion] ),
+			    REMOVEFILTERS ( resultados[id_espacio] ),
+			    REMOVEFILTERS ( resultados[posicion] )
+			)
+		formatString: #,0
+		displayFolder: Votos
+		lineageTag: f6ff4d0c-96d2-52a8-8235-0e402ccb8dae
+
+	measure '% votos' = DIVIDE ( [Votos], [Votos positivos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Votos
+		lineageTag: e37f6c75-f24a-5e41-8043-7a902ed32545
+
+	measure '% votos (top 8)' =
+			VAR r = RANKX ( ALLSELECTED ( resultados[opcion] ), [% votos],, DESC, Dense )
+			RETURN IF ( r <= 8, [% votos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Votos
+		lineageTag: 7a949f47-ac84-58c9-96a1-c40e91f1dd2d
+
+	measure '% votos (top 6)' =
+			VAR r = RANKX ( ALLSELECTED ( resultados[opcion] ), [% votos],, DESC, Dense )
+			RETURN IF ( r <= 6, [% votos] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Votos
+		lineageTag: 6a23e85e-7852-5f7f-bd9b-a0f9b74365de
+
+	measure 'Color opción' =
+			VAR e = CALCULATE ( MAX ( resultados[id_espacio] ) )
+			RETURN COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], e ), "#A9ABBF" )
+		displayFolder: Colores
+		lineageTag: 459b7756-790f-5ca4-ae1b-d901025d573c
+
+	measure 'Color espacio' = COALESCE ( SELECTEDVALUE ( espacios[color] ), "#A9ABBF" )
+		displayFolder: Colores
+		lineageTag: c80b41db-ee9a-5f77-8d55-28765b298702
+
+	measure '% espacio (nacional)' = DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio" ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Votos
+		lineageTag: 8db1e284-3bb2-567a-91d0-9c1982c51502
+
+	measure 'Var. espacio vs anterior (pp)' = CALCULATE ( SUM ( nacional[var_pp] ), nacional[nivel] = "espacio" )
+		formatString: 0.0 "pp";-0.0 "pp";0.0 "pp"
+		displayFolder: Votos
+		lineageTag: 1eba207e-33c1-537d-9b47-e26c449db487
+
+	measure 'Electores' = SUM ( prov_eleccion[electores] )
+		formatString: #,0
+		displayFolder: Participación
+		lineageTag: 17b66bec-1a80-5067-9101-ff6c3c9c6268
+
+	measure 'Votantes' = SUM ( prov_eleccion[votantes] )
+		formatString: #,0
+		displayFolder: Participación
+		lineageTag: fcc9ffe5-416e-5688-9dec-2f18de13bbac
+
+	measure 'Participación' =
+			VAR completas = COUNTROWS ( FILTER ( prov_eleccion, NOT ISBLANK ( prov_eleccion[participacion] ) ) )
+			VAR filas = COUNTROWS ( prov_eleccion )
+			RETURN
+			    IF (
+			        filas > 0 && completas = filas,
+			        DIVIDE ( SUM ( prov_eleccion[votantes] ), SUM ( prov_eleccion[electores] ) )
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Participación
+		lineageTag: 6a6a8846-cacf-596e-8365-31f4fd5ed1d7
+
+	measure 'Blancos y nulos (%)' = DIVIDE ( SUM ( prov_eleccion[blancos_nulos] ), [Votantes] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Participación
+		lineageTag: 63f7d83d-a279-5d98-8b82-0e2f31f0b402
+
+	measure 'Participación presidencial (1ra vuelta)' = CALCULATE ( [Participación], elecciones[categoria] = "Presidente 1ra vuelta" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Participación
+		lineageTag: 9d0ade63-5376-51b3-b9ca-01fab09f1908
+
+	measure 'Participación intermedias' = CALCULATE ( [Participación], elecciones[categoria] = "Diputados (intermedia)" )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Participación
+		lineageTag: 4a847f8d-2fa6-5d87-b967-ee8bede22486
+
+	measure 'Etiqueta participación' = "Participación · " & [Etiqueta ámbito]
+		displayFolder: Etiquetas
+		lineageTag: 7fae7222-67b3-5a99-83d6-863e8dad23c2
+
+	measure 'Ganador' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[ganador] ), CALCULATE ( SELECTEDVALUE ( elecciones[ganador] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		displayFolder: Ganador
+		lineageTag: 8ea89152-ee8e-559b-b0ef-b277e98b5cee
+
+	measure 'Ganador espacio (id)' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[ganador_espacio] ), CALCULATE ( SELECTEDVALUE ( elecciones[ganador_espacio] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		isHidden
+		displayFolder: Ganador
+		lineageTag: 483aa875-ff97-5712-944b-28f942b7351e
+
+	measure 'Ganador espacio' = LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], [Ganador espacio (id)] )
+		displayFolder: Ganador
+		lineageTag: 6b2efd60-0dba-5f6c-bc76-024ce8fe7d7f
+
+	measure '% ganador (pp)' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[ganador_pct] ), CALCULATE ( SELECTEDVALUE ( elecciones[ganador_pct] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		isHidden
+		formatString: 0.0
+		displayFolder: Ganador
+		lineageTag: f6286e11-8782-57f5-8edc-616ebd197b96
+
+	measure '% ganador' = DIVIDE ( [% ganador (pp)], 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Ganador
+		lineageTag: abcfb0ba-af9c-5718-970b-64230dd038ad
+
+	measure 'Segundo' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[segundo] ), CALCULATE ( SELECTEDVALUE ( elecciones[segundo] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		displayFolder: Ganador
+		lineageTag: ace46cdc-b5ab-5dce-9912-6ad9a63a4788
+
+	measure '% segundo (pp)' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[segundo_pct] ), CALCULATE ( SELECTEDVALUE ( elecciones[segundo_pct] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		isHidden
+		formatString: 0.0
+		displayFolder: Ganador
+		lineageTag: 4b81490a-9118-522b-96a1-2db63127e492
+
+	measure '% segundo' = DIVIDE ( [% segundo (pp)], 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Ganador
+		lineageTag: 4266c716-8ec9-5abd-8d46-cc198c479b10
+
+	measure 'Margen (pp)' =
+			VAR e = [Id elección]
+			RETURN IF ( [Hay provincia], SELECTEDVALUE ( prov_eleccion[margen_pp] ), CALCULATE ( SELECTEDVALUE ( elecciones[margen_pp] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e ) )
+		formatString: 0.0 "pp";-0.0 "pp";0.0 "pp"
+		displayFolder: Ganador
+		lineageTag: 15130a68-e5a2-5cb7-9712-55c95090c1d7
+
+	measure 'Ganador y porcentaje' = [Ganador] & " · " & FORMAT ( [% ganador], "0.0%" )
+		displayFolder: Ganador
+		lineageTag: 435ba2c4-2e9a-5088-9f6e-cb86549aee59
+
+	measure 'Color ganador' = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], [Ganador espacio (id)] ), "#E4E2EE" )
+		displayFolder: Colores
+		lineageTag: cb3c9d23-d51e-5a29-bd89-bb0da82fec6d
+
+	measure 'Distritos ganados' =
+			VAR e = [Id elección]
+			VAR n = CALCULATE ( SELECTEDVALUE ( elecciones[prov_ganadas] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+			RETURN IF ( NOT ISBLANK ( n ), n & " de 24" )
+		displayFolder: Ganador
+		lineageTag: e6193b4e-4efe-50e4-a006-0ce5a3d3c7eb
+
+	measure 'Cambio de ganador' = SELECTEDVALUE ( prov_eleccion[cambio_ganador] )
+		displayFolder: Ganador
+		lineageTag: dc01c077-3bdc-55c4-890f-d3f542ca0f66
+
+	measure 'Partidos efectivos (NEP)' = AVERAGE ( prov_eleccion[nep] )
+		formatString: 0.0
+		displayFolder: Ganador
+		lineageTag: 96485eb8-8274-5f5f-98cb-61df70e9600e
+
+	measure 'Cambios de ganador' = COUNTROWS ( FILTER ( prov_eleccion, prov_eleccion[cambio_ganador] = "Cambia" ) )
+		formatString: 0
+		displayFolder: Ganador
+		lineageTag: b45014e3-164b-5838-b340-6994d766ce84
+
+	measure 'Elecciones ganadas por el peronismo' = COUNTROWS ( FILTER ( prov_eleccion, prov_eleccion[ganador_espacio] = "PJ" ) )
+		formatString: 0
+		displayFolder: Ganador
+		lineageTag: 808f02fc-0d3a-59a2-8e2f-3f0ec669256a
+
+	measure 'Ganador espacio (celda)' = LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], SELECTEDVALUE ( prov_eleccion[ganador_espacio] ) )
+		displayFolder: Ganador
+		lineageTag: 625d6773-7bf9-53ae-89f0-c5e0ec385a16
+
+	measure 'Color ganador (celda)' = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], SELECTEDVALUE ( prov_eleccion[ganador_espacio] ) ), "#FFFFFF" )
+		displayFolder: Colores
+		lineageTag: e1623328-9fc2-5343-b219-9887e5822807
+
+	measure 'Color intensidad del espacio' =
+			VAR p = [% votos]
+			VAR t =
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), BLANK (),
+			        p < 0.10, SELECTEDVALUE ( espacios[tono1] ),
+			        p < 0.20, SELECTEDVALUE ( espacios[tono2] ),
+			        p < 0.30, SELECTEDVALUE ( espacios[tono3] ),
+			        p < 0.40, SELECTEDVALUE ( espacios[tono4] ),
+			        SELECTEDVALUE ( espacios[tono5] )
+			    )
+			RETURN COALESCE ( t, "#F4F3FA" )
+		displayFolder: Colores
+		lineageTag: 288d35d8-d8dc-5baa-8a3f-d0b8b4d008b6
+
+	measure 'Color participación' =
+			VAR p = DIVIDE ( MAX ( prov_eleccion[participacion] ), 100 )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), "#E4E2EE",
+			        p < 0.65, "#ECEAFA",
+			        p < 0.70, "#C5BFF0",
+			        p < 0.75, "#9488DD",
+			        p < 0.80, "#5F55BE",
+			        "#2F2C7A"
+			    )
+		displayFolder: Colores
+		lineageTag: 42c2ca8d-f4a2-5c4c-af64-17d3289ac011
+
+	measure 'Espacio elegido' = COALESCE ( SELECTEDVALUE ( espacios[espacio] ), "Elegí un espacio" )
+		displayFolder: Etiquetas
+		lineageTag: dd18fcc1-dcd5-538d-aee1-3578956a9921
+
+	measure 'Etiqueta intensidad' = "Votos de " & [Espacio elegido] & " por provincia · " & [Etiqueta elección]
+		displayFolder: Etiquetas
+		lineageTag: fbb188ca-632f-5dfd-ad3a-f8e592c8aa40
+
+	measure '% Peronismo' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "PJ" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "PJ" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 9dc9ea6a-e94c-560d-b0ab-90aac3bb98a8
+
+	measure '% Terceras vías' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "PF" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "PF" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: b71e2d49-4c9d-5c2f-8467-a594d8e7e1b7
+
+	measure '% UCR y aliados' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "UCR" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "UCR" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 3efeee97-c593-523b-abe6-c31e4ba1b878
+
+	measure '% PRO-JxC' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "PRO" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "PRO" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 443f31a4-6494-5c17-bd6c-ce6f852d96e6
+
+	measure '% LLA' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "LLA" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "LLA" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: fd03cd79-42c6-51ab-93fb-a758f286c61d
+
+	measure '% Centroderecha' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "CD" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "CD" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: e3f08955-6b43-50c2-a7de-223577a75965
+
+	measure '% Centroizquierda' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "CI" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "CI" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 70558de8-5683-5d76-8dcf-23ef7f60081c
+
+	measure '% Izquierda' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "IZQ" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "IZQ" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 14c9bf55-f079-5d97-a5a0-3ead77cd0d7a
+
+	measure '% Provinciales' = IF ( [Hay provincia], CALCULATE ( [% votos], espacios[id_espacio] = "PROV" ), DIVIDE ( CALCULATE ( SUM ( nacional[pct] ), nacional[nivel] = "espacio", nacional[id_espacio] = "PROV" ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Series por espacio
+		lineageTag: 17e99f12-a6c5-5952-bf98-13ca2d378099
+
+	measure 'KPI balotaje ganador' = LOOKUPVALUE ( kpis[ganador], kpis[clave], "ult_presidencial" )
+		displayFolder: KPIs
+		lineageTag: ba8688e5-fcf9-582e-9d16-9efd9ad245c8
+
+	measure 'KPI balotaje %' = DIVIDE ( LOOKUPVALUE ( kpis[ganador_pct], kpis[clave], "ult_presidencial" ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPIs
+		lineageTag: 5f552cc3-9dad-5a03-a01c-7ba34d28e3ed
+
+	measure 'KPI balotaje margen' = LOOKUPVALUE ( kpis[margen_pp], kpis[clave], "ult_presidencial" )
+		formatString: 0.0 "pp";-0.0 "pp";0.0 "pp"
+		displayFolder: KPIs
+		lineageTag: 8a24b567-46d6-571f-acec-f3ec4b186cf6
+
+	measure 'KPI balotaje título' = "Ganador · " & LOOKUPVALUE ( kpis[etiqueta], kpis[clave], "ult_presidencial" )
+		displayFolder: KPIs
+		lineageTag: bf082348-0539-5d55-bc68-324a3d7dc337
+
+	measure 'KPI intermedia ganador' = LOOKUPVALUE ( kpis[ganador], kpis[clave], "ult_intermedia" )
+		displayFolder: KPIs
+		lineageTag: 88da4e6f-3fd6-57ce-a04b-e2d699145e34
+
+	measure 'KPI intermedia %' = DIVIDE ( LOOKUPVALUE ( kpis[ganador_pct], kpis[clave], "ult_intermedia" ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPIs
+		lineageTag: dc90f789-ac9b-5693-b04b-4b14cbdcdbb0
+
+	measure 'KPI intermedia título' = "Más votado · " & LOOKUPVALUE ( kpis[etiqueta], kpis[clave], "ult_intermedia" )
+		displayFolder: KPIs
+		lineageTag: 0a63b82e-421b-5196-9b36-f21a59c4095b
+
+	measure 'KPI intermedia distritos' = LOOKUPVALUE ( kpis[prov_ganadas], kpis[clave], "ult_intermedia" ) & " de 24"
+		displayFolder: KPIs
+		lineageTag: 36cedc36-6f57-5bfd-9591-849a99fca3a9
+
+	measure 'KPI intermedia participación' = DIVIDE ( LOOKUPVALUE ( kpis[participacion], kpis[clave], "ult_intermedia" ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPIs
+		lineageTag: e55c49c0-2ea3-5703-8524-42df4eb03d02
+
+	measure 'KPI intermedia part. título' = "Participación · " & LOOKUPVALUE ( kpis[etiqueta], kpis[clave], "ult_intermedia" )
+		displayFolder: KPIs
+		lineageTag: d2cc1bc9-753d-53cc-b4cb-6c6beccea1c1
+
+	measure 'Id última intermedia' = LOOKUPVALUE ( kpis[id_eleccion], kpis[clave], "ult_intermedia" )
+		isHidden
+		displayFolder: KPIs
+		lineageTag: 848d7595-73f2-58f5-9aa4-ccbc7c5eb662
+
+	measure 'Id último balotaje' = LOOKUPVALUE ( kpis[id_eleccion], kpis[clave], "ult_presidencial" )
+		isHidden
+		displayFolder: KPIs
+		lineageTag: b3d9e86d-55c0-5017-bfd9-f7fc343c1d7c
+
+	measure '% espacio última intermedia' =
+			VAR e = [Id última intermedia]
+			RETURN CALCULATE ( [% espacio (nacional)], REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPIs
+		lineageTag: 708442df-b1e9-5d5d-b2cc-2a4e5fdb027e
+
+	measure 'Ganador última intermedia (provincia)' =
+			VAR e = [Id última intermedia]
+			RETURN CALCULATE ( SELECTEDVALUE ( prov_eleccion[ganador] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e )
+		displayFolder: KPIs
+		lineageTag: 2dbb9035-6780-5685-a7e0-fbcffc24b5ba
+
+	measure '% ganador última intermedia (provincia)' =
+			VAR e = [Id última intermedia]
+			RETURN DIVIDE ( CALCULATE ( SELECTEDVALUE ( prov_eleccion[ganador_pct] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: KPIs
+		lineageTag: 9dc48cec-e595-576a-b808-a321e8fbf3cb
+
+	measure 'Margen última intermedia (provincia)' =
+			VAR e = [Id última intermedia]
+			RETURN CALCULATE ( SELECTEDVALUE ( prov_eleccion[margen_pp] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e )
+		formatString: 0.0 "pp";-0.0 "pp";0.0 "pp"
+		displayFolder: KPIs
+		lineageTag: cc7da1a9-c6ca-5dc6-a56f-66598504178d
+
+	measure 'Espacio ganador última intermedia (provincia)' =
+			VAR e = [Id última intermedia]
+			VAR g = CALCULATE ( SELECTEDVALUE ( prov_eleccion[ganador_espacio] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e )
+			RETURN LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], g )
+		displayFolder: KPIs
+		lineageTag: 2aa6d07c-7093-5ebe-b567-372ef6c43ef8
+
+	measure 'Lectura resumen' = CONCATENATEX ( resumen, resumen[tema] & ": " & resumen[texto], UNICHAR ( 10 ) & UNICHAR ( 10 ) )
+		displayFolder: Textos
+		lineageTag: 63763ad8-a60d-57ba-b46d-151f299d2140
+
+	measure 'Actualizado' = "Actualizado: " & MAX ( info[ultima_actualizacion] )
+		displayFolder: Textos
+		lineageTag: ceb467e0-92c8-5f1d-b949-ccc27fd853c3
+
+	measure 'Nota de la elección' =
+			VAR e = [Id elección]
+			VAR n = CALCULATE ( MAX ( elecciones[nota] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+			VAR f = CALCULATE ( MAX ( elecciones[fuente] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+			VAR r = CALCULATE ( MAX ( elecciones[recuento] ), REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+			RETURN "Fuente: " & f & " · escrutinio " & LOWER ( r ) & IF ( n <> "", ". " & n, "." )
+		displayFolder: Textos
+		lineageTag: 80e79a6b-69d9-5aea-a329-3e466fb97523
+
+	measure 'Lectura de la elección' =
+			VAR g = [Ganador]
+			VAR s = [Segundo]
+			VAR pg = [% ganador]
+			VAR m = [Margen (pp)]
+			VAR pa = [Participación]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( g ),
+			        [Ámbito] & ": ganó " & g & " con " & FORMAT ( pg, "0.0%" ) & ", "
+			            & FORMAT ( m, "0.0" ) & " puntos sobre " & s
+			            & IF ( NOT ISBLANK ( pa ), ". Votó el " & FORMAT ( pa, "0.0%" ) & " del padrón.", "." )
+			    )
+		displayFolder: Textos
+		lineageTag: 5cfda738-bf76-5966-9e72-57b28e6d29d9
+
+	measure 'Tooltip título' = [Ámbito] & " · " & [Etiqueta elección] & UNICHAR ( 10 ) & "Ganó " & [Ganador] & " (" & FORMAT ( [% ganador], "0.0%" ) & ") · margen " & FORMAT ( [Margen (pp)], "0.0" ) & " pp"
+		displayFolder: Textos
+		lineageTag: 7baaebe9-1c44-5a90-8af6-5a6071bebba3
+
+	measure 'SVG mapa ganadores' =
+			VAR e = [Id elección]
+			VAR provs =
+			    ADDCOLUMNS (
+			        ALL ( provincias ),
+			        "@color",
+			            VAR p = provincias[id_prov]
+			            VAR g = CALCULATE ( MAX ( prov_eleccion[ganador_espacio] ), REMOVEFILTERS ( provincias ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_prov] = p, prov_eleccion[id_eleccion] = e )
+			            RETURN COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], g ), "#E4E2EE" )
+			    )
+			VAR ganadores =
+			    FILTER (
+			        ALL ( espacios ),
+			        VAR c = espacios[id_espacio]
+			        RETURN CALCULATE ( COUNTROWS ( prov_eleccion ), REMOVEFILTERS ( provincias ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e, prov_eleccion[ganador_espacio] = c ) > 0
+			    )
+			VAR caminos = CONCATENATEX ( provs, "<path d='" & provincias[svg_path] & "' fill='" & [@color] & "' stroke='white' stroke-width='0.7'/>", "" )
+			VAR leyenda =
+			    CONCATENATEX (
+			        ganadores,
+			        VAR y = 430 + 17 * ( RANKX ( ganadores, espacios[orden],, ASC ) - 1 )
+			        RETURN "<rect x='232' y='" & y & "' width='11' height='11' rx='2' fill='" & espacios[color] & "'/><text x='248' y='" & y + 9 & "' font-family='Arial' font-size='10' fill='#1B1F3B'>" & espacios[espacio_corto] & "</text>",
+			        "",
+			        espacios[orden], ASC
+			    )
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 750'>" & caminos
+			    & "<text x='338' y='392' font-family='Arial' font-size='9' text-anchor='middle' fill='#6B6F8A'>CABA</text>"
+			    & leyenda & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE ( svg, "#", "%23" )
+		displayFolder: Mapa
+		lineageTag: e0883869-dc87-58f9-8936-b1c950529122
+		dataCategory: ImageUrl
+
+	measure 'SVG mapa última intermedia' =
+			VAR e = [Id última intermedia]
+			RETURN CALCULATE ( [SVG mapa ganadores], REMOVEFILTERS ( elecciones ), elecciones[id_eleccion] = e )
+		displayFolder: Mapa
+		lineageTag: df186c0d-2602-5a10-a051-a8d1410717cb
+		dataCategory: ImageUrl
+
+	measure 'Provincia elegida' = IF ( [Hay provincia], SELECTEDVALUE ( provincias[provincia] ), "Total del país" )
+		displayFolder: Provincia
+		lineageTag: d52805b6-76f4-57da-9cfb-2a5b9fe86a02
+
+	measure 'Título provincia' =
+			IF ( [Hay provincia],
+			    SELECTEDVALUE ( provincias[provincia] ) & " · quién gobierna, cómo vota y cuántas bancas tiene",
+			    "Total del país · elegí una provincia en el segmentador o hacé clic en el mapa" )
+		displayFolder: Provincia
+		lineageTag: 62e1515a-91a7-5c45-bafe-69096be73872
+
+	measure 'Año último gobernador' = CALCULATE ( MAX ( gob_mapa[anio_corte] ), REMOVEFILTERS ( gob_mapa ) )
+		isHidden
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 88df8e57-f962-5b40-88d6-d41ce353c099
+
+	measure 'Gobernador actual' =
+			VAR a = [Año último gobernador]
+			RETURN IF ( [Hay provincia],
+			    CALCULATE ( SELECTEDVALUE ( gob_mapa[gobernador] ), REMOVEFILTERS ( gob_mapa[anio_corte] ), gob_mapa[anio_corte] = a ),
+			    "Elegí una provincia" )
+		displayFolder: Provincia
+		lineageTag: 9f8324af-205a-5a4c-b241-595e828b6fd9
+
+	measure 'Espacio gobernador actual (id)' =
+			VAR a = [Año último gobernador]
+			RETURN CALCULATE ( SELECTEDVALUE ( gob_mapa[id_espacio] ), REMOVEFILTERS ( gob_mapa[anio_corte] ), gob_mapa[anio_corte] = a )
+		isHidden
+		displayFolder: Provincia
+		lineageTag: 496a3dfe-458b-5435-a299-5191e24e02ac
+
+	measure 'Gobernador actual: espacio y mandato' =
+			VAR a = [Año último gobernador]
+			VAR m = CALCULATE ( SELECTEDVALUE ( gob_mapa[mandato] ), REMOVEFILTERS ( gob_mapa[anio_corte] ), gob_mapa[anio_corte] = a )
+			VAR e = LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], [Espacio gobernador actual (id)] )
+			RETURN IF ( [Hay provincia], COALESCE ( e, "Sin espacio" ) & IF ( m <> "", " · " & m ), "—" )
+		displayFolder: Provincia
+		lineageTag: abe99848-ec8c-5bbe-a206-9ed32165082f
+
+	measure 'Color gobernador actual' = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], [Espacio gobernador actual (id)] ), "#E4E2EE" )
+		displayFolder: Colores
+		lineageTag: 00a8a3cd-581a-5912-9e69-96b0bdf3369e
+
+	measure 'Balotaje 2023 en el ámbito' =
+			VAR e = [Id último balotaje]
+			VAR g = CALCULATE ( SELECTEDVALUE ( prov_eleccion[ganador] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e )
+			VAR p = CALCULATE ( SELECTEDVALUE ( prov_eleccion[ganador_pct] ), REMOVEFILTERS ( elecciones ), prov_eleccion[id_eleccion] = e )
+			RETURN IF ( [Hay provincia], g & " · " & FORMAT ( p / 100, "0.0%" ),
+			    [KPI balotaje ganador] & " · " & FORMAT ( [KPI balotaje %], "0.0%" ) )
+		displayFolder: Provincia
+		lineageTag: b9c225d1-c520-5964-ae5d-5f1dd328c141
+
+	measure 'Última intermedia en el ámbito' =
+			IF ( [Hay provincia],
+			    [Ganador última intermedia (provincia)] & " · " & FORMAT ( [% ganador última intermedia (provincia)], "0.0%" ),
+			    [KPI intermedia ganador] & " · " & FORMAT ( [KPI intermedia %], "0.0%" ) )
+		displayFolder: Provincia
+		lineageTag: a1c3c9bd-545b-5479-a5bc-4b9fab4ca794
+
+	measure 'Diputados que elige' = CALCULATE ( SUM ( bancas[bancas] ), bancas[camara] = "Diputados", bancas[vigente] = TRUE () )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: bfdb62ba-bdb4-54e7-8297-e85568cad795
+
+	measure 'Diputados hoy (por espacio)' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( ALL ( espacios ),
+			            "@b", CALCULATE ( SUM ( bancas[bancas] ), bancas[camara] = "Diputados", bancas[vigente] = TRUE () ) ),
+			        [@b] > 0 )
+			VAR top3 = TOPN ( 3, t, [@b], DESC, espacios[orden], ASC )
+			VAR resto = SUMX ( t, [@b] ) - SUMX ( top3, [@b] )
+			RETURN
+			    CONCATENATEX ( top3, espacios[espacio_corto] & " " & [@b], " · ", [@b], DESC )
+			        & IF ( resto > 0, " · otros " & resto )
+		displayFolder: Congreso
+		lineageTag: 4737d7e0-65fc-5e32-8ac8-730b4f095540
+
+	measure 'Senadores hoy (por espacio)' =
+			VAR t =
+			    FILTER (
+			        ADDCOLUMNS ( ALL ( espacios ),
+			            "@b", CALCULATE ( SUM ( bancas[bancas] ), bancas[camara] = "Senado", bancas[vigente] = TRUE () ) ),
+			        [@b] > 0 )
+			VAR top3 = TOPN ( 3, t, [@b], DESC, espacios[orden], ASC )
+			VAR resto = SUMX ( t, [@b] ) - SUMX ( top3, [@b] )
+			RETURN
+			    CONCATENATEX ( top3, espacios[espacio_corto] & " " & [@b], " · ", [@b], DESC )
+			        & IF ( resto > 0, " · otros " & resto )
+		displayFolder: Congreso
+		lineageTag: 4232c5fd-b427-5ed9-a870-95beb90f278c
+
+	measure 'Título hist diputados' = "Diputados 1983-2025: % por espacio · " & [Provincia elegida]
+		displayFolder: Etiquetas
+		lineageTag: 7d76e12a-12ca-5313-b4aa-0a82b8efbf05
+
+	measure 'Título participación hist' = "Participación 1983-2025 (% del padrón) · " & [Provincia elegida]
+		displayFolder: Etiquetas
+		lineageTag: 385bfa0b-436b-5fdd-bdd2-634601f85d62
+
+	measure 'Título blancos hist' = "Votos en blanco y nulos (% de los votantes) · " & [Provincia elegida]
+		displayFolder: Etiquetas
+		lineageTag: 24fdaf12-abc8-5bbd-99f4-7d484f5592c0
+
+	measure 'Título hist intermedias' = "Intermedias 1985-2025: % por espacio · " & [Provincia elegida]
+		displayFolder: Etiquetas
+		lineageTag: 0d74f1e5-dc41-54d3-bbc2-5034589e00f3
+
+	measure 'Título hist presidencial' = "Presidente, primera vuelta 1983-2023: % por espacio · " & [Provincia elegida]
+		displayFolder: Etiquetas
+		lineageTag: 678d12cf-99ac-5bd9-a24e-a4366ae4293f
+
+	measure 'Año gobernadores' = MAX ( gob_mapa[anio_corte] )
+		isHidden
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 075f06d5-f528-5f45-824b-2342bed55293
+
+	measure 'Gobernador' = SELECTEDVALUE ( gob_mapa[gobernador] )
+		displayFolder: Gobernadores
+		lineageTag: a4a21937-1e6f-5be7-a67f-0b9d0cdfeed0
+
+	measure 'Espacio del gobernador' = LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], SELECTEDVALUE ( gob_mapa[id_espacio] ) )
+		displayFolder: Gobernadores
+		lineageTag: 9414e400-7b24-52cc-bd9e-c5a390198c4e
+
+	measure 'Mandato del gobernador' = SELECTEDVALUE ( gob_mapa[mandato] )
+		displayFolder: Gobernadores
+		lineageTag: d2eb991d-d04b-52b5-955a-430571a7f5b0
+
+	measure 'Color gobernador' = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], SELECTEDVALUE ( gob_mapa[id_espacio] ) ), "#E4E2EE" )
+		displayFolder: Colores
+		lineageTag: 2464bb39-55d5-5694-8549-4fafb6efa80f
+
+	measure 'Provincias gobernadas' =
+			VAR n = CALCULATE ( COUNTROWS ( gob_mapa ), NOT ISBLANK ( gob_mapa[id_espacio] ) )
+			RETURN IF ( n > 0, n )
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: da82d91b-ac4f-54b1-8d37-c9447fc9013d
+
+	measure 'Gobernaciones Peronismo' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "PJ" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 93946370-74dc-503a-86ae-705a4370d7bc
+
+	measure 'Gobernaciones UCR y aliados' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "UCR" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: c1a34cf3-ad1a-5318-897b-80ae6e89074f
+
+	measure 'Gobernaciones PRO-JxC' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "PRO" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: f3db37cf-6784-5c44-954d-1e8271e16427
+
+	measure 'Gobernaciones Provinciales' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "PROV" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 16738bc7-da08-50e4-afd5-1603920f19a1
+
+	measure 'Gobernaciones Terceras vías' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "PF" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 2f7c5071-d530-5eb2-bb06-c7bcf9d18f8d
+
+	measure 'Gobernaciones Centroizquierda' = CALCULATE ( COUNTROWS ( gob_mapa ), espacios[id_espacio] = "CI" ) + 0
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: 7b088d13-47c8-5738-9a28-aace7484f37c
+
+	measure 'Título mapa gobernadores' = "Quién gobernaba cada provincia a fines de " & [Año gobernadores]
+		displayFolder: Gobernadores
+		lineageTag: a21c54c5-4662-5cef-9d1f-2abc7b5bd64d
+
+	measure 'Título historia gobernadores' = "Elecciones a gobernador 1983-2025 · " & [Provincia elegida]
+		displayFolder: Gobernadores
+		lineageTag: a1dc7764-a772-55aa-9848-af61a3e9338e
+
+	measure 'Lectura gobernadores' =
+			VAR a = [Año gobernadores]
+			VAR t = ADDCOLUMNS ( FILTER ( ALL ( espacios ), [Provincias gobernadas] > 0 ), "@n", [Provincias gobernadas] )
+			RETURN
+			    IF ( [Hay provincia],
+			        [Provincia elegida] & " a fines de " & a & ": " & [Gobernador]
+			            & IF ( NOT ISBLANK ( [Espacio del gobernador] ), " (" & [Espacio del gobernador] & ", " & [Mandato del gobernador] & ")" ) & ".",
+			        "A fines de " & a & ": " & CONCATENATEX ( t, espacios[espacio_corto] & " " & [@n], " · ", [@n], DESC )
+			            & " provincias. Los frentes de Cambiemos/JxC cuentan como PRO-JxC aunque el gobernador sea radical." )
+		displayFolder: Gobernadores
+		lineageTag: 1a74371e-b9c1-5f90-b315-838fe20e4f92
+
+	measure 'Avatar gobernador (mapa)' =
+			VAR f = SELECTEDVALUE ( gob_mapa[foto_url] )
+			VAR ini = SELECTEDVALUE ( gob_mapa[iniciales] )
+			VAR c = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], SELECTEDVALUE ( gob_mapa[id_espacio] ) ), "#A9ABBF" )
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><circle cx='30' cy='30' r='29' fill='" & c
+			    & "'/><text x='30' y='" & IF ( LEN ( ini ) > 2, 36, 37 ) & "' font-family='Arial' font-size='" & IF ( LEN ( ini ) > 2, 17, 21 )
+			    & "' font-weight='bold' fill='white' text-anchor='middle'>" & ini & "</text></svg>"
+			RETURN
+			    IF ( NOT ISBLANK ( f ) && f <> "", f,
+			        IF ( NOT ISBLANK ( ini ) && ini <> "", "data:image/svg+xml;utf8," & SUBSTITUTE ( svg, "#", "%23" ) ) )
+		displayFolder: Gobernadores
+		lineageTag: 22c13863-2120-53b5-a247-f0f9bc12d9bf
+		dataCategory: ImageUrl
+
+	measure 'Avatar gobernador' =
+			VAR f = SELECTEDVALUE ( gob_elecciones[foto_url] )
+			VAR ini = SELECTEDVALUE ( gob_elecciones[iniciales] )
+			VAR c = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], SELECTEDVALUE ( gob_elecciones[id_espacio] ) ), "#A9ABBF" )
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><circle cx='30' cy='30' r='29' fill='" & c
+			    & "'/><text x='30' y='" & IF ( LEN ( ini ) > 2, 36, 37 ) & "' font-family='Arial' font-size='" & IF ( LEN ( ini ) > 2, 17, 21 )
+			    & "' font-weight='bold' fill='white' text-anchor='middle'>" & ini & "</text></svg>"
+			RETURN
+			    IF ( NOT ISBLANK ( f ) && f <> "", f,
+			        IF ( NOT ISBLANK ( ini ) && ini <> "", "data:image/svg+xml;utf8," & SUBSTITUTE ( svg, "#", "%23" ) ) )
+		displayFolder: Gobernadores
+		lineageTag: 3f438c56-f19d-5fbb-afef-d7f13e4de213
+		dataCategory: ImageUrl
+
+	measure '% gobernador electo' = DIVIDE ( SUM ( gob_elecciones[ganador_pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Gobernadores
+		lineageTag: 548dab9b-97a7-5e6d-952b-23e16d10b1a6
+
+	measure 'Margen gobernador (pp)' = SUM ( gob_elecciones[margen_pp] )
+		formatString: 0.0 "pp";-0.0 "pp";0.0 "pp"
+		displayFolder: Gobernadores
+		lineageTag: 39837651-2770-5f36-869f-c51994b0fa87
+
+	measure 'Segundo gobernador' = SELECTEDVALUE ( gob_elecciones[segundo] )
+		displayFolder: Gobernadores
+		lineageTag: e188ec55-0a65-578a-856b-d72ba2c958de
+
+	measure 'Año última gobernación' = MAX ( gob_elecciones[anio] )
+		isHidden
+		formatString: 0
+		displayFolder: Gobernadores
+		lineageTag: e1c82473-8644-55b8-bc8b-00447d6a599a
+
+	measure 'Vuelta última gobernación' =
+			VAR a = [Año última gobernación]
+			RETURN CALCULATE ( MAX ( gob_elecciones[vuelta_final] ), gob_elecciones[anio] = a )
+		isHidden
+		displayFolder: Gobernadores
+		lineageTag: 163252ab-ba53-5e80-b4a8-428f03af9cad
+
+	measure '% última elección a gobernador' =
+			VAR a = [Año última gobernación]
+			VAR v = [Vuelta última gobernación]
+			VAR p = CALCULATE ( SUM ( gob_resultados[pct] ), gob_elecciones[anio] = a, gob_resultados[vuelta] = v )
+			RETURN IF ( [Hay provincia], DIVIDE ( p, 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Gobernadores
+		lineageTag: f2d67f34-8584-5a49-ac65-51e9ba1781c8
+
+	measure '% última gobernación (top 6)' =
+			VAR x = [% última elección a gobernador]
+			VAR r = RANKX ( ALLSELECTED ( gob_resultados[etiqueta] ), [% última elección a gobernador],, DESC, Dense )
+			RETURN IF ( NOT ISBLANK ( x ) && r <= 6, x )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Gobernadores
+		lineageTag: be81b80f-235e-5534-bf53-a0cf08d9f2d4
+
+	measure 'Color lista gobernador' =
+			VAR a = [Año última gobernación]
+			VAR e = CALCULATE ( MAX ( gob_resultados[id_espacio] ), gob_elecciones[anio] = a )
+			RETURN COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], e ), "#A9ABBF" )
+		displayFolder: Colores
+		lineageTag: 86e0af51-1531-576f-9522-b6861422bb71
+
+	measure 'Título última gobernación' =
+			VAR a = [Año última gobernación]
+			RETURN IF ( [Hay provincia],
+			    "Última elección a gobernador · " & [Provincia elegida] & " " & a & IF ( [Vuelta última gobernación] = "BAL", " (balotaje)" ),
+			    "Última elección a gobernador · elegí una provincia" )
+		displayFolder: Gobernadores
+		lineageTag: 136698df-f336-5c68-9f54-1eb4fae0ed22
+
+	measure 'Bancas en juego' = SUM ( bancas[bancas] )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: badc0c44-cf51-5fae-932f-3b587d8b36d6
+
+	measure 'Bancas ganadas' =
+			VAR b = SUM ( bancas[bancas] )
+			RETURN IF ( b > 0, b )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 3ca9ecbe-1b38-502d-90fc-ac3b8476ea06
+
+	measure '% votos lista (con banca)' = IF ( [Bancas ganadas] > 0, DIVIDE ( SUM ( bancas[pct] ), 100 ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Congreso
+		lineageTag: f42f9d17-b5c5-5e00-8ae9-9600ef08ac29
+
+	measure 'Bancas vigentes' =
+			VAR b = SUM ( composicion[bancas] )
+			RETURN IF ( b > 0, b )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 6e5751ee-1ec3-5d9b-a2fa-006205932c21
+
+	measure 'Bancas Peronismo' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "PJ" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 07306ce7-ffe9-5e15-a105-1cb389c902ce
+
+	measure 'Bancas UCR y aliados' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "UCR" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 5e064383-7a09-5855-b6a1-84866b651dd5
+
+	measure 'Bancas PRO-JxC' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "PRO" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 02458ca1-bf1e-500d-bdfe-aff39b3bdc6f
+
+	measure 'Bancas LLA' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "LLA" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 5e9672a9-abc8-551c-9046-82c5023c78ad
+
+	measure 'Bancas Terceras vías' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "PF" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 2e8d1365-1ce9-597a-b000-638e07bdf7eb
+
+	measure 'Bancas Provinciales' = CALCULATE ( SUM ( composicion[bancas] ), espacios[id_espacio] = "PROV" )
+		formatString: 0
+		displayFolder: Congreso
+		lineageTag: 2ee50536-fbff-5fe5-8fae-0d2f181f3027
+
+	measure 'Etiqueta cámara' = SELECTEDVALUE ( camara_anio[etiqueta], "Elegí cámara y año" )
+		displayFolder: Congreso
+		lineageTag: c503e81f-4b74-50a7-b22b-9636e1889566
+
+	measure 'Título composición' = "Cómo queda la cámara después de la elección · " & [Etiqueta cámara]
+		displayFolder: Congreso
+		lineageTag: 76a5a56a-8fe3-502c-9cfc-9a651b828c90
+
+	measure 'Título bancas ganadas' = "Bancas ganadas · " & [Etiqueta cámara] & " · " & [Provincia elegida]
+		displayFolder: Congreso
+		lineageTag: 7b6fff91-5c2d-5a20-8ed3-2fefdf5c83f0
+
+	measure 'Título historia cámara' = "Bancas por espacio en " & SELECTEDVALUE ( camara_anio[camara], "la cámara" ) & ", elección por elección"
+		displayFolder: Congreso
+		lineageTag: d7330f14-ddd2-5b14-9e0f-4769684dad8c
+
+	measure 'Color bancas provincia' =
+			VAR t =
+			    TOPN ( 1,
+			        ADDCOLUMNS ( VALUES ( bancas[id_espacio] ),
+			            "@b", CALCULATE ( SUM ( bancas[bancas] ) ), "@v", CALCULATE ( SUM ( bancas[votos] ) ) ),
+			        [@b], DESC, [@v], DESC )
+			VAR e = MAXX ( FILTER ( t, [@b] > 0 ), bancas[id_espacio] )
+			RETURN COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], e ), "#E4E2EE" )
+		displayFolder: Colores
+		lineageTag: 5b000e54-0175-5e12-8ea8-94c1267fd83d
+
+	measure 'Reparto de bancas' =
+			VAR t = FILTER ( ADDCOLUMNS ( VALUES ( bancas[opcion] ), "@b", CALCULATE ( SUM ( bancas[bancas] ) ) ), [@b] > 0 )
+			RETURN CONCATENATEX ( t, bancas[opcion] & ": " & [@b], " · ", [@b], DESC )
+		displayFolder: Congreso
+		lineageTag: d6967a6c-419c-575a-b740-fee45fbb79bb
+
+	measure 'Lectura congreso' =
+			VAR jue = [Bancas en juego]
+			VAR rep =
+			    CONCATENATEX ( FILTER ( ADDCOLUMNS ( ALL ( espacios ), "@b", [Bancas ganadas] ), [@b] > 0 ),
+			        espacios[espacio_corto] & " " & [@b], ", ", [@b], DESC )
+			VAR comp = ADDCOLUMNS ( FILTER ( ALL ( espacios ), [Bancas vigentes] > 0 ), "@c", [Bancas vigentes] )
+			VAR primero = TOPN ( 1, comp, [@c], DESC )
+			VAR n1 = MAXX ( primero, [@c] )
+			VAR may = CALCULATE ( MAX ( composicion[mayoria] ), REMOVEFILTERS ( espacios ) )
+			VAR tc = CALCULATE ( MAX ( composicion[total_bancas] ), REMOVEFILTERS ( espacios ) )
+			RETURN
+			    [Provincia elegida] & " · " & [Etiqueta cámara] & ": se repartieron " & jue & " bancas (" & rep & ")."
+			    & IF ( COUNTROWS ( comp ) > 0,
+			        " En la cámara, la primera minoría es " & MAXX ( primero, espacios[espacio_corto] ) & " con " & n1 & " de " & tc
+			            & IF ( n1 >= may, ": tiene quórum propio (" & may & ").", "; nadie llega al quórum propio (" & may & ")." ),
+			        " Para este año no se puede reconstruir la composición completa." )
+		displayFolder: Congreso
+		lineageTag: cc2164ac-444c-5c36-bb71-7ff954c8d633
+
+	measure 'SVG hemiciclo' =
+			VAR cam = SELECTEDVALUE ( camara_anio[camara] )
+			VAR comp =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( espacios ), [Bancas vigentes] > 0 ),
+			        "@n", [Bancas vigentes],
+			        "@o", SWITCH ( espacios[id_espacio], "IZQ", 1, "CI", 2, "PJ", 3, "PF", 4, "PROV", 5, "OTR", 6, "UCR", 7, "PRO", 8, "CD", 9, "LLA", 10, 11 )
+			    )
+			VAR acum = ADDCOLUMNS ( comp, "@hasta", VAR o = [@o] RETURN SUMX ( FILTER ( comp, [@o] <= o ), [@n] ) )
+			VAR total = SUMX ( comp, [@n] )
+			VAR may = CALCULATE ( MAX ( composicion[mayoria] ), REMOVEFILTERS ( espacios ) )
+			VAR asientos = FILTER ( ALL ( hemiciclo ), hemiciclo[camara] = cam )
+			VAR lleno = COUNTROWS ( asientos )
+			VAR puntos =
+			    CONCATENATEX (
+			        asientos,
+			        VAR k = hemiciclo[asiento]
+			        VAR omin = MINX ( FILTER ( acum, [@hasta] >= k ), [@o] )
+			        VAR c = COALESCE ( MAXX ( FILTER ( acum, [@o] = omin ), espacios[color] ), "#E4E2EE" )
+			        RETURN "<circle cx='" & hemiciclo[x] & "' cy='" & hemiciclo[y] & "' r='" & hemiciclo[r] & "' fill='" & c & "'/>",
+			        "", hemiciclo[asiento], ASC )
+			VAR leyenda =
+			    CONCATENATEX (
+			        acum,
+			        VAR i = RANKX ( acum, [@o],, ASC ) - 1
+			        VAR lx = 14 + MOD ( i, 5 ) * 118
+			        VAR ly = 356 + INT ( i / 5 ) * 22
+			        RETURN "<rect x='" & lx & "' y='" & ly - 10 & "' width='12' height='12' rx='2' fill='" & espacios[color] & "'/><text x='" & lx + 17
+			            & "' y='" & ly & "' font-family='Arial' font-size='12' fill='#1B1F3B'>" & espacios[espacio_corto] & " " & [@n] & "</text>",
+			        "", [@o], ASC )
+			VAR centro =
+			    "<text x='300' y='262' font-family='Arial' font-size='36' font-weight='bold' fill='#242C4F' text-anchor='middle'>" & total & "</text>"
+			    & "<text x='300' y='284' font-family='Arial' font-size='12' fill='#6B6F8A' text-anchor='middle'>"
+			    & IF ( total < lleno, "bancas con datos (de " & lleno & ")", "bancas" ) & "</text>"
+			    & "<text x='300' y='302' font-family='Arial' font-size='12' fill='#6B6F8A' text-anchor='middle'>quórum propio: " & may & "</text>"
+			VAR vacio =
+			    "<text x='300' y='200' font-family='Arial' font-size='15' fill='#6B6F8A' text-anchor='middle'>"
+			    & "Para este año no se puede reconstruir la composición</text>"
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'>" & IF ( total > 0, puntos & centro & leyenda, vacio ) & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE ( svg, "#", "%23" )
+		displayFolder: Congreso
+		lineageTag: a2b15deb-1506-5f4a-9770-51cef7699e0c
+		dataCategory: ImageUrl
+
+	measure 'Avatar presidente' =
+			VAR f = SELECTEDVALUE ( presidentes[foto_url] )
+			VAR ini = SELECTEDVALUE ( presidentes[iniciales] )
+			VAR c = COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], SELECTEDVALUE ( presidentes[id_espacio] ) ), "#A9ABBF" )
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><circle cx='30' cy='30' r='29' fill='" & c
+			    & "'/><text x='30' y='" & IF ( LEN ( ini ) > 2, 36, 37 ) & "' font-family='Arial' font-size='" & IF ( LEN ( ini ) > 2, 17, 21 )
+			    & "' font-weight='bold' fill='white' text-anchor='middle'>" & ini & "</text></svg>"
+			RETURN
+			    IF ( NOT ISBLANK ( f ) && f <> "", f,
+			        IF ( NOT ISBLANK ( ini ) && ini <> "", "data:image/svg+xml;utf8," & SUBSTITUTE ( svg, "#", "%23" ) ) )
+		displayFolder: Presidentes
+		lineageTag: 21a90eb3-b46e-5889-97e8-5f27b40394c5
+		dataCategory: ImageUrl
+
+	measure '% presidente' = DIVIDE ( SUM ( presidentes[pct] ), 100 )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Presidentes
+		lineageTag: a27c9f60-0dc3-549b-bd19-0084a6c786da
+
+	measure 'Años de gobierno' = SUMX ( presidentes, DATEDIFF ( presidentes[desde], COALESCE ( presidentes[hasta], TODAY () ), DAY ) ) / 365.25
+		formatString: 0.0
+		displayFolder: Presidentes
+		lineageTag: 9793213f-dd90-530d-8756-ca1a91376fd7
+
+	measure 'SVG presidentes' =
+			VAR filas =
+			    ADDCOLUMNS ( ALL ( presidentes ),
+			        "@col", COALESCE ( LOOKUPVALUE ( espacios[color], espacios[id_espacio], presidentes[id_espacio] ), "#A9ABBF" ),
+			        "@esp", COALESCE ( LOOKUPVALUE ( espacios[espacio_corto], espacios[id_espacio], presidentes[id_espacio] ), "Otros" ) )
+			VAR tarjetas =
+			    CONCATENATEX (
+			        filas,
+			        VAR i = presidentes[orden] - 1
+			        VAR gx = MOD ( i, 5 ) * 248
+			        VAR gy = INT ( i / 5 ) * 150
+			        VAR nom = presidentes[presidente]
+			        VAR k = SEARCH ( " ", nom, 1, 0 )
+			        VAR l1 = IF ( k > 0, LEFT ( nom, k - 1 ), nom )
+			        VAR l2 = IF ( k > 0, MID ( nom, k + 1, 60 ) )
+			        VAR ini = presidentes[iniciales]
+			        RETURN
+			            "<g transform='translate(" & gx & "," & gy & ")'>"
+			            & "<rect x='3' y='3' width='240' height='142' rx='10' fill='white' stroke='#DEDBF0'/>"
+			            & "<rect x='3' y='3' width='240' height='6' rx='3' fill='" & [@col] & "'/>"
+			            & "<circle cx='42' cy='58' r='30' fill='" & [@col] & "'/>"
+			            & "<text x='42' y='" & IF ( LEN ( ini ) > 2, 64, 66 ) & "' font-family='Arial' font-size='" & IF ( LEN ( ini ) > 2, 18, 22 )
+			            & "' font-weight='bold' fill='white' text-anchor='middle'>" & ini & "</text>"
+			            & "<text x='82' y='46' font-family='Arial' font-size='14' font-weight='bold' fill='#1B1F3B'>" & l1 & "</text>"
+			            & "<text x='82' y='64' font-family='Arial' font-size='" & IF ( LEN ( l2 ) > 16, 11, 14 )
+			            & "' font-weight='bold' fill='#1B1F3B'>" & l2 & "</text>"
+			            & "<text x='82' y='82' font-family='Arial' font-size='11' fill='#6B6F8A'>" & presidentes[mandato] & "</text>"
+			            & "<text x='14' y='112' font-family='Arial' font-size='12' font-weight='bold' fill='" & [@col] & "'>" & [@esp] & "</text>"
+			            & "<text x='14' y='131' font-family='Arial' font-size='11' fill='#1B1F3B'>" & FORMAT ( presidentes[pct] / 100, "0.0%" )
+			            & " · " & LOWER ( presidentes[instancia] ) & " " & presidentes[anio] & "</text></g>",
+			        "", presidentes[orden], ASC )
+			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1244 300'>" & tarjetas & "</svg>"
+			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE ( SUBSTITUTE ( svg, "%", "%25" ), "#", "%23" )
+		displayFolder: Presidentes
+		lineageTag: 1011f8df-5e55-5d1e-8542-e11bb7fc132e
+		dataCategory: ImageUrl
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 68a54011-63f9-58a9-adb5-fcee1f9f5ae8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = { "" }
+
+	annotation PBI_Id = 26a2408347ae5709861b1a514363700e

@@ -1,0 +1,95 @@
+table bancas
+	lineageTag: 6b37a5b6-8a4f-54f3-8376-3ef534d68d41
+
+	column camara
+		dataType: string
+		lineageTag: 59894ae6-8efa-599b-8362-6f15a799b2ac
+		summarizeBy: none
+		sourceColumn: camara
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 68c838f7-a849-5735-91bc-e5376e5e623a
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 78f318ce-ab84-56c4-b58b-186fd1ebf152
+		summarizeBy: none
+		sourceColumn: anio
+
+	column id_prov
+		dataType: string
+		lineageTag: 335c3d59-e0a4-546f-a77b-55e57cc775bf
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column opcion
+		dataType: string
+		lineageTag: b123aff2-0ac0-599f-ac93-a1ea74e3c3ef
+		summarizeBy: none
+		sourceColumn: opcion
+
+	column id_espacio
+		dataType: string
+		lineageTag: 3e76bb56-3794-521c-a35a-f1fc11f3aead
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column votos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6aae9adb-dcae-5a6e-901c-31e50d84d36e
+		summarizeBy: none
+		sourceColumn: votos
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c6671bfc-7c9a-5e64-9008-d48a2414c59a
+		summarizeBy: none
+		sourceColumn: pct
+
+	column posicion
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d790dff-2389-5033-b056-9acc2d0aa430
+		summarizeBy: none
+		sourceColumn: posicion
+
+	column bancas
+		dataType: int64
+		formatString: 0
+		lineageTag: 517fd3c0-a095-5e2b-a136-6592476aa9ea
+		summarizeBy: none
+		sourceColumn: bancas
+
+	column id_camara_anio
+		dataType: string
+		lineageTag: db673773-b6fc-50bb-8eb7-0a4b78dce6e4
+		summarizeBy: none
+		sourceColumn: id_camara_anio
+
+	column vigente
+		dataType: boolean
+		lineageTag: 6adf3d22-4d0d-5e3f-b542-93469ecf786f
+		summarizeBy: none
+		sourceColumn: vigente
+
+	partition bancas = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="bancas",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"camara", "id_eleccion", "anio", "id_prov", "opcion", "id_espacio", "votos", "pct", "posicion", "bancas", "id_camara_anio", "vigente"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"camara", "id_eleccion", "anio", "id_prov", "opcion", "id_espacio", "votos", "pct", "posicion", "bancas", "id_camara_anio", "vigente"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "camara") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"camara", type text}, {"id_eleccion", type text}, {"anio", Int64.Type}, {"opcion", type text}, {"id_espacio", type text}, {"votos", type number}, {"pct", type number}, {"posicion", Int64.Type}, {"bancas", Int64.Type}, {"id_camara_anio", type text}, {"vigente", type logical}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,51 @@
+table hemiciclo
+	lineageTag: 4ca531eb-4e34-5447-a226-4975e155b25c
+
+	column camara
+		dataType: string
+		lineageTag: 8dcfed3a-8631-535b-90e8-80261708883e
+		summarizeBy: none
+		sourceColumn: camara
+
+	column asiento
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bde2209-4ffb-5b29-b5bd-49e188bd1bb1
+		summarizeBy: none
+		sourceColumn: asiento
+
+	column x
+		dataType: int64
+		formatString: 0
+		lineageTag: 958d9f5d-77af-542f-a14a-a70b22a4444e
+		summarizeBy: none
+		sourceColumn: x
+
+	column y
+		dataType: int64
+		formatString: 0
+		lineageTag: d4456681-99b4-5862-8f24-c903ae292891
+		summarizeBy: none
+		sourceColumn: y
+
+	column r
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d1c8bea-12f1-58fa-8b60-706f554a102e
+		summarizeBy: none
+		sourceColumn: r
+
+	partition hemiciclo = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="hemiciclo",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"camara", "asiento", "x", "y", "r"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"camara", "asiento", "x", "y", "r"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "camara") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"camara", type text}, {"asiento", Int64.Type}, {"x", Int64.Type}, {"y", Int64.Type}, {"r", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

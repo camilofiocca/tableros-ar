@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "gobernadores",
+  "displayName": "Gobernadores",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F4F3FA'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "gob_anio",
+      "target": "gob_tendencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gob_mapa",
+      "target": "gob_tendencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gobernadores_prov",
+      "target": "gob_tendencia",
+      "type": "NoFilter"
+    },
+    {
+      "source": "gob_mapa",
+      "target": "gob_barras",
+      "type": "DataFilter"
+    }
+  ]
+}

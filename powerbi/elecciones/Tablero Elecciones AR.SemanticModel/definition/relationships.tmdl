@@ -1,0 +1,71 @@
+relationship 1153a827-dff4-5fe3-bfd7-593ee4683bb8
+	fromColumn: resultados.id_eleccion
+	toColumn: elecciones.id_eleccion
+
+relationship eb51ea53-ab2f-5b2b-92da-6a58c3ff4cc8
+	fromColumn: resultados.id_prov
+	toColumn: provincias.id_prov
+
+relationship d21ce319-6251-5122-8444-8cae3ebc27d6
+	fromColumn: resultados.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship f498532c-f4d1-5bd1-b5ab-a28ca6f86271
+	fromColumn: prov_eleccion.id_eleccion
+	toColumn: elecciones.id_eleccion
+
+relationship 4de918ea-5dfa-57fe-a5a3-535c6ed4d24d
+	fromColumn: prov_eleccion.id_prov
+	toColumn: provincias.id_prov
+
+relationship e4cabc26-3821-5603-be86-a31524ab732f
+	fromColumn: nacional.id_eleccion
+	toColumn: elecciones.id_eleccion
+
+relationship f964dd16-674b-5504-bdc9-14e17e939356
+	fromColumn: nacional.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship 64578246-b841-5a19-8c12-507f3dc72fab
+	fromColumn: gob_elecciones.id_prov
+	toColumn: provincias.id_prov
+
+relationship d7c3f02a-5e98-5524-b708-22d7cc23c507
+	fromColumn: gob_elecciones.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship 80e28c11-1819-5b35-a4c0-22489e1746f6
+	fromColumn: gob_resultados.id_gob
+	toColumn: gob_elecciones.id_gob
+
+relationship 8589f9cb-3251-5030-b753-ea4529ab58d0
+	fromColumn: gob_mapa.id_prov
+	toColumn: provincias.id_prov
+
+relationship 537c4eab-2f05-523b-b820-84f26fd7487d
+	fromColumn: gob_mapa.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship 98c46821-e0bb-5ee0-902d-7d97a904ace1
+	fromColumn: bancas.id_prov
+	toColumn: provincias.id_prov
+
+relationship 12356f73-9692-50df-91c7-714669e7423a
+	fromColumn: bancas.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship ed26f8a1-0363-5293-aa84-845fc663e5a8
+	fromColumn: bancas.id_camara_anio
+	toColumn: camara_anio.id_camara_anio
+
+relationship 00bc4cb2-153a-5b80-965c-7c5be3a04b3c
+	fromColumn: composicion.id_espacio
+	toColumn: espacios.id_espacio
+
+relationship 5bbba827-2548-5b1e-a05f-ff8ebb758825
+	fromColumn: composicion.id_camara_anio
+	toColumn: camara_anio.id_camara_anio
+
+relationship 3a3d02ff-4d30-59db-ab9b-e6c5e630fd23
+	fromColumn: presidentes.id_espacio
+	toColumn: espacios.id_espacio

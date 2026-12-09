@@ -167,3 +167,11 @@ Carpeta única en la computadora de Camilo: `Documentos\BI INTELLIGENCE\POWER BI
 - Si se edita en Desktop: abrir el `.pbix` de esa carpeta y publicar desde ahí.
 - No publicar nunca un archivo viejo. Las carpetas `Documentos\Tablero Macro Argentina` y `Documentos\Tablero Energia Argentina` son versiones viejas.
 - **Estado al 24/11/2026:** el `.pbix` de `01 Macro AR` es la copia descargada de la web con los 102 "?" nuevos y abre en Resumen (1.015.199 bytes); las copias anteriores quedaron en `01 Macro AR\_respaldo` (antes del Glosario y antes de los "Qué es"). El `.pbix` de `02 Energia AR` sigue siendo la copia anterior a los "?" de Energía: falta volver a bajarlo (pendiente de la OK de Camilo para descargar). La carpeta Downloads de Camilo tiene copias sueltas de Macro (`Tablero Macro AR (1)` a `(4).pbix` y `Tablero Macro AR.pbix`) que se pueden borrar a mano: la única válida es la de `Tableros Argentina`.
+
+## Tablero Elecciones AR (24/11/2026)
+
+Tercer tablero: presidenciales 1983-2023 (con balotajes y PASO) y diputados nacionales 1983-2025, con foco en las intermedias, por provincia y con mapas interactivos. Toda la documentación está en [docs/elecciones.md](elecciones.md).
+
+- Planilla: https://docs.google.com/spreadsheets/d/1gD1noYKGiWRA_XywAkbpqzelKTGvAwEzuoikLlu1KE8
+- Carpeta de Drive: https://drive.google.com/drive/folders/1H-LQNWTWrgwUOOo2qOGjrV_4bb2jS7WN
+- Notebook: [notebooks/Tablero Elecciones AR - ETL v1.ipynb](../notebooks/Tablero%20Elecciones%20AR%20-%20ETL%20v1.ipynb)

@@ -1,0 +1,47 @@
+table info
+	lineageTag: d2039c98-c840-51d5-befb-d09fc32523cb
+
+	column ultima_actualizacion
+		dataType: string
+		lineageTag: 1d363450-0c9d-5776-8941-87383edfed38
+		summarizeBy: none
+		sourceColumn: ultima_actualizacion
+
+	column cobertura
+		dataType: string
+		lineageTag: 3a1a4ab4-6a2b-5bea-8efa-7746290f41f9
+		summarizeBy: none
+		sourceColumn: cobertura
+
+	column fuentes
+		dataType: string
+		lineageTag: 675e2a39-9874-5252-a4a9-0a89373e78cc
+		summarizeBy: none
+		sourceColumn: fuentes
+
+	column mapa
+		dataType: string
+		lineageTag: 0231050e-983f-5496-b2ba-97f713003708
+		summarizeBy: none
+		sourceColumn: mapa
+
+	column errores
+		dataType: string
+		lineageTag: 0c3cece2-9dc1-5599-9130-e1f2683d0311
+		summarizeBy: none
+		sourceColumn: errores
+
+	partition info = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="info",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"ultima_actualizacion", "cobertura", "fuentes", "mapa", "errores"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"ultima_actualizacion", "cobertura", "fuentes", "mapa", "errores"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "ultima_actualizacion") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"ultima_actualizacion", type text}, {"cobertura", type text}, {"fuentes", type text}, {"mapa", type text}, {"errores", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

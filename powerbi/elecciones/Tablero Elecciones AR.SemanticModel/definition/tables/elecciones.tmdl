@@ -1,0 +1,208 @@
+table elecciones
+	lineageTag: 68b7a5a9-5bb5-5c14-b98a-700de55c6a0e
+
+	column id_eleccion
+		dataType: string
+		lineageTag: a0d82313-c153-5b92-9858-2e6b80158f02
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a0a4f191-5bb9-52b0-b971-f74434ee6516
+		summarizeBy: none
+		sourceColumn: anio
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d79c1822-6ef2-55ea-a067-e0a92ebd30d4
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo
+		dataType: string
+		lineageTag: 8566569c-a33f-5795-ac29-5ab99aa4705b
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column instancia
+		dataType: string
+		lineageTag: 01a30542-6621-522c-8f1e-e1fd1312f98a
+		summarizeBy: none
+		sourceColumn: instancia
+
+	column cargo
+		dataType: string
+		lineageTag: 0383f052-c04e-5734-8ec4-192d60d8f781
+		summarizeBy: none
+		sourceColumn: cargo
+
+	column categoria
+		dataType: string
+		lineageTag: 2da7a078-1a51-5b37-a7a7-d2aecca5fe80
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column es_intermedia
+		dataType: boolean
+		lineageTag: d203a16c-e845-57ea-91c6-5196eb1fe4a1
+		summarizeBy: none
+		sourceColumn: es_intermedia
+
+	column etiqueta
+		dataType: string
+		lineageTag: 86926535-6d8e-573c-a0d6-93837b5c84a5
+		summarizeBy: none
+		sourceColumn: etiqueta
+		sortByColumn: orden
+
+	column etiqueta_corta
+		dataType: string
+		lineageTag: 1c174ab2-48be-570f-81ff-682ceae53328
+		summarizeBy: none
+		sourceColumn: etiqueta_corta
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 67ad50c1-e4b0-5c3d-bba4-0efcf38a830c
+		summarizeBy: none
+		sourceColumn: orden
+
+	column anterior
+		dataType: string
+		lineageTag: c898e9dd-1d2c-5079-a065-090f90141cf0
+		summarizeBy: none
+		sourceColumn: anterior
+
+	column provincias
+		dataType: int64
+		formatString: 0
+		lineageTag: 085ba2ad-d517-59a4-b272-86cbc29cb320
+		summarizeBy: none
+		sourceColumn: provincias
+
+	column electores
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7486978a-ed39-525b-a8f5-f625dc0edcc9
+		summarizeBy: none
+		sourceColumn: electores
+
+	column votantes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0e2abfb4-47b9-5881-9d3d-0f6cbbac8e8e
+		summarizeBy: none
+		sourceColumn: votantes
+
+	column positivos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 76a4b13e-e7c6-5993-a501-ecbf22b9227c
+		summarizeBy: none
+		sourceColumn: positivos
+
+	column participacion
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46927733-0f98-5648-9fd1-e9e8a9fcea39
+		summarizeBy: none
+		sourceColumn: participacion
+
+	column ganador
+		dataType: string
+		lineageTag: 1efad1c8-3a62-5194-8189-8c2485be3e8a
+		summarizeBy: none
+		sourceColumn: ganador
+
+	column ganador_espacio
+		dataType: string
+		lineageTag: 08b11f4a-3985-54be-aeae-0b448689f62c
+		summarizeBy: none
+		sourceColumn: ganador_espacio
+
+	column ganador_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c16aa3e6-d9d8-5277-9c2f-5608673bd345
+		summarizeBy: none
+		sourceColumn: ganador_pct
+
+	column segundo
+		dataType: string
+		lineageTag: 9ad69e80-fc5b-5a46-bef1-ec33c6fd4cdb
+		summarizeBy: none
+		sourceColumn: segundo
+
+	column segundo_espacio
+		dataType: string
+		lineageTag: 132aef9e-b6ef-5343-95be-0f4513fc33af
+		summarizeBy: none
+		sourceColumn: segundo_espacio
+
+	column segundo_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6e26afd8-b792-5d92-9a84-48dcf8c1fc33
+		summarizeBy: none
+		sourceColumn: segundo_pct
+
+	column margen_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af6b2e7e-9a60-5f1d-af2e-0cae7a56a046
+		summarizeBy: none
+		sourceColumn: margen_pp
+
+	column prov_ganadas
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c4ddd06-ccd5-56a4-a2c5-335b8160015d
+		summarizeBy: none
+		sourceColumn: prov_ganadas
+
+	column sin_clasificar_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0046da3b-53f8-5c28-b0e1-8f93baa610dd
+		summarizeBy: none
+		sourceColumn: sin_clasificar_pct
+
+	column recuento
+		dataType: string
+		lineageTag: 8c1e65a7-3853-5791-bfe9-86e0f7044d70
+		summarizeBy: none
+		sourceColumn: recuento
+
+	column fuente
+		dataType: string
+		lineageTag: 4eeb0d5a-2beb-5620-9461-4f221bceec50
+		summarizeBy: none
+		sourceColumn: fuente
+
+	column nota
+		dataType: string
+		lineageTag: c6c70f78-3cba-5c59-8568-0a25c6dcae87
+		summarizeBy: none
+		sourceColumn: nota
+
+	partition elecciones = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="elecciones",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_eleccion", "anio", "fecha", "tipo", "instancia", "cargo", "categoria", "es_intermedia", "etiqueta", "etiqueta_corta", "orden", "anterior", "provincias", "electores", "votantes", "positivos", "participacion", "ganador", "ganador_espacio", "ganador_pct", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "prov_ganadas", "sin_clasificar_pct", "recuento", "fuente", "nota"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_eleccion", "anio", "fecha", "tipo", "instancia", "cargo", "categoria", "es_intermedia", "etiqueta", "etiqueta_corta", "orden", "anterior", "provincias", "electores", "votantes", "positivos", "participacion", "ganador", "ganador_espacio", "ganador_pct", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "prov_ganadas", "sin_clasificar_pct", "recuento", "fuente", "nota"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_eleccion") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_eleccion", type text}, {"anio", Int64.Type}, {"fecha", type date}, {"tipo", type text}, {"instancia", type text}, {"cargo", type text}, {"categoria", type text}, {"es_intermedia", type logical}, {"etiqueta", type text}, {"etiqueta_corta", type text}, {"orden", Int64.Type}, {"anterior", type text}, {"provincias", Int64.Type}, {"electores", type number}, {"votantes", type number}, {"positivos", type number}, {"participacion", type number}, {"ganador", type text}, {"ganador_espacio", type text}, {"ganador_pct", type number}, {"segundo", type text}, {"segundo_espacio", type text}, {"segundo_pct", type number}, {"margen_pp", type number}, {"prov_ganadas", Int64.Type}, {"sin_clasificar_pct", type number}, {"recuento", type text}, {"fuente", type text}, {"nota", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

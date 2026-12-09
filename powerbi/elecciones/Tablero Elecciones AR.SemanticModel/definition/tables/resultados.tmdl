@@ -1,0 +1,69 @@
+table resultados
+	lineageTag: fedffb3b-a60a-515d-a9db-8a9aba4f3024
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 3905dcab-cb27-5027-8f72-385156eb5b89
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column id_prov
+		dataType: string
+		lineageTag: e46aac89-0a86-56cd-b0b3-e64b26f0eedb
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column opcion
+		dataType: string
+		lineageTag: 8d4a63db-8608-5078-98eb-20cc1f0958d1
+		summarizeBy: none
+		sourceColumn: opcion
+
+	column id_espacio
+		dataType: string
+		lineageTag: e6f2a9bc-8688-5f8f-9723-537fb8535d44
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column votos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 881692fb-cd01-558b-b74d-b2940c68c798
+		summarizeBy: none
+		sourceColumn: votos
+
+	column pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c72308ee-1ae7-5c19-9617-ff5f80d2139c
+		summarizeBy: none
+		sourceColumn: pct
+
+	column posicion
+		dataType: int64
+		formatString: 0
+		lineageTag: 873db2d6-b54b-5ada-a72f-0061e55afb43
+		summarizeBy: none
+		sourceColumn: posicion
+
+	column listas
+		dataType: string
+		lineageTag: f4e6f700-3d78-55c8-852e-b046305d8bc0
+		summarizeBy: none
+		sourceColumn: listas
+
+	partition resultados = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="resultados",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_eleccion", "id_prov", "opcion", "id_espacio", "votos", "pct", "posicion", "listas"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_eleccion", "id_prov", "opcion", "id_espacio", "votos", "pct", "posicion", "listas"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_eleccion") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"id_eleccion", type text}, {"opcion", type text}, {"id_espacio", type text}, {"votos", type number}, {"pct", type number}, {"posicion", Int64.Type}, {"listas", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

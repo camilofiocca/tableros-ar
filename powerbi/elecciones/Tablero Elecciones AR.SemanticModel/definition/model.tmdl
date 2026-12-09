@@ -1,0 +1,35 @@
+model Model
+	culture: es-AR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-AR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["UrlPlanilla","elecciones","provincias","espacios","resultados","prov_eleccion","nacional","kpis","resumen","control","info","gob_elecciones","gob_resultados","gob_mapa","camara_anio","bancas","composicion","hemiciclo","presidentes"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Medidas
+ref table elecciones
+ref table provincias
+ref table espacios
+ref table resultados
+ref table prov_eleccion
+ref table nacional
+ref table kpis
+ref table resumen
+ref table control
+ref table info
+ref table gob_elecciones
+ref table gob_resultados
+ref table gob_mapa
+ref table camara_anio
+ref table bancas
+ref table composicion
+ref table hemiciclo
+ref table presidentes
+ref table Glosario

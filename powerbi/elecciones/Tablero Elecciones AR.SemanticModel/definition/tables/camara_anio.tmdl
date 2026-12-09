@@ -1,0 +1,56 @@
+table camara_anio
+	lineageTag: 728887c6-9d65-5474-ab8b-0795bd202d27
+
+	column id_camara_anio
+		dataType: string
+		lineageTag: 6b7af5c4-9e48-563a-95af-4ab317671b32
+		summarizeBy: none
+		sourceColumn: id_camara_anio
+
+	column camara
+		dataType: string
+		lineageTag: c3ab5502-29d5-5b6d-a399-f9745916d03a
+		summarizeBy: none
+		sourceColumn: camara
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 710b75ad-1f7c-52ec-82ba-55d7b87ac028
+		summarizeBy: none
+		sourceColumn: anio
+
+	column etiqueta
+		dataType: string
+		lineageTag: 8d5b12f9-8ebe-5e08-a6e2-6028dcb1ff70
+		summarizeBy: none
+		sourceColumn: etiqueta
+		sortByColumn: orden
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 5880e424-0a96-5a83-a741-531f3e1a4f35
+		summarizeBy: none
+		sourceColumn: orden
+
+	column tiene_composicion
+		dataType: boolean
+		lineageTag: 032b2f84-b9ee-5817-b159-6443ca0b1386
+		summarizeBy: none
+		sourceColumn: tiene_composicion
+
+	partition camara_anio = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="camara_anio",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_camara_anio", "camara", "anio", "etiqueta", "orden", "tiene_composicion"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_camara_anio", "camara", "anio", "etiqueta", "orden", "tiene_composicion"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_camara_anio") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"id_camara_anio", type text}, {"camara", type text}, {"anio", Int64.Type}, {"etiqueta", type text}, {"orden", Int64.Type}, {"tiene_composicion", type logical}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
