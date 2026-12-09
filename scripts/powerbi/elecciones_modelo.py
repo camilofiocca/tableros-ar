@@ -420,6 +420,7 @@ def modelo_tmdl():
            'annotation PBI_ProTooling = ["DevMode"]', '',
            'ref table Medidas']
     out += ['ref table %s' % n for n in TABLAS]
+    out.append('ref table Glosario')
     return '\n'.join(out) + '\n'
 
 
