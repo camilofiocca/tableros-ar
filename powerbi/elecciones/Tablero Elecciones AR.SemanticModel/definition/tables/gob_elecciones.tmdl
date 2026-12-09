@@ -1,0 +1,182 @@
+table gob_elecciones
+	lineageTag: 1fdd17f3-45de-5847-88a4-fe1129911dbd
+
+	column id_gob
+		dataType: string
+		lineageTag: c01f2b55-f5f3-5075-8c32-c3dc975b9603
+		summarizeBy: none
+		sourceColumn: id_gob
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 39468919-1a28-5032-aa03-a22e2d5950cb
+		summarizeBy: none
+		sourceColumn: anio
+
+	column id_prov
+		dataType: string
+		lineageTag: 0fa787a1-321f-5687-9b8b-b1dd634abc07
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column gobernador
+		dataType: string
+		lineageTag: 06c3748e-2f4c-5230-b23f-5e9424837f86
+		summarizeBy: none
+		sourceColumn: gobernador
+
+	column id_espacio
+		dataType: string
+		lineageTag: 59793bb9-16d9-5ac1-a5b9-4ddc95ad82dd
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column mandato
+		dataType: string
+		lineageTag: b1ed4516-37d9-58cf-addb-197de6c782e3
+		summarizeBy: none
+		sourceColumn: mandato
+
+	column hasta
+		dataType: int64
+		formatString: 0
+		lineageTag: 24482376-6629-5ada-b906-3a3db7ed8df0
+		summarizeBy: none
+		sourceColumn: hasta
+
+	column vuelta_final
+		dataType: string
+		lineageTag: 4418c587-638b-5805-841f-2a1570e9e614
+		summarizeBy: none
+		sourceColumn: vuelta_final
+
+	column hubo_balotaje
+		dataType: boolean
+		lineageTag: e03fe4f4-c6e2-56db-872b-17f9bce13db7
+		summarizeBy: none
+		sourceColumn: hubo_balotaje
+
+	column lista_ganadora
+		dataType: string
+		lineageTag: a4b8a5b0-a717-5be5-ab51-33abb1fe6d1d
+		summarizeBy: none
+		sourceColumn: lista_ganadora
+
+	column ganador_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d0d4e5c9-1b96-5b6d-a2ed-74eda36f3491
+		summarizeBy: none
+		sourceColumn: ganador_pct
+
+	column segundo
+		dataType: string
+		lineageTag: 0d64197b-281f-5ceb-8f81-ad579f49cb2e
+		summarizeBy: none
+		sourceColumn: segundo
+
+	column segundo_espacio
+		dataType: string
+		lineageTag: f4716850-4599-572a-b819-05297a324f6f
+		summarizeBy: none
+		sourceColumn: segundo_espacio
+
+	column segundo_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 793506aa-c079-5795-9a15-1456efea3de0
+		summarizeBy: none
+		sourceColumn: segundo_pct
+
+	column margen_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 73dc4f8b-deb8-5298-be32-9e06b661c20b
+		summarizeBy: none
+		sourceColumn: margen_pp
+
+	column participacion
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ca565189-f9ac-5647-803e-823575a11679
+		summarizeBy: none
+		sourceColumn: participacion
+
+	column electores
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 468caec5-f5d6-5d3e-b3e9-a01f291164ad
+		summarizeBy: none
+		sourceColumn: electores
+
+	column cambio
+		dataType: string
+		lineageTag: ce72f669-b8f8-54e7-8df4-b4de620935f6
+		summarizeBy: none
+		sourceColumn: cambio
+
+	column reelecto
+		dataType: boolean
+		lineageTag: 9b250ed8-82ff-5dec-8f4c-80ba683c14d1
+		summarizeBy: none
+		sourceColumn: reelecto
+
+	column gobernador_anterior
+		dataType: string
+		lineageTag: 7a836abd-c00a-5907-9f41-0db11cb0681a
+		summarizeBy: none
+		sourceColumn: gobernador_anterior
+
+	column espacio_anterior
+		dataType: string
+		lineageTag: 56ee5bcd-19ae-5527-b12d-d96c817ab6a9
+		summarizeBy: none
+		sourceColumn: espacio_anterior
+
+	column nota
+		dataType: string
+		lineageTag: 206e5dc2-8275-5eda-9884-35ef339523fe
+		summarizeBy: none
+		sourceColumn: nota
+
+	column fuente
+		dataType: string
+		lineageTag: bb23d41f-9f16-540b-b9fd-76cecccd453f
+		summarizeBy: none
+		sourceColumn: fuente
+
+	column foto_url
+		dataType: string
+		lineageTag: e2d30998-7ca4-55f9-8f8a-bc8c1e9cf2c0
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_url
+
+	column etiqueta
+		dataType: string
+		lineageTag: 411dedfe-d3dc-5185-b6c4-2f91605c7687
+		summarizeBy: none
+		sourceColumn: etiqueta
+
+	column iniciales
+		dataType: string
+		lineageTag: ff7fb4e8-c701-5a44-9015-4cb3b260c55d
+		summarizeBy: none
+		sourceColumn: iniciales
+
+	partition gob_elecciones = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="gob_elecciones",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_gob", "anio", "id_prov", "gobernador", "id_espacio", "mandato", "hasta", "vuelta_final", "hubo_balotaje", "lista_ganadora", "ganador_pct", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "participacion", "electores", "cambio", "reelecto", "gobernador_anterior", "espacio_anterior", "nota", "fuente", "foto_url", "etiqueta", "iniciales"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_gob", "anio", "id_prov", "gobernador", "id_espacio", "mandato", "hasta", "vuelta_final", "hubo_balotaje", "lista_ganadora", "ganador_pct", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "participacion", "electores", "cambio", "reelecto", "gobernador_anterior", "espacio_anterior", "nota", "fuente", "foto_url", "etiqueta", "iniciales"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_gob") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"id_gob", type text}, {"anio", Int64.Type}, {"gobernador", type text}, {"id_espacio", type text}, {"mandato", type text}, {"hasta", Int64.Type}, {"vuelta_final", type text}, {"hubo_balotaje", type logical}, {"lista_ganadora", type text}, {"ganador_pct", type number}, {"segundo", type text}, {"segundo_espacio", type text}, {"segundo_pct", type number}, {"margen_pp", type number}, {"participacion", type number}, {"electores", type number}, {"cambio", type text}, {"reelecto", type logical}, {"gobernador_anterior", type text}, {"espacio_anterior", type text}, {"nota", type text}, {"fuente", type text}, {"foto_url", type text}, {"etiqueta", type text}, {"iniciales", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

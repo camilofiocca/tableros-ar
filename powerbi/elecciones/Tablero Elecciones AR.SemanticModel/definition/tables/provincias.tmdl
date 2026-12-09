@@ -1,0 +1,96 @@
+table provincias
+	lineageTag: afcc26a6-0084-5b08-a525-f4bb84c0792c
+
+	column id_prov
+		dataType: string
+		lineageTag: 846e3fd9-c4d9-502a-bf9e-b5caeafff4de
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column provincia
+		dataType: string
+		lineageTag: 10af3e95-0d85-559e-bd66-98859960c50f
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: provincia
+		sortByColumn: orden
+
+	column nombre_corto
+		dataType: string
+		lineageTag: 164805ad-5dd2-51af-8b8a-eddfcf8ca0be
+		summarizeBy: none
+		sourceColumn: nombre_corto
+		sortByColumn: orden
+
+	column provincia_mapa
+		dataType: string
+		lineageTag: d4981129-47fb-5013-b34a-12132f1cb5f2
+		summarizeBy: none
+		sourceColumn: provincia_mapa
+		sortByColumn: orden
+
+	column region
+		dataType: string
+		lineageTag: 2f94a1f2-c06d-58e1-9c81-49e93107dd04
+		summarizeBy: none
+		sourceColumn: region
+
+	column orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 96e26449-9b0f-5790-8b35-171be481ddb9
+		summarizeBy: none
+		sourceColumn: orden
+
+	column electores_ultimo
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7e7c85e9-714f-559d-83a5-d59264b1d574
+		summarizeBy: none
+		sourceColumn: electores_ultimo
+
+	column peso_padron
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0911158e-bd2e-589e-9c94-8a2d24085d81
+		summarizeBy: none
+		sourceColumn: peso_padron
+
+	column svg_path
+		dataType: string
+		isHidden
+		lineageTag: ff787f02-123e-5ff5-8c0a-0e138e5585cd
+		summarizeBy: none
+		sourceColumn: svg_path
+
+	column label_x
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 608c5daf-d901-5416-9135-4c2710dc5e2c
+		summarizeBy: none
+		sourceColumn: label_x
+
+	column label_y
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 610bd7b9-ec6f-568c-a90b-875bbd198112
+		summarizeBy: none
+		sourceColumn: label_y
+
+	partition provincias = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="provincias",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_prov", "provincia", "nombre_corto", "provincia_mapa", "region", "orden", "electores_ultimo", "peso_padron", "svg_path", "label_x", "label_y"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_prov", "provincia", "nombre_corto", "provincia_mapa", "region", "orden", "electores_ultimo", "peso_padron", "svg_path", "label_x", "label_y"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_prov") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"provincia", type text}, {"nombre_corto", type text}, {"provincia_mapa", type text}, {"region", type text}, {"orden", Int64.Type}, {"electores_ultimo", type number}, {"peso_padron", type number}, {"svg_path", type text}, {"label_x", type number}, {"label_y", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,586 @@
+[
+ {
+  "pagina": "Resumen",
+  "visual": "resumen_k0",
+  "tipo": "card",
+  "x": 16.0,
+  "y": 110,
+  "texto": "Qué es: el balotaje es la segunda vuelta presidencial entre las dos fórmulas más votadas; se hizo en 2015 y 2023.\nQué muestra esta tarjeta: la fórmula que ganó la última elección presidencial definida en las urnas (balotaje o primera vuelta).\nCómo leerlo: el año y la instancia figuran en el título de la tarjeta.\nComparación: contra la fórmula que salió segunda en esa misma elección.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "resumen_k1",
+  "tipo": "card",
+  "x": 267.2,
+  "y": 110,
+  "texto": "Qué es: los votos positivos son los emitidos por alguna fórmula o lista; no incluyen los votos en blanco ni los nulos.\nQué muestra esta tarjeta: el porcentaje de votos positivos que sacó la fórmula ganadora de la última elección presidencial.\nCómo leerlo: en un balotaje, más de 50% es obligatorio para ganar; cuanto más lejos de 50%, más holgado el triunfo.\nComparación: contra el resto de los votos positivos, que fueron para la otra fórmula.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "resumen_k2",
+  "tipo": "card",
+  "x": 518.4,
+  "y": 110,
+  "texto": "Qué es: las elecciones intermedias son las legislativas de la mitad del mandato presidencial (1985, 1987, 1991, 1993... hasta la última): se renueva la mitad de la Cámara de Diputados y, desde 2001, un tercio del Senado, sin elegir presidente.\nQué muestra esta tarjeta: el espacio político más votado para diputados nacionales en la última elección intermedia, sumando el país.\nCómo leerlo: es la suma de las listas de ese espacio en los 24 distritos; el año figura en el título.\nComparación: contra el resto de los espacios en la misma elección (gráfico de barras de abajo).\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "resumen_k3",
+  "tipo": "card",
+  "x": 769.6,
+  "y": 110,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra esta tarjeta: el porcentaje de votos positivos para diputados que sacó el espacio más votado en la última intermedia, en todo el país.\nCómo leerlo: por encima de 40% es una elección muy fuerte para una intermedia; por debajo de 30%, un triunfo con el voto repartido.\nComparación: contra los demás espacios en la misma elección.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "resumen_k4",
+  "tipo": "card",
+  "x": 1020.8,
+  "y": 110,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra esta tarjeta: qué parte del padrón fue a votar en la última elección intermedia.\nCómo leerlo: más alta = más gente votó; en las intermedias suele ser más baja que en las presidenciales.\nComparación: contra las elecciones anteriores en la página Participación.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "res_mapa",
+  "tipo": "image",
+  "x": 16,
+  "y": 200,
+  "texto": "Qué es: cada provincia se pinta según un valor de la elección elegida; hacer clic en una provincia filtra el resto de la página.\nQué muestra este mapa: el espacio de la lista más votada para diputados en cada provincia en la última elección intermedia.\nCómo leerlo: cada color es un espacio (los colores son los mismos en todo el tablero).\nComparación: contra el ganador nacional de la tarjeta de arriba: muestra dónde ganó y dónde perdió.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "res_evol",
+  "tipo": "lineChart",
+  "x": 288,
+  "y": 200,
+  "texto": "Qué es: las elecciones intermedias son las legislativas de la mitad del mandato presidencial (1985, 1987, 1991, 1993... hasta la última): se renueva la mitad de la Cámara de Diputados y, desde 2001, un tercio del Senado, sin elegir presidente.\nQué muestra este gráfico: el porcentaje de votos para diputados de cada espacio en todo el país, en cada elección intermedia desde 1985.\nCómo leerlo: cada línea es un espacio; los cortes son años sin ese espacio (por ejemplo, LLA aparece desde 2021).\nComparación: una intermedia contra las anteriores; no incluye los diputados elegidos en años presidenciales.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "res_lectura",
+  "tipo": "card",
+  "x": 898,
+  "y": 200,
+  "texto": "Qué es: un resumen en palabras que arma el ETL con los resultados cargados en la planilla.\nQué muestra este panel: los datos principales de la última presidencial, la última intermedia y la participación, en frases cortas.\nCómo leerlo: se lee de arriba hacia abajo; se actualiza solo cuando se suma una elección nueva.\nComparación: contra la elección anterior del mismo tipo cuando el texto lo indica.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "res_barras",
+  "tipo": "clusteredBarChart",
+  "x": 288,
+  "y": 510,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: el porcentaje nacional de votos para diputados de cada espacio en la última elección intermedia.\nCómo leerlo: la barra más larga es el espacio más votado del país.\nComparación: entre espacios de la misma elección.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Resumen",
+  "visual": "res_tabla",
+  "tipo": "tableEx",
+  "x": 898,
+  "y": 510,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tabla: por provincia, el espacio que ganó la última intermedia para diputados, su porcentaje y el margen sobre el segundo.\nCómo leerlo: margen chico (menos de 5 pp) = elección reñida en esa provincia.\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_mapa",
+  "tipo": "shapeMap",
+  "x": 16,
+  "y": 176,
+  "texto": "Qué es: cada provincia se pinta según un valor de la elección elegida; hacer clic en una provincia filtra el resto de la página.\nQué muestra este mapa: el espacio que ganó en cada provincia en la elección elegida; al pasar el mouse aparece el detalle de la provincia.\nCómo leerlo: cada color es un espacio; clic en una provincia para ver su resultado en toda la página (Ctrl + clic para sumar).\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "mapa_k0",
+  "tipo": "card",
+  "x": 546.0,
+  "y": 176,
+  "texto": "Qué es: el segmentador \"Provincia\" vale para todas las páginas: vacío muestra el total del país; con una provincia elegida, los datos son de esa provincia.\nQué muestra esta tarjeta: quién ganó la elección elegida en el ámbito elegido: espacio a nivel país, lista o fórmula en una provincia.\nCómo leerlo: el título dice si es el total del país o una provincia.\nComparación: contra el segundo (tarjeta de margen).\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "mapa_k1",
+  "tipo": "card",
+  "x": 727.5,
+  "y": 176,
+  "texto": "Qué es: los votos positivos son los emitidos por alguna fórmula o lista; no incluyen los votos en blanco ni los nulos.\nQué muestra esta tarjeta: el porcentaje de votos positivos del ganador de la elección elegida, en el país o en la provincia elegida.\nCómo leerlo: más de 50% = ganó con mayoría absoluta.\nComparación: contra el porcentaje del segundo.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "mapa_k2",
+  "tipo": "card",
+  "x": 909.0,
+  "y": 176,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tarjeta: la ventaja del ganador sobre el segundo en la elección elegida.\nCómo leerlo: menos de 5 pp = elección reñida; más de 20 pp = triunfo amplio.\nComparación: primero contra segundo en el mismo ámbito.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "mapa_k3",
+  "tipo": "card",
+  "x": 1090.5,
+  "y": 176,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra esta tarjeta: qué parte del padrón votó en la elección elegida, en el país o en la provincia elegida.\nCómo leerlo: más alta = más gente fue a votar; el voto es obligatorio de 18 a 70 años.\nComparación: contra otras elecciones en la página Participación.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_lectura",
+  "tipo": "card",
+  "x": 546,
+  "y": 264,
+  "texto": "Qué es: un texto automático armado con las medidas del tablero.\nQué muestra este panel: en una frase, quién ganó, con cuánto, a quién le ganó, por cuánto y con qué participación.\nCómo leerlo: cambia al elegir otra elección o provincia.\nComparación: primero contra segundo en el mismo ámbito.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_barras",
+  "tipo": "clusteredBarChart",
+  "x": 546,
+  "y": 324,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: el porcentaje de votos positivos de cada espacio en la elección y el ámbito elegidos.\nCómo leerlo: la barra más larga es el más votado; sigue al clic en el mapa.\nComparación: entre espacios de la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Mapa",
+  "visual": "map_tabla",
+  "tipo": "tableEx",
+  "x": 906,
+  "y": 324,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tabla: para cada provincia, el espacio ganador, su porcentaje, el margen y la participación en la elección elegida.\nCómo leerlo: se puede ordenar por cualquier columna con un clic en el encabezado.\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k0",
+  "tipo": "card",
+  "x": 16.0,
+  "y": 176,
+  "texto": "Qué es: el gobernador es el jefe del Poder Ejecutivo de cada provincia (en la Ciudad de Buenos Aires, el jefe de Gobierno, electo desde 1996); dura cuatro años.\nQué muestra esta tarjeta: quién gobierna hoy la provincia elegida.\nCómo leerlo: sin provincia elegida no muestra un nombre: elegí una en el segmentador o en el mapa.\nComparación: contra la historia de gobernadores de la tabla.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k1",
+  "tipo": "card",
+  "x": 226.0,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra esta tarjeta: el espacio del gobernador actual y los años de su mandato.\nCómo leerlo: los frentes de Cambiemos/JxC cuentan como PRO-JxC aunque el gobernador sea radical.\nComparación: contra el espacio que ganó la última elección nacional en la provincia.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k2",
+  "tipo": "card",
+  "x": 436,
+  "y": 176,
+  "texto": "Qué es: el balotaje es la segunda vuelta presidencial entre las dos fórmulas más votadas; se hizo en 2015 y 2023.\nQué muestra esta tarjeta: la fórmula más votada en el último balotaje en la provincia elegida (o en el país) y su porcentaje.\nCómo leerlo: muestra cómo votó la provincia en la última definición presidencial.\nComparación: contra el resultado nacional.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k3",
+  "tipo": "card",
+  "x": 645,
+  "y": 176,
+  "texto": "Qué es: las elecciones intermedias son las legislativas de la mitad del mandato presidencial (1985, 1987, 1991, 1993... hasta la última): se renueva la mitad de la Cámara de Diputados y, desde 2001, un tercio del Senado, sin elegir presidente.\nQué muestra esta tarjeta: la lista más votada en la última elección de diputados en la provincia elegida (o el espacio, en el país) y su porcentaje.\nCómo leerlo: es la foto electoral más reciente de la provincia.\nComparación: contra el gobernador actual y el último balotaje.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k4",
+  "tipo": "card",
+  "x": 854,
+  "y": 176,
+  "texto": "Qué es: la composición de una cámara suma las bancas ganadas en las elecciones que siguen vigentes (las 2 últimas en Diputados, las 3 últimas en el Senado), según la lista que ganó la banca y no según el bloque que el legislador integra después.\nQué muestra esta tarjeta: cuántos diputados nacionales en ejercicio tiene cada espacio por la provincia elegida (o en toda la Cámara).\nCómo leerlo: se muestran los espacios de más a menos bancas; en el total del país, los tres primeros y el resto como \"otros\".\nComparación: entre espacios; es por lista, puede diferir del conteo de bloques.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "provincia_k5",
+  "tipo": "card",
+  "x": 1063,
+  "y": 176,
+  "texto": "Qué es: cada distrito elige 3 senadores cada seis años: 2 bancas para la lista más votada y 1 para la segunda.\nQué muestra esta tarjeta: cuántos senadores nacionales en ejercicio tiene cada espacio por la provincia elegida (o en todo el Senado).\nCómo leerlo: por provincia siempre suman 3; en el total del país se muestran los tres primeros y el resto como \"otros\".\nComparación: entre espacios; es por lista, puede diferir del conteo de bloques.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "pro_mapa",
+  "tipo": "shapeMap",
+  "x": 16,
+  "y": 256,
+  "texto": "Qué es: cada provincia se pinta según un valor de la elección elegida; hacer clic en una provincia filtra el resto de la página.\nQué muestra este mapa: el espacio del gobernador actual de cada provincia.\nCómo leerlo: clic en una provincia para elegirla: el resto de la página y las otras páginas pasan a mostrar esa provincia.\nComparación: entre provincias.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "pro_dip",
+  "tipo": "lineChart",
+  "x": 324,
+  "y": 256,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: el porcentaje de votos para diputados de cada espacio en cada elección desde 1983, en la provincia elegida.\nCómo leerlo: cada línea es un espacio; incluye diputados de años presidenciales e intermedios.\nComparación: una elección contra las anteriores en la misma provincia.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "pro_gob",
+  "tipo": "tableEx",
+  "x": 804,
+  "y": 256,
+  "texto": "Qué es: el gobernador es el jefe del Poder Ejecutivo de cada provincia (en la Ciudad de Buenos Aires, el jefe de Gobierno, electo desde 1996); dura cuatro años.\nQué muestra esta tabla: cada elección a gobernador de la provincia elegida: año, gobernador electo, espacio, porcentaje y margen.\nCómo leerlo: ordenada de la más nueva a la más vieja; el círculo muestra las iniciales (o la foto, si se cargó foto_url).\nComparación: cada elección contra las anteriores de la provincia.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "pro_pres",
+  "tipo": "lineChart",
+  "x": 324,
+  "y": 486,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra este gráfico: el porcentaje de votos de cada espacio en la primera vuelta presidencial de cada año, en la provincia elegida.\nCómo leerlo: cada línea es un espacio; un corte = no presentó fórmula.\nComparación: la provincia contra sí misma en el tiempo.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Provincia",
+  "visual": "pro_gob_ult",
+  "tipo": "clusteredBarChart",
+  "x": 804,
+  "y": 486,
+  "texto": "Qué es: los votos positivos son los emitidos por alguna fórmula o lista; no incluyen los votos en blanco ni los nulos.\nQué muestra este gráfico: el porcentaje de las seis listas más votadas en la última elección a gobernador de la provincia elegida.\nCómo leerlo: la barra más larga es la del gobernador electo.\nComparación: entre listas de la misma elección.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "presidenciales_k0",
+  "tipo": "card",
+  "x": 16.0,
+  "y": 176,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra esta tarjeta: la fórmula ganadora de la elección elegida, en el país o en la provincia elegida.\nCómo leerlo: en una provincia es la fórmula más votada ahí, que puede no ser la que ganó en el país.\nComparación: contra la segunda fórmula.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "presidenciales_k1",
+  "tipo": "card",
+  "x": 267.2,
+  "y": 176,
+  "texto": "Qué es: los votos positivos son los emitidos por alguna fórmula o lista; no incluyen los votos en blanco ni los nulos.\nQué muestra esta tarjeta: el porcentaje de votos positivos de la fórmula ganadora.\nCómo leerlo: en primera vuelta, 45% (o 40% con 10 puntos de ventaja) alcanza para ganar sin balotaje.\nComparación: contra el porcentaje de la segunda fórmula.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "presidenciales_k2",
+  "tipo": "card",
+  "x": 518.4,
+  "y": 176,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra esta tarjeta: la fórmula que salió segunda en la elección elegida.\nCómo leerlo: en una primera vuelta sin ganador, es la que pasa al balotaje.\nComparación: contra la ganadora (tarjeta de margen).\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "presidenciales_k3",
+  "tipo": "card",
+  "x": 769.6,
+  "y": 176,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tarjeta: la diferencia entre la fórmula ganadora y la segunda.\nCómo leerlo: menos de 5 pp = elección reñida.\nComparación: primera contra segunda fórmula en el mismo ámbito.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "presidenciales_k4",
+  "tipo": "card",
+  "x": 1020.8,
+  "y": 176,
+  "texto": "Qué es: cada provincia y la Ciudad de Buenos Aires son un distrito electoral: hay 24.\nQué muestra esta tarjeta: en cuántos de los 24 distritos fue más votada la fórmula que ganó en el país.\nCómo leerlo: más distritos = triunfo más extendido en el territorio.\nComparación: sobre el total de 24 distritos.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "pre_barras",
+  "tipo": "clusteredBarChart",
+  "x": 16,
+  "y": 264,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra este gráfico: el porcentaje de votos positivos de las ocho fórmulas más votadas en la elección y el ámbito elegidos.\nCómo leerlo: la barra más larga es la ganadora; sigue al clic en el mapa.\nComparación: entre fórmulas de la misma elección.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "pre_mapa",
+  "tipo": "shapeMap",
+  "x": 446,
+  "y": 264,
+  "texto": "Qué es: cada provincia se pinta según un valor de la elección elegida; hacer clic en una provincia filtra el resto de la página.\nQué muestra este mapa: el espacio de la fórmula más votada en cada provincia en la elección presidencial elegida.\nCómo leerlo: cada color es un espacio; al pasar el mouse aparece el detalle de la provincia.\nComparación: entre provincias de la misma elección.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "pre_tabla",
+  "tipo": "tableEx",
+  "x": 786,
+  "y": 264,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tabla: por provincia, la fórmula ganadora, la segunda, sus porcentajes y el margen en la elección elegida.\nCómo leerlo: clic en un encabezado para ordenar; margen chico = provincia reñida.\nComparación: entre provincias de la misma elección.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidenciales",
+  "visual": "pre_hist",
+  "tipo": "lineChart",
+  "x": 786,
+  "y": 489,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: el porcentaje de votos de cada espacio en la primera vuelta presidencial de cada año desde 1983, en el país o en la provincia elegida.\nCómo leerlo: cada línea es un espacio; un corte significa que ese espacio no presentó fórmula.\nComparación: una elección contra las anteriores.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "intermedias_k0",
+  "tipo": "card",
+  "x": 16.0,
+  "y": 176,
+  "texto": "Qué es: las elecciones intermedias son las legislativas de la mitad del mandato presidencial (1985, 1987, 1991, 1993... hasta la última): se renueva la mitad de la Cámara de Diputados y, desde 2001, un tercio del Senado, sin elegir presidente.\nQué muestra esta tarjeta: en el país, el espacio más votado para diputados; en una provincia, la lista más votada.\nCómo leerlo: en el total del país se suman las listas de cada espacio en los 24 distritos.\nComparación: contra el segundo.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "intermedias_k1",
+  "tipo": "card",
+  "x": 267.2,
+  "y": 176,
+  "texto": "Qué es: los votos positivos son los emitidos por alguna fórmula o lista; no incluyen los votos en blanco ni los nulos.\nQué muestra esta tarjeta: el porcentaje de votos positivos para diputados del más votado.\nCómo leerlo: en una intermedia el voto suele estar más repartido que en una presidencial.\nComparación: contra el porcentaje del segundo.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "intermedias_k2",
+  "tipo": "card",
+  "x": 518.4,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra esta tarjeta: el segundo espacio (país) o la segunda lista (provincia) en la elección elegida.\nCómo leerlo: es el principal competidor del ganador.\nComparación: contra el más votado.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "intermedias_k3",
+  "tipo": "card",
+  "x": 769.6,
+  "y": 176,
+  "texto": "Qué es: cada provincia y la Ciudad de Buenos Aires son un distrito electoral: hay 24.\nQué muestra esta tarjeta: en cuántos de los 24 distritos fue más votado el espacio que ganó en el país.\nCómo leerlo: un espacio puede ganar el total con pocos distritos si gana en los más grandes (Buenos Aires, Córdoba, Santa Fe, CABA).\nComparación: sobre el total de 24 distritos.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "intermedias_k4",
+  "tipo": "card",
+  "x": 1020.8,
+  "y": 176,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra esta tarjeta: qué parte del padrón votó en la elección legislativa elegida.\nCómo leerlo: en las intermedias suele ser más baja que en las presidenciales.\nComparación: contra otras elecciones en la página Participación.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "int_barras",
+  "tipo": "clusteredBarChart",
+  "x": 16,
+  "y": 264,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: el porcentaje de votos para diputados de cada espacio en la elección y el ámbito elegidos.\nCómo leerlo: la barra más larga es el más votado; sigue al clic en el mapa.\nComparación: entre espacios de la misma elección.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "int_mapa",
+  "tipo": "shapeMap",
+  "x": 426,
+  "y": 264,
+  "texto": "Qué es: cada provincia se pinta según un valor de la elección elegida; hacer clic en una provincia filtra el resto de la página.\nQué muestra este mapa: el espacio de la lista de diputados más votada en cada provincia.\nCómo leerlo: cada color es un espacio; al pasar el mouse aparece el detalle de la provincia.\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "int_tabla",
+  "tipo": "tableEx",
+  "x": 766,
+  "y": 264,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tabla: por provincia, la lista ganadora, su espacio, su porcentaje, el margen y si cambió el espacio ganador.\nCómo leerlo: \"Cambia\" = ganó un espacio distinto al de la elección anterior de diputados en esa provincia.\nComparación: contra la elección anterior de diputados de la misma provincia.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Intermedias",
+  "visual": "int_hist",
+  "tipo": "lineChart",
+  "x": 766,
+  "y": 489,
+  "texto": "Qué es: las elecciones intermedias son las legislativas de la mitad del mandato presidencial (1985, 1987, 1991, 1993... hasta la última): se renueva la mitad de la Cámara de Diputados y, desde 2001, un tercio del Senado, sin elegir presidente.\nQué muestra este gráfico: el porcentaje de votos para diputados de cada espacio en cada intermedia desde 1985, en el país o en la provincia elegida.\nCómo leerlo: cada línea es un espacio; un corte significa que ese espacio no compitió.\nComparación: una intermedia contra las anteriores.\nFuente: Dirección Nacional Electoral (2011 en adelante, escrutinio provisorio), PolAr/Andy Tow (2003-2009) y base de Ernesto Calvo (1983-1999), compiladas en 257arg."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_lectura",
+  "tipo": "card",
+  "x": 580,
+  "y": 110,
+  "texto": "Qué es: la composición de una cámara suma las bancas ganadas en las elecciones que siguen vigentes (las 2 últimas en Diputados, las 3 últimas en el Senado), según la lista que ganó la banca y no según el bloque que el legislador integra después.\nQué muestra este panel: en palabras, cuántas bancas ganó cada espacio en la elección elegida y cómo queda la cámara.\nCómo leerlo: cambia con la cámara, el año y la provincia elegidos.\nComparación: contra la mayoría necesaria para tener quórum propio (mitad más uno).\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_hemiciclo",
+  "tipo": "image",
+  "x": 16,
+  "y": 176,
+  "texto": "Qué es: la composición de una cámara suma las bancas ganadas en las elecciones que siguen vigentes (las 2 últimas en Diputados, las 3 últimas en el Senado), según la lista que ganó la banca y no según el bloque que el legislador integra después.\nQué muestra este gráfico: la cámara elegida como un hemiciclo: cada punto es una banca, con el color del espacio de la lista que la ganó.\nCómo leerlo: los espacios van de izquierda a derecha según la cantidad de bancas; la mitad más uno es la mayoría propia.\nComparación: contra el total de bancas de la cámara (257 diputados, 72 senadores).\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_mapa",
+  "tipo": "shapeMap",
+  "x": 546,
+  "y": 176,
+  "texto": "Qué es: las bancas de diputados de cada distrito se reparten por el sistema D'Hondt entre las listas que superan el 3% del padrón: se dividen los votos de cada lista por 1, 2, 3... y las bancas van a los cocientes más altos.\nQué muestra este mapa: el espacio que más bancas ganó en cada distrito en la elección elegida.\nCómo leerlo: al pasar el mouse se ve el reparto de bancas entre las listas y cuántas había en juego.\nComparación: entre distritos de la misma elección.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_barras",
+  "tipo": "clusteredBarChart",
+  "x": 886,
+  "y": 176,
+  "texto": "Qué es: las bancas de diputados de cada distrito se reparten por el sistema D'Hondt entre las listas que superan el 3% del padrón: se dividen los votos de cada lista por 1, 2, 3... y las bancas van a los cocientes más altos.\nQué muestra este gráfico: cuántas bancas ganó cada espacio en la elección elegida (no la composición total de la cámara).\nCómo leerlo: la barra más larga es el espacio que más bancas sumó.\nComparación: entre espacios de la misma elección.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_tabla",
+  "tipo": "tableEx",
+  "x": 886,
+  "y": 426,
+  "texto": "Qué es: las bancas de diputados de cada distrito se reparten por el sistema D'Hondt entre las listas que superan el 3% del padrón: se dividen los votos de cada lista por 1, 2, 3... y las bancas van a los cocientes más altos.\nQué muestra esta tabla: por distrito, cada lista que consiguió bancas, su espacio, su porcentaje de votos y cuántas bancas ganó.\nCómo leerlo: una lista sin bancas no figura (no llegó al 3% del padrón o a un cociente alto).\nComparación: entre listas del mismo distrito.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Congreso",
+  "visual": "con_hist",
+  "tipo": "lineChart",
+  "x": 16,
+  "y": 516,
+  "texto": "Qué es: la composición de una cámara suma las bancas ganadas en las elecciones que siguen vigentes (las 2 últimas en Diputados, las 3 últimas en el Senado), según la lista que ganó la banca y no según el bloque que el legislador integra después.\nQué muestra este gráfico: cuántas bancas tuvo cada espacio en la cámara elegida después de cada elección.\nCómo leerlo: cada línea es un espacio; la composición de Diputados arranca en 1987 y la del Senado en 2007.\nComparación: una elección contra las anteriores.\nFuente: cálculo del tablero con los votos de la Dirección Nacional Electoral, PolAr/Andy Tow y 257arg (D'Hondt con piso del 3% del padrón; Senado 2 + 1)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_lectura",
+  "tipo": "card",
+  "x": 472,
+  "y": 110,
+  "texto": "Qué es: el gobernador es el jefe del Poder Ejecutivo de cada provincia (en la Ciudad de Buenos Aires, el jefe de Gobierno, electo desde 1996); dura cuatro años.\nQué muestra este panel: en palabras, cuántas provincias gobernaba cada espacio a fin del año elegido (o quién gobernaba la provincia elegida).\nCómo leerlo: cambia con el año y la provincia.\nComparación: entre espacios en el mismo año.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_mapa",
+  "tipo": "shapeMap",
+  "x": 16,
+  "y": 176,
+  "texto": "Qué es: el gobernador es el jefe del Poder Ejecutivo de cada provincia (en la Ciudad de Buenos Aires, el jefe de Gobierno, electo desde 1996); dura cuatro años.\nQué muestra este mapa: quién gobernaba cada provincia a fin del año elegido, pintada con el color de su espacio.\nCómo leerlo: al pasar el mouse se ve el gobernador y su mandato; clic para ver la historia de esa provincia.\nComparación: entre provincias en el mismo año.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_barras",
+  "tipo": "clusteredBarChart",
+  "x": 426,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: cuántas provincias gobernaba cada espacio a fin del año elegido.\nCómo leerlo: suman 24 cuando todas las provincias tienen gobernador electo (antes de 1996 la Ciudad tenía intendente designado).\nComparación: entre espacios en el mismo año.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_historia",
+  "tipo": "tableEx",
+  "x": 766,
+  "y": 176,
+  "texto": "Qué es: el margen es la diferencia, en puntos porcentuales (pp), entre el porcentaje del primero y el del segundo.\nQué muestra esta tabla: cada elección a gobernador: año, provincia, gobernador electo, espacio, porcentaje, segundo y margen.\nCómo leerlo: ordenada de la más nueva a la más vieja; con una provincia elegida muestra solo esa.\nComparación: cada elección contra las anteriores de la provincia.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_actuales",
+  "tipo": "tableEx",
+  "x": 426,
+  "y": 416,
+  "texto": "Qué es: el gobernador es el jefe del Poder Ejecutivo de cada provincia (en la Ciudad de Buenos Aires, el jefe de Gobierno, electo desde 1996); dura cuatro años.\nQué muestra esta tabla: la lista de gobernadores en ejercicio a fin del año elegido, con su espacio.\nCómo leerlo: ordenada por provincia; el círculo muestra las iniciales (o la foto, si se cargó foto_url).\nComparación: entre provincias en el mismo año.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Gobernadores",
+  "visual": "gob_tendencia",
+  "tipo": "lineChart",
+  "x": 766,
+  "y": 486,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: cuántas provincias gobernó cada espacio a fin de cada año desde 1983.\nCómo leerlo: cada línea es un espacio; subidas y bajadas siguen los ciclos de elecciones provinciales.\nComparación: un año contra los anteriores.\nFuente: Atlas Electoral de Andy Tow vía PolAr y 257arg; lo que falta sale de informes oficiales provinciales y prensa (data/elecciones/manual)."
+ },
+ {
+  "pagina": "Presidentes",
+  "visual": "prs_tarjetas",
+  "tipo": "image",
+  "x": 16,
+  "y": 110,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra este panel: los mandatos presidenciales surgidos de las urnas desde 1983, cada uno con el color de su espacio.\nCómo leerlo: cada tarjeta muestra presidente, años de mandato y porcentaje con el que ganó (iniciales o foto, si se cargó foto_url).\nComparación: entre mandatos.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidentes",
+  "visual": "prs_tabla",
+  "tipo": "tableEx",
+  "x": 16,
+  "y": 450,
+  "texto": "Qué es: la elección presidencial elige la fórmula de presidente y vicepresidente; desde 1995 gana en primera vuelta quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja; si no, hay balotaje (segunda vuelta) entre las dos más votadas.\nQué muestra esta tabla: el detalle de cada mandato: presidente, fórmula, espacio, porcentaje, instancia en la que se definió y notas.\nCómo leerlo: \"Definida en\" dice si ganó en primera vuelta o en balotaje.\nComparación: entre mandatos.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Presidentes",
+  "visual": "prs_barras",
+  "tipo": "clusteredBarChart",
+  "x": 856,
+  "y": 450,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: cuántos años gobernó cada espacio con presidentes electos desde 1983 (el mandato en curso se cuenta hasta hoy).\nCómo leerlo: no incluye los presidentes elegidos por la Asamblea Legislativa en 2001-2002.\nComparación: entre espacios.\nFuente: Atlas Electoral de Andy Tow vía PolAr (1983-2019, escrutinio definitivo) y Cámara Nacional Electoral (2023); PASO: Dirección Nacional Electoral (provisorio)."
+ },
+ {
+  "pagina": "Por espacio",
+  "visual": "fue_mapa",
+  "tipo": "shapeMap",
+  "x": 16,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este mapa: el porcentaje de votos del espacio elegido en cada provincia, en la elección elegida.\nCómo leerlo: más oscuro = más votos, en escalones de 10 puntos; gris = el espacio no compitió o no hay datos.\nComparación: entre provincias para el mismo espacio y la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Por espacio",
+  "visual": "fue_barras",
+  "tipo": "clusteredBarChart",
+  "x": 546,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra este gráfico: las provincias ordenadas según el porcentaje de votos del espacio elegido.\nCómo leerlo: arriba están sus bastiones; abajo, donde es más débil.\nComparación: entre provincias para el mismo espacio.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Evolución",
+  "visual": "evo_cambios",
+  "tipo": "tableEx",
+  "x": 986,
+  "y": 110,
+  "texto": "Qué es: un cambio de ganador ocurre cuando en una provincia gana un espacio distinto al de la elección anterior del mismo tipo.\nQué muestra esta tabla: por provincia, cuántas veces cambió el espacio ganador y cuántas elecciones ganó el peronismo, con los tipos elegidos.\nCómo leerlo: muchos cambios = provincia competitiva; pocos = provincia con un espacio dominante.\nComparación: entre provincias.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Evolución",
+  "visual": "evo_matriz",
+  "tipo": "pivotTable",
+  "x": 16,
+  "y": 176,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra esta matriz: el espacio ganador en cada provincia (filas) y cada elección (columnas) de los tipos elegidos.\nCómo leerlo: cada celda tiene el color del espacio ganador; una fila de un solo color es una provincia que nunca cambió.\nComparación: cada elección contra la anterior del mismo tipo en la misma provincia.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Participación",
+  "visual": "par_hist",
+  "tipo": "lineChart",
+  "x": 16,
+  "y": 110,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra este gráfico: la participación en cada primera vuelta presidencial y cada intermedia desde 1983, en el país o en la provincia elegida.\nCómo leerlo: dos líneas: presidenciales e intermedias; la de intermedias suele quedar abajo.\nComparación: una elección contra las anteriores del mismo tipo.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Participación",
+  "visual": "par_k0",
+  "tipo": "card",
+  "x": 1098,
+  "y": 110,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra esta tarjeta: la participación de la elección elegida, en el país o en la provincia elegida.\nCómo leerlo: el voto es obligatorio de 18 a 70 años; lo que falta para 100% son los que no votaron.\nComparación: contra el gráfico de evolución.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Participación",
+  "visual": "par_mapa",
+  "tipo": "shapeMap",
+  "x": 646,
+  "y": 176,
+  "texto": "Qué es: la participación es la cantidad de votantes dividida por los electores habilitados del padrón (sin residentes en el exterior).\nQué muestra este mapa: la participación de cada provincia en la elección elegida.\nCómo leerlo: más oscuro = más participación; al pasar el mouse se ven también los blancos y nulos.\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Participación",
+  "visual": "par_tabla",
+  "tipo": "tableEx",
+  "x": 956,
+  "y": 176,
+  "texto": "Qué es: los votos en blanco son sobres sin boleta o con boleta en blanco; los nulos, los que no se pueden atribuir (boletas mezcladas o rotas).\nQué muestra esta tabla: la participación y los votos en blanco y nulos de cada provincia en la elección elegida.\nCómo leerlo: ordenada de mayor a menor participación.\nComparación: entre provincias de la misma elección.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Participación",
+  "visual": "par_blancos",
+  "tipo": "clusteredColumnChart",
+  "x": 16,
+  "y": 410,
+  "texto": "Qué es: los votos en blanco son sobres sin boleta o con boleta en blanco; los nulos, los que no se pueden atribuir (boletas mezcladas o rotas).\nQué muestra este gráfico: el porcentaje de votos en blanco y nulos sobre el total de votantes en cada elección.\nCómo leerlo: más alto = más votantes que no eligieron ninguna opción; suele subir en momentos de enojo con la política.\nComparación: entre elecciones presidenciales e intermedias.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y Atlas Electoral de Andy Tow (PolAr), compilados en 257arg; espacios asignados por el tablero."
+ },
+ {
+  "pagina": "Datos",
+  "visual": "dat_control",
+  "tipo": "tableEx",
+  "x": 646,
+  "y": 110,
+  "texto": "Qué es: el control compara el porcentaje del ganador que calcula el tablero con el resultado oficial publicado.\nQué muestra esta tabla: cada elección presidencial con el porcentaje oficial, el del tablero y la diferencia en puntos.\nCómo leerlo: diferencia 0 = coincide; las diferencias se explican en la columna Estado y en la nota de cada elección.\nComparación: tablero contra resultado oficial.\nFuente: Dirección Nacional Electoral, Cámara Nacional Electoral y hoja control de la planilla."
+ },
+ {
+  "pagina": "Datos",
+  "visual": "dat_espacios",
+  "tipo": "tableEx",
+  "x": 646,
+  "y": 420,
+  "texto": "Qué es: un espacio político agrupa las listas y fórmulas de distintos años en diez familias comparables en el tiempo (Peronismo, UCR y aliados, PRO-JxC, La Libertad Avanza, Terceras vías, Centroderecha, Centroizquierda, Izquierda, Provinciales y Otros), con reglas fijas que están en la página Datos.\nQué muestra esta tabla: los diez espacios y qué partidos y frentes incluye cada uno.\nCómo leerlo: sirve para saber en qué espacio se contó cada lista; las reglas completas están en data/elecciones/reglas_espacios.csv.\nComparación: los mismos espacios se usan en todas las páginas y en todos los años.\nFuente: clasificación del tablero (hoja espacios de la planilla)."
+ }
+]

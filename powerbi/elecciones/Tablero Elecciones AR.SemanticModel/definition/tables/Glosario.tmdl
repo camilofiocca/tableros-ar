@@ -1,0 +1,84 @@
+table Glosario
+	lineageTag: 5f92c694-d004-5c8c-87bc-95c5269e8a4d
+
+	column Orden
+		dataType: int64
+		isHidden
+		lineageTag: e43e970f-bda9-5f96-ad39-516f50329d95
+		summarizeBy: none
+		sourceColumn: [Orden]
+
+	column Bloque
+		dataType: string
+		lineageTag: d6e82b51-f464-5a41-8d45-eb35d22ec916
+		summarizeBy: none
+		sourceColumn: [Bloque]
+
+	column Término
+		dataType: string
+		lineageTag: afab11b7-da9b-5aa0-b294-44f35b178a1f
+		summarizeBy: none
+		sourceColumn: [Término]
+		sortByColumn: Orden
+
+	column Significado
+		dataType: string
+		lineageTag: 166b79c3-6cf7-5d76-969f-74b6f2c58f89
+		summarizeBy: none
+		sourceColumn: [Significado]
+
+	partition Glosario = calculated
+		mode: import
+		source =
+				DATATABLE("Orden", INTEGER, "Bloque", STRING, "Término", STRING, "Significado", STRING,
+				{
+				{1, "1. Elecciones y cargos", "Elección presidencial", "Elige la fórmula de presidente y vicepresidente cada cuatro años. Desde la reforma de 1994 es por voto directo; en 1983 y 1989 votaba un colegio electoral, y el tablero muestra los votos populares."},
+				{2, "1. Elecciones y cargos", "Primera vuelta", "Primera ronda de la elección presidencial. Gana quien supera el 45% de los votos positivos, o el 40% con más de 10 puntos de ventaja sobre el segundo."},
+				{3, "1. Elecciones y cargos", "Balotaje (segunda vuelta)", "Si nadie gana en primera vuelta, compiten solo las dos fórmulas más votadas. Hubo balotaje en 2015 y 2023."},
+				{4, "1. Elecciones y cargos", "PASO", "Primarias Abiertas, Simultáneas y Obligatorias (2011-2023): definen qué listas compiten en la general y quiénes las integran. Para pasar, una agrupación necesita el 1,5% de los votos válidos."},
+				{5, "1. Elecciones y cargos", "Elección intermedia", "Elección legislativa en la mitad del mandato presidencial (1985, 1987, 1991, 1993...): se renueva la mitad de Diputados y un tercio del Senado."},
+				{6, "1. Elecciones y cargos", "Diputados nacionales", "Cámara de 257 bancas repartidas entre los 24 distritos según su población. Mandato de cuatro años; se renueva por mitades cada dos."},
+				{7, "1. Elecciones y cargos", "Senadores nacionales", "Cámara de 72 bancas: 3 por distrito. Mandato de seis años; se renueva por tercios cada dos. Elección directa desde 2001."},
+				{8, "1. Elecciones y cargos", "Gobernador", "Jefe del Poder Ejecutivo de una provincia, por cuatro años. En la Ciudad de Buenos Aires es el jefe de Gobierno, electo desde 1996 (antes, intendente designado)."},
+				{9, "1. Elecciones y cargos", "Distrito electoral", "Cada una de las 23 provincias y la Ciudad de Buenos Aires: 24 distritos. Las listas de diputados y senadores se votan por distrito."},
+				{10, "2. Votos y resultados", "Padrón (electores habilitados)", "Personas habilitadas para votar en un distrito. El tablero no incluye a los residentes en el exterior."},
+				{11, "2. Votos y resultados", "Participación", "Votantes sobre electores habilitados. El voto es obligatorio de 18 a 70 años y optativo de 16 a 18 y después de los 70."},
+				{12, "2. Votos y resultados", "Votos positivos", "Votos emitidos por alguna fórmula o lista. Los porcentajes del tablero se calculan sobre los votos positivos."},
+				{13, "2. Votos y resultados", "Votos en blanco y nulos", "En blanco: sobre vacío o boleta en blanco. Nulos: votos que no se pueden atribuir (boletas de distintos partidos, rotas o con objetos). El tablero los muestra como porcentaje de los votantes."},
+				{14, "2. Votos y resultados", "Margen (pp)", "Diferencia en puntos porcentuales entre el primero y el segundo. Menos de 5 pp se considera una elección reñida."},
+				{15, "2. Votos y resultados", "Lista y fórmula", "Lista: candidatos de un partido o frente a diputados, senadores o gobernador en un distrito. Fórmula: el par presidente y vicepresidente."},
+				{16, "2. Votos y resultados", "Escrutinio provisorio", "Conteo rápido de la noche de la elección, a cargo de la Dirección Nacional Electoral (DINE). No tiene valor legal y suele quedar 1 a 4% debajo del definitivo."},
+				{17, "2. Votos y resultados", "Escrutinio definitivo", "Conteo oficial que hacen las juntas electorales y publica la Cámara Nacional Electoral (CNE). Es el que vale para asignar cargos."},
+				{18, "2. Votos y resultados", "Distritos ganados", "En cuántos de los 24 distritos fue más votado el ganador nacional."},
+				{19, "2. Votos y resultados", "Cambio de ganador", "Cuando en una provincia gana un espacio distinto al de la elección anterior del mismo tipo."},
+				{20, "3. Bancas y Congreso", "Sistema D'Hondt", "Método para repartir las bancas de diputados de cada distrito: los votos de cada lista se dividen por 1, 2, 3... y las bancas van a los cocientes más altos. Favorece levemente a las listas grandes."},
+				{21, "3. Bancas y Congreso", "Piso del 3% del padrón", "Para entrar en el reparto de bancas de diputados, una lista necesita votos iguales al 3% de los electores del distrito (Ley 19.945, art. 160)."},
+				{22, "3. Bancas y Congreso", "Mitades de la Cámara", "Diputados se renueva en dos mitades: una de 127 bancas (1989, 1993... 2025) y otra de 130 (1987, 1991... 2023). 1983 renovó la Cámara entera."},
+				{23, "3. Bancas y Congreso", "Senado 2 + 1", "En cada distrito que elige senadores, 2 bancas son para la lista más votada y 1 para la segunda."},
+				{24, "3. Bancas y Congreso", "Bancas en juego", "Bancas que se eligen en una elección en un distrito o en todo el país."},
+				{25, "3. Bancas y Congreso", "Composición por lista", "Bancas vigentes de cada espacio según la lista con la que se ganó la banca. Puede diferir del conteo oficial por bloques, porque los legisladores cambian de bloque después de asumir."},
+				{26, "3. Bancas y Congreso", "Bloque parlamentario", "Grupo de legisladores que actúa en conjunto dentro de una cámara. El tablero no usa bloques: usa la lista que ganó la banca."},
+				{27, "3. Bancas y Congreso", "Quórum y mayoría propia", "Para sesionar hace falta la mitad más uno de los miembros (129 diputados, 37 senadores). Un espacio con esa cantidad tiene mayoría propia."},
+				{28, "3. Bancas y Congreso", "Hemiciclo", "Dibujo de la cámara en semicírculo: cada punto es una banca, con el color del espacio de la lista que la ganó."},
+				{29, "4. Espacios políticos", "Espacio político", "Familia de partidos y frentes comparable en el tiempo. Cada lista o fórmula se asigna a uno de diez espacios con reglas fijas (data/elecciones/reglas_espacios.csv); gana la primera regla que coincide."},
+				{30, "4. Espacios políticos", "Peronismo (Peronismo (PJ y frentes kirchneristas))", "PJ y sus frentes nacionales: FREJULI, FREJUPO, Concertación Justicialista, Frente para la Victoria, Frente de Todos, Unión por la Patria y Fuerza Patria, con sus aliados provinciales."},
+				{31, "4. Espacios políticos", "Terceras vías (Peronismo federal y terceras vías)", "Peronismo no kirchnerista y frentes de centro: Menem y Rodríguez Saá 2003, Lavagna, Frente Renovador y UNA (Massa), Consenso Federal, Hacemos por Nuestro País y Provincias Unidas."},
+				{32, "4. Espacios políticos", "UCR y aliados", "Unión Cívica Radical y las alianzas que encabezó: Alianza (1997-1999), Acuerdo Cívico y Social (2009), UDESO (2011) y el Frente Progresista Cívico y Social / UNEN (2013)."},
+				{33, "4. Espacios políticos", "PRO-JxC (PRO / Cambiemos / Juntos por el Cambio)", "Propuesta Republicana y las coaliciones Cambiemos (2015-2017) y Juntos por el Cambio (2019-2023)."},
+				{34, "4. Espacios políticos", "LLA (La Libertad Avanza)", "La Libertad Avanza y Avanza Libertad (2021). En 2025 incluye las listas conjuntas con el PRO."},
+				{35, "4. Espacios políticos", "Centroderecha (Centroderecha y derecha)", "UCeDé y Alianza de Centro, MODIN, Acción por la República, Recrear, Frente NOS, UNITE y otros partidos de derecha."},
+				{36, "4. Espacios políticos", "Centroizquierda (Centroizquierda y progresismo)", "Partido Intransigente, Frente Grande y FREPASO, ARI y Coalición Cívica (hasta 2011), socialismo, Frente Amplio Progresista, Proyecto Sur, Libres del Sur y Progresistas."},
+				{37, "4. Espacios políticos", "Izquierda", "MAS, Izquierda Unida, Partido Obrero, MST, PTS, Frente de Izquierda y de Trabajadores (FIT y FIT-U) y otros partidos de izquierda."},
+				{38, "4. Espacios políticos", "Provinciales (Partidos provinciales)", "Partidos de una sola provincia: MPN, Bloquista, Pacto Autonomista Liberal, Renovador de Salta, Fuerza Republicana, Frente Renovador de la Concordia, Juntos Somos Río Negro, Innovación Federal y otros."},
+				{39, "4. Espacios políticos", "Otros", "Listas que no encajan en los espacios anteriores o con pocos votos."},
+				{40, "5. Cómo leer el tablero", "Total del país y provincia", "El segmentador ""Provincia"" vale en todas las páginas. Vacío: total del país (en diputados, se suman las listas de cada espacio). Con una provincia elegida, todo se refiere a esa provincia."},
+				{41, "5. Cómo leer el tablero", "Clic en el mapa", "Un clic en una provincia filtra el resto de la página; Ctrl + clic suma varias. Para volver: clic en la misma provincia o en un lugar vacío del mapa."},
+				{42, "5. Cómo leer el tablero", "Intensidad (escalones de 10 puntos)", "En la página Por espacio, el tono es más oscuro cuanto más votos sacó el espacio: menos de 10%, 10-20%, 20-30%, 30-40% y 40% o más."},
+				{43, "5. Cómo leer el tablero", "Gobernador a fin de año", "La página Gobernadores muestra quién gobernaba cada provincia al 31 de diciembre del año elegido."},
+				{44, "5. Cómo leer el tablero", "Años de gobierno", "Suma de los años de mandato de los presidentes electos de cada espacio desde 1983; el mandato en curso se cuenta hasta hoy."},
+				{45, "5. Cómo leer el tablero", "Iniciales y fotos", "El tablero no trae fotos de personas: muestra un círculo con las iniciales. Si se completa la columna foto_url de la planilla, muestra esa imagen."},
+				{46, "5. Cómo leer el tablero", "Huecos de datos", "No hay datos por provincia de las legislativas de 2001; faltan Tierra del Fuego 1987, San Luis 1997 y 1999, Santa Cruz 1999 y La Pampa 2003."},
+				{47, "5. Cómo leer el tablero", "Botón Restablecer", "En Power BI web, ""Restablecer valores predeterminados"" (arriba a la derecha) vuelve todos los segmentadores y filtros a como vienen guardados."}
+				})
+
+	annotation PBI_Id = fcea742fd42e5872ad79c97d64f3e506

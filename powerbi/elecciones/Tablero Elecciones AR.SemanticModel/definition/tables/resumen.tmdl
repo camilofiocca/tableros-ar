@@ -1,0 +1,29 @@
+table resumen
+	lineageTag: c01c472b-490c-5fd0-bd5d-2487e452232f
+
+	column tema
+		dataType: string
+		lineageTag: 3d69ce10-31b7-542d-a411-ec1dbec50c97
+		summarizeBy: none
+		sourceColumn: tema
+
+	column texto
+		dataType: string
+		lineageTag: 84669758-db32-56b7-b0a4-5c399a684292
+		summarizeBy: none
+		sourceColumn: texto
+
+	partition resumen = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="resumen",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"tema", "texto"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"tema", "texto"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "tema") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"tema", type text}, {"texto", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

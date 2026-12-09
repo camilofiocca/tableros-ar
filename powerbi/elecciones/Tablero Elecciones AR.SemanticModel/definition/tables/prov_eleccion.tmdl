@@ -1,0 +1,150 @@
+table prov_eleccion
+	lineageTag: aefeee75-f236-5b25-bbf6-e157f62c4c6e
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 2ae86344-0e6c-560d-96e3-0b355eb7d22c
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column id_prov
+		dataType: string
+		lineageTag: c3d128c7-e0b3-5e01-ae9d-ddf05270ba2e
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column electores
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 179e000b-89a1-5e01-a3f7-fa66cc48e459
+		summarizeBy: none
+		sourceColumn: electores
+
+	column votantes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c5e4316-acbf-5ca9-ae8e-0e1ed2cd327c
+		summarizeBy: none
+		sourceColumn: votantes
+
+	column positivos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 697d7847-9d4d-5847-bb99-476916ad0c52
+		summarizeBy: none
+		sourceColumn: positivos
+
+	column blancos_nulos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2f9f245b-236c-5a59-915b-02e61428214d
+		summarizeBy: none
+		sourceColumn: blancos_nulos
+
+	column blancos_nulos_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 18e29e93-0d7d-5897-9646-efe4c7c675db
+		summarizeBy: none
+		sourceColumn: blancos_nulos_pct
+
+	column participacion
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 97321eb1-f833-50e7-858e-18eb18665176
+		summarizeBy: none
+		sourceColumn: participacion
+
+	column ganador
+		dataType: string
+		lineageTag: 6bd7ae5f-dace-5498-bc9d-6786aa3f03bd
+		summarizeBy: none
+		sourceColumn: ganador
+
+	column ganador_espacio
+		dataType: string
+		lineageTag: 4cb2e3a1-e138-5767-854f-3f41b1048949
+		summarizeBy: none
+		sourceColumn: ganador_espacio
+
+	column ganador_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 609d9ad6-2b4b-5cb0-9178-92beb5a61397
+		summarizeBy: none
+		sourceColumn: ganador_pct
+
+	column ganador_votos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e8f2352d-4642-546d-a0a9-08b93cf0acc7
+		summarizeBy: none
+		sourceColumn: ganador_votos
+
+	column segundo
+		dataType: string
+		lineageTag: c35fcbc4-ecb5-5bec-9aee-2f5cf1e360b5
+		summarizeBy: none
+		sourceColumn: segundo
+
+	column segundo_espacio
+		dataType: string
+		lineageTag: 5c3ca154-7449-5373-b060-a3b4f6b62b79
+		summarizeBy: none
+		sourceColumn: segundo_espacio
+
+	column segundo_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 73caa0f1-ac81-5f85-9ecc-384183b1146d
+		summarizeBy: none
+		sourceColumn: segundo_pct
+
+	column margen_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 15ded772-5f26-5a0a-95dc-860138593f8c
+		summarizeBy: none
+		sourceColumn: margen_pp
+
+	column nep
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3a767a93-a027-5687-8100-6fb6cdb996a7
+		summarizeBy: none
+		sourceColumn: nep
+
+	column peso_padron
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ef06a1f4-ebeb-51c2-a5e8-b27ef166566a
+		summarizeBy: none
+		sourceColumn: peso_padron
+
+	column ganador_espacio_anterior
+		dataType: string
+		lineageTag: ed522bd5-f9f4-5b40-8bf8-d4e0b3eac696
+		summarizeBy: none
+		sourceColumn: ganador_espacio_anterior
+
+	column cambio_ganador
+		dataType: string
+		lineageTag: a29aef8d-1a54-55c4-b4ef-665e437cebcd
+		summarizeBy: none
+		sourceColumn: cambio_ganador
+
+	partition prov_eleccion = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="prov_eleccion",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"id_eleccion", "id_prov", "electores", "votantes", "positivos", "blancos_nulos", "blancos_nulos_pct", "participacion", "ganador", "ganador_espacio", "ganador_pct", "ganador_votos", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "nep", "peso_padron", "ganador_espacio_anterior", "cambio_ganador"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"id_eleccion", "id_prov", "electores", "votantes", "positivos", "blancos_nulos", "blancos_nulos_pct", "participacion", "ganador", "ganador_espacio", "ganador_pct", "ganador_votos", "segundo", "segundo_espacio", "segundo_pct", "margen_pp", "nep", "peso_padron", "ganador_espacio_anterior", "cambio_ganador"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "id_eleccion") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"id_eleccion", type text}, {"electores", type number}, {"votantes", type number}, {"positivos", type number}, {"blancos_nulos", type number}, {"blancos_nulos_pct", type number}, {"participacion", type number}, {"ganador", type text}, {"ganador_espacio", type text}, {"ganador_pct", type number}, {"ganador_votos", type number}, {"segundo", type text}, {"segundo_espacio", type text}, {"segundo_pct", type number}, {"margen_pp", type number}, {"nep", type number}, {"peso_padron", type number}, {"ganador_espacio_anterior", type text}, {"cambio_ganador", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

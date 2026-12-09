@@ -1,0 +1,69 @@
+table kpis
+	lineageTag: 6133402c-40d1-5f45-8bc5-2aedcb80b429
+
+	column clave
+		dataType: string
+		lineageTag: f23a990a-6999-5472-8da9-af5ffeb45c9a
+		summarizeBy: none
+		sourceColumn: clave
+
+	column id_eleccion
+		dataType: string
+		lineageTag: 4a760c84-5908-5431-a578-c13fc0ed035e
+		summarizeBy: none
+		sourceColumn: id_eleccion
+
+	column etiqueta
+		dataType: string
+		lineageTag: 0ed72513-7a7b-5b7d-b484-88b847ba614c
+		summarizeBy: none
+		sourceColumn: etiqueta
+
+	column ganador
+		dataType: string
+		lineageTag: 970dea23-03fa-5e49-923b-fc2a32333185
+		summarizeBy: none
+		sourceColumn: ganador
+
+	column ganador_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ad4f45b-ae4b-5d86-a839-767f0e81e5a8
+		summarizeBy: none
+		sourceColumn: ganador_pct
+
+	column margen_pp
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cd618332-17a8-550d-bdf3-31f5fa69892d
+		summarizeBy: none
+		sourceColumn: margen_pp
+
+	column participacion
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c4306198-aaba-5689-a9d3-193f7359c96f
+		summarizeBy: none
+		sourceColumn: participacion
+
+	column prov_ganadas
+		dataType: int64
+		formatString: 0
+		lineageTag: b151e7b8-3309-5c29-9d8c-336c654d9f07
+		summarizeBy: none
+		sourceColumn: prov_ganadas
+
+	partition kpis = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="kpis",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"clave", "id_eleccion", "etiqueta", "ganador", "ganador_pct", "margen_pp", "participacion", "prov_ganadas"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"clave", "id_eleccion", "etiqueta", "ganador", "ganador_pct", "margen_pp", "participacion", "prov_ganadas"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "clave") <> null),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"clave", type text}, {"id_eleccion", type text}, {"etiqueta", type text}, {"ganador", type text}, {"ganador_pct", type number}, {"margen_pp", type number}, {"participacion", type number}, {"prov_ganadas", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

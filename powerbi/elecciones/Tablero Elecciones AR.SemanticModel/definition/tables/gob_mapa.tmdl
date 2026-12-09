@@ -1,0 +1,81 @@
+table gob_mapa
+	lineageTag: 08dab294-f5bc-5483-8957-601f8b4eb812
+
+	column anio_corte
+		dataType: int64
+		formatString: 0
+		lineageTag: a95d0554-3919-5384-8165-3b314901b394
+		summarizeBy: none
+		sourceColumn: anio_corte
+
+	column id_prov
+		dataType: string
+		lineageTag: a0f1c1d7-cd62-5f06-947c-538cf244b61b
+		summarizeBy: none
+		sourceColumn: id_prov
+
+	column id_gob
+		dataType: string
+		lineageTag: c0a587c2-5c35-5559-8b20-9fd5b25187f3
+		summarizeBy: none
+		sourceColumn: id_gob
+
+	column gobernador
+		dataType: string
+		lineageTag: aa498208-e5b7-5f91-a3d2-6a314f233982
+		summarizeBy: none
+		sourceColumn: gobernador
+
+	column id_espacio
+		dataType: string
+		lineageTag: 4b5bfb42-a6b2-5657-8178-328924e5b5df
+		summarizeBy: none
+		sourceColumn: id_espacio
+
+	column electo_en
+		dataType: int64
+		formatString: 0
+		lineageTag: b303ee0e-e691-5456-80d0-d239b6f21ac4
+		summarizeBy: none
+		sourceColumn: electo_en
+
+	column mandato
+		dataType: string
+		lineageTag: 2b63d545-0653-5517-a783-02ef35012479
+		summarizeBy: none
+		sourceColumn: mandato
+
+	column etiqueta_anio
+		dataType: string
+		lineageTag: 236c5527-2e4a-55c5-ad22-bfeca015eecb
+		summarizeBy: none
+		sourceColumn: etiqueta_anio
+
+	column iniciales
+		dataType: string
+		lineageTag: 8bdf3816-9c50-5af4-97c5-c5f42fe55c28
+		summarizeBy: none
+		sourceColumn: iniciales
+
+	column foto_url
+		dataType: string
+		lineageTag: 4ed8d3fe-48b4-5a49-898b-aee1be25d81d
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: foto_url
+
+	partition gob_mapa = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="gob_mapa",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"anio_corte", "id_prov", "id_gob", "gobernador", "id_espacio", "electo_en", "mandato", "etiqueta_anio", "iniciales", "foto_url"}, MissingField.UseNull),
+				    SinBlancos = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"anio_corte", "id_prov", "id_gob", "gobernador", "id_espacio", "electo_en", "mandato", "etiqueta_anio", "iniciales", "foto_url"}),
+				    Vacios = Table.SelectRows(SinBlancos, each Record.Field(_, "anio_corte") <> null),
+				    Codigo = Table.TransformColumns(Vacios, {{"id_prov", each if _ = null then null else Text.PadStart(Text.From(_), 2, "0"), type text}}),
+				    Tipos = Table.TransformColumnTypes(Codigo, {{"anio_corte", Int64.Type}, {"id_gob", type text}, {"gobernador", type text}, {"id_espacio", type text}, {"electo_en", Int64.Type}, {"mandato", type text}, {"etiqueta_anio", type text}, {"iniciales", type text}, {"foto_url", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
