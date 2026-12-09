@@ -10,6 +10,8 @@ Uso:  python scripts/powerbi/build_elecciones.py [carpeta_salida]
 import json, os, shutil, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import elecciones_modelo as mdl  # noqa: E402
+from elecciones_ayuda import AYUDA  # noqa: E402
+import elecciones_glosario  # noqa: E402
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.getcwd(), 'out', 'Tablero Elecciones Argentina')
@@ -292,7 +294,8 @@ def seg_provincia(p, pos, z=320):
 # ----------------------------------------------------------------------------------------------- páginas
 PAGINAS = [('resumen', 'Resumen'), ('mapa', 'Mapa'), ('provincia', 'Provincia'), ('presidenciales', 'Presidenciales'),
            ('intermedias', 'Intermedias'), ('congreso', 'Congreso'), ('gobernadores', 'Gobernadores'), ('presidentes', 'Presidentes'),
-           ('fuerza', 'Por espacio'), ('evolucion', 'Evolución'), ('participacion', 'Participación'), ('datos', 'Datos')]
+           ('fuerza', 'Por espacio'), ('evolucion', 'Evolución'), ('participacion', 'Participación'), ('datos', 'Datos'),
+           ('glosario', 'Glosario')]
 ORDEN = [p for p, _ in PAGINAS] + ['tt_provincia']
 
 
@@ -310,7 +313,16 @@ def pagina(name, display, filtros=None, interacciones=None, tooltip=False):
     wjson(os.path.join(PAGES, name, 'page.json'), d)
 
 
+USADAS = set()
+
+
 def put(page, v):
+    texto_ayuda = AYUDA.get(v['name'])
+    if texto_ayuda:
+        vco = v['visual'].setdefault('visualContainerObjects', {})
+        vco['visualHeader'] = [{'properties': {'show': L('true'), 'showTooltipButton': L('true')}}]
+        vco['visualHeaderTooltip'] = [{'properties': {'text': S(texto_ayuda)}}]
+        USADAS.add(v['name'])
     wjson(os.path.join(PAGES, page, 'visuals', v['name'], 'visual.json'), v)
 
 
@@ -387,7 +399,7 @@ def construir_reporte():
     put(P, tabla('map_tabla', (906, 324, 358, 383, 800),
                  [('C', 'provincias', 'provincia', 'Provincia'), ('M', 'Medidas', 'Ganador espacio', 'Ganó'),
                   ('M', 'Medidas', '% ganador', '%'), ('M', 'Medidas', 'Margen (pp)', 'Margen'), ('M', 'Medidas', 'Participación', 'Partic.')],
-                 'Todas las provincias', anchos=[110, 80, 50, 55, 55], orden=('C', 'provincias', 'provincia', 'Ascending')))
+                 'Todas las provincias', anchos=[100, 92, 48, 52, 52], orden=('C', 'provincias', 'provincia', 'Ascending')))
 
     # ---------------------------------------------------------------- Por espacio (intensidad)
     P = 'fuerza'
@@ -444,7 +456,7 @@ def construir_reporte():
     put(P, tabla('int_tabla', (766, 264, 498, 215, 800),
                  [('C', 'provincias', 'provincia', 'Provincia'), ('M', 'Medidas', 'Ganador', 'Lista ganadora'), ('M', 'Medidas', 'Ganador espacio', 'Espacio'),
                   ('M', 'Medidas', '% ganador', '%'), ('M', 'Medidas', 'Margen (pp)', 'Margen'), ('M', 'Medidas', 'Cambio de ganador', 'Vs. anterior')],
-                 'Resultado por provincia', anchos=[100, 140, 75, 45, 50, 60], orden=('C', 'provincias', 'provincia', 'Ascending')))
+                 'Resultado por provincia', anchos=[96, 128, 90, 44, 50, 60], orden=('C', 'provincias', 'provincia', 'Ascending')))
     put(P, grafico('int_hist', (766, 489, 498, 218, 900), 'lineChart', ('elecciones', 'anio'), SERIES_HIST[:7],
                    None, titulo_medida='Título hist intermedias',
                    filtros=[filtro_cfg('f_int_hist', 'elecciones', 'categoria', ['Diputados (intermedia)'])], marcadores=True))
@@ -549,7 +561,7 @@ def construir_reporte():
                  [('M', 'Medidas', 'Avatar gobernador', ' '), ('C', 'gob_elecciones', 'anio', 'Año'), ('C', 'provincias', 'nombre_corto', 'Provincia'),
                   ('C', 'gob_elecciones', 'gobernador', 'Gobernador/a'), ('C', 'espacios', 'espacio_corto', 'Espacio'),
                   ('M', 'Medidas', '% gobernador electo', '%'), ('M', 'Medidas', 'Margen gobernador (pp)', 'Margen')],
-                 None, titulo_medida='Título historia gobernadores', anchos=[28, 40, 68, 104, 66, 50, 54],
+                 None, titulo_medida='Título historia gobernadores', anchos=[28, 38, 64, 100, 84, 44, 52],
                  orden=('C', 'gob_elecciones', 'anio', 'Descending'), alto_imagen=24))
     put(P, barras('pro_gob_ult', (804, 486, 460, 221, 800), ('gob_resultados', 'etiqueta'), '% última gobernación (top 6)',
                   'Color lista gobernador', None, '%', titulo_medida='Título última gobernación'))
@@ -576,7 +588,7 @@ def construir_reporte():
     put(P, tabla('con_tabla', (886, 426, 378, 281, 800),
                  [('C', 'provincias', 'nombre_corto', 'Distrito'), ('C', 'bancas', 'opcion', 'Lista'), ('C', 'espacios', 'espacio_corto', 'Espacio'),
                   ('M', 'Medidas', '% votos lista (con banca)', '%'), ('M', 'Medidas', 'Bancas ganadas', 'Bancas')],
-                 'Listas que obtuvieron bancas', anchos=[68, 118, 66, 45, 44], orden=('C', 'provincias', 'nombre_corto', 'Ascending')))
+                 'Listas que obtuvieron bancas', anchos=[62, 110, 84, 40, 42], orden=('C', 'provincias', 'nombre_corto', 'Ascending')))
 
     # ---------------------------------------------------------------- Gobernadores
     P = 'gobernadores'
@@ -594,13 +606,13 @@ def construir_reporte():
     put(P, tabla('gob_actuales', (426, 416, 330, 291, 600),
                  [('M', 'Medidas', 'Avatar gobernador (mapa)', ' '), ('C', 'provincias', 'nombre_corto', 'Provincia'),
                   ('C', 'gob_mapa', 'gobernador', 'Gobernador/a'), ('C', 'espacios', 'espacio_corto', 'Espacio')],
-                 'En ejercicio en el año elegido', anchos=[30, 85, 125, 75], orden=('C', 'provincias', 'nombre_corto', 'Ascending'), alto_imagen=24))
+                 'En ejercicio en el año elegido', anchos=[30, 78, 115, 92], orden=('C', 'provincias', 'nombre_corto', 'Ascending'), alto_imagen=24))
     put(P, tabla('gob_historia', (766, 176, 498, 300, 700),
                  [('M', 'Medidas', 'Avatar gobernador', ' '), ('C', 'gob_elecciones', 'anio', 'Año'), ('C', 'provincias', 'nombre_corto', 'Provincia'),
                   ('C', 'gob_elecciones', 'gobernador', 'Gobernador/a'), ('C', 'espacios', 'espacio_corto', 'Espacio'),
                   ('M', 'Medidas', '% gobernador electo', '%'), ('M', 'Medidas', 'Segundo gobernador', 'Segundo'),
                   ('M', 'Medidas', 'Margen gobernador (pp)', 'Margen')],
-                 None, titulo_medida='Título historia gobernadores', anchos=[28, 40, 64, 96, 64, 50, 84, 50],
+                 None, titulo_medida='Título historia gobernadores', anchos=[28, 38, 62, 90, 84, 44, 82, 48],
                  orden=('C', 'gob_elecciones', 'anio', 'Descending'), alto_imagen=22))
     put(P, grafico('gob_tendencia', (766, 486, 498, 221, 800), 'lineChart', ('gob_mapa', 'anio_corte'),
                    [('Gobernaciones Peronismo', 'Peronismo', COLOR_ESP['Peronismo']), ('Gobernaciones UCR y aliados', 'UCR y aliados', COLOR_ESP['UCR y aliados']),
@@ -623,6 +635,21 @@ def construir_reporte():
                  alto_imagen=26))
     put(P, barras('prs_barras', (856, 450, 408, 257, 500), ('espacios', 'espacio_corto'), 'Años de gobierno', 'Color espacio',
                   'Años de gobierno por espacio (presidentes electos)', 'Años'))
+
+    # ---------------------------------------------------------------- Glosario
+    P = 'glosario'
+    pagina(P, 'Glosario')
+    encabezado(P, 'Glosario', 'Qué significa cada término, sigla y criterio del tablero · elegí un bloque a la derecha o buscá en la tabla')
+    put(P, tabla('glo_tabla', (16, 110, 1036, 597, 300),
+                 [('C', 'Glosario', 'Término', 'Término'), ('C', 'Glosario', 'Bloque', 'Bloque'), ('C', 'Glosario', 'Significado', 'Significado')],
+                 None, anchos=[210, 150, 640], orden=('C', 'Glosario', 'Término', 'Ascending')))
+    put(P, segmentador('glo_bloque', (1062, 110, 202, 300, 400), 'Glosario', 'Bloque', 'Bloque', None, multiple=True, modo='Basic',
+                       orden_desc=False, obligatorio=False))
+    put(P, texto('glo_nota', (1062, 420, 202, 287, 500), [
+        [('Cómo usarlo', 11, True, NAVY)],
+        [('Cada "?" de los gráficos y tarjetas explica qué es el dato, qué muestra, cómo leerlo, contra qué compararlo y de dónde sale. '
+          'Este glosario junta las definiciones en un solo lugar.', 9, False, INK)],
+        [('Sin bloque elegido se ven todos los términos.', 9, False, INK2)]]))
 
     # ---------------------------------------------------------------- Tooltip del mapa
     P = 'tt_provincia'
@@ -694,6 +721,9 @@ def construir():
     for nombre, cols in mdl.TABLAS.items():
         wtext(os.path.join(DEF, 'tables', nombre + '.tmdl'), mdl.tabla_tmdl(nombre, cols))
     wtext(os.path.join(DEF, 'tables', 'Medidas.tmdl'), mdl.medidas_tmdl())
+    wtext(os.path.join(DEF, 'tables', 'Glosario.tmdl'), elecciones_glosario.glosario_tmdl(mdl.tag))
+    faltan = sorted(set(AYUDA) - USADAS)
+    assert not faltan, 'textos de ayuda sin visual: %s' % faltan
     print('Proyecto generado en', OUT, '·', len(mdl.MEDIDAS), 'medidas')
 
 
