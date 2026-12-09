@@ -1,0 +1,254 @@
+name: Reloj Macro (dispara el ETL cada 30 min)
+
+# Las corridas programadas de GitHub llegan tarde o se saltean (unas 4 por día en vez de 26), y el
+# propio arranque programado del Reloj también (30/11 y 8/12 no largó a tiempo).
+# Cada corrida del Reloj cubre UN día hábil: dispara el ETL de Macro (actualizar.yml, tablero=macro)
+# a las :07 y :37 de cada hora, de 08:07 a 20:07 hora Argentina. Las corridas pedidas así
+# (workflow_dispatch) arrancan en el momento.
+# Al terminar ese día, el Reloj se vuelve a lanzar solo (workflow_dispatch, sin depender del cron):
+# la corrida nueva espera la noche o el fin de semana y cubre el día hábil siguiente.
+# Hay 16 tramos encadenados (un trabajo de GitHub dura como máximo 6 h): alcanzan para esperar
+# un fin de semana entero; los que sobran terminan en segundos.
+# Si algún ETL disparado falla, el tramo queda en rojo y GitHub manda el mail de corrida fallida.
+# Para apagarlo: cancelar la corrida en curso (el cron de abajo lo vuelve a arrancar el día hábil siguiente)
+# o desactivar el workflow en Actions.
+# Lógica: scripts/automatizacion/reloj_macro.sh. El repo es público: los minutos de Actions no cuestan.
+on:
+  schedule:
+    # Respaldo, por si la cadena se corta: 07:52, 08:52 y 09:52 hora Argentina (UTC-3).
+    # Si el reloj ya está corriendo, el nuevo queda en espera (GitHub deja uno solo en espera)
+    # y, cuando le toca, cubre el día hábil siguiente y sigue la cadena.
+    - cron: "52 10,11,12 * * 1-5"
+  workflow_dispatch:               # para arrancarlo a mano
+    inputs:
+      probar:
+        description: "Solo probar: disparar el ETL una vez ya, esperar el resultado y terminar"
+        type: boolean
+        default: false
+
+permissions:
+  actions: write                   # para disparar actualizar.yml y leer sus resultados
+  contents: read
+
+concurrency:                       # un solo reloj a la vez; el que llega después espera
+  group: reloj-macro
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  dia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      dia: ${{ steps.calc.outputs.dia }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qué día hábil cubre esta corrida
+        id: calc
+        env:
+          CALCULAR_DIA: "1"
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo1:
+    needs: dia
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 1
+        env:
+          PROBAR: ${{ inputs.probar && '1' || '0' }}
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo2:
+    needs: [dia, tramo1]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 2
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo3:
+    needs: [dia, tramo2]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 3
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo4:
+    needs: [dia, tramo3]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 4
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo5:
+    needs: [dia, tramo4]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 5
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo6:
+    needs: [dia, tramo5]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 6
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo7:
+    needs: [dia, tramo6]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 7
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo8:
+    needs: [dia, tramo7]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 8
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo9:
+    needs: [dia, tramo8]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 9
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo10:
+    needs: [dia, tramo9]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 10
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo11:
+    needs: [dia, tramo10]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 11
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo12:
+    needs: [dia, tramo11]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 12
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo13:
+    needs: [dia, tramo12]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 13
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo14:
+    needs: [dia, tramo13]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 14
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo15:
+    needs: [dia, tramo14]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 15
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  tramo16:
+    needs: [dia, tramo15]
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tramo 16
+        env:
+          DIA: ${{ needs.dia.outputs.dia }}
+        run: bash scripts/automatizacion/reloj_macro.sh
+
+  relanzar:
+    needs: tramo16
+    if: ${{ !cancelled() && !inputs.probar }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lanzar el Reloj del próximo día hábil
+        run: gh workflow run reloj-macro.yml

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6c072ad7c5dc440f33f0",
+  "position": {
+    "x": 16,
+    "y": 254,
+    "z": 15000,
+    "height": 200,
+    "width": 616,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "stackedAreaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "deuda"
+                    }
+                  },
+                  "Property": "fecha"
+                }
+              },
+              "queryRef": "deuda.fecha",
+              "nativeQueryRef": "fecha",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda interna: legislación argentina (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda interna: legislación argentina (USD mil M)",
+              "nativeQueryRef": "Interna (ley argentina)",
+              "displayName": "Interna (ley argentina)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Deuda externa: legislación extranjera (USD mil M)"
+                }
+              },
+              "queryRef": "Medidas.Deuda externa: legislación extranjera (USD mil M)",
+              "nativeQueryRef": "Externa (ley extranjera)",
+              "displayName": "Externa (ley extranjera)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "deuda"
+                  }
+                },
+                "Property": "fecha"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿Bajo qué ley se debe? Deuda interna vs. externa · USD mil M'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "showTooltipButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeaderTooltip": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Qué es: la deuda pública bruta de la Administración Central es todo lo que debe el Estado nacional: bonos, letras del Tesoro y préstamos de organismos internacionales y otros acreedores, partida según la ley que rige el contrato: interna = ley argentina; externa = ley extranjera.\nQué muestra este gráfico: cómo evolucionó la deuda bruta total, en miles de millones de dólares, dividida en esas dos partes.\nCómo leerlo: las dos áreas suman el total; si crece la parte externa, aumenta la deuda con acreedores regidos por ley extranjera.\nComparación: interna contra externa y su peso a lo largo del tiempo.\nFuente: Boletín Mensual de la Secretaría de Finanzas.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

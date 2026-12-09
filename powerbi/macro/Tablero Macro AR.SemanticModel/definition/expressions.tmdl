@@ -1,0 +1,5 @@
+expression UrlPlanilla = "https://docs.google.com/spreadsheets/d/1JkyIFA9AQt4_txuVIHwI9zfNR99iUHNzsujTBAlT_m8/export?format=xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 287fc132-e845-424b-b604-d9b85dfa7a6e
+
+	annotation PBI_ResultType = Text
+

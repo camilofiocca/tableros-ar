@@ -1,0 +1,36 @@
+model Model
+	culture: es-AR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-AR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["UrlPlanilla","series","series_diarias","indicadores","kpis","resumen","provincias","prov_datos","prov_indicadores","cobertura","actualizacion","deuda","deuda_series"]
+
+annotation PBI_ProTooling = ["DevMode","WebModelingEdit","TMDLView_Desktop","DaxQueryView_Desktop"]
+
+annotation __LastRPTime = 134399803556302293
+
+ref table Medidas
+ref table series
+ref table series_diarias
+ref table indicadores
+ref table kpis
+ref table resumen
+ref table provincias
+ref table prov_datos
+ref table prov_indicadores
+ref table cobertura
+ref table actualizacion
+ref table Calendario
+ref table Rangos
+ref table deuda
+ref table deuda_series
+ref table Glosario
+
+ref cultureInfo es-AR
+

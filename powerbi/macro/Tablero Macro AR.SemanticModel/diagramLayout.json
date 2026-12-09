@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 245.1851806640625,
+        "y": 303.70370483398438
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 936.86506751287561,
+            "y": 575.71314866489683
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "60c2c3a6-df8d-4a22-b5b8-9f9e25768d9f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1220.8650675128756,
+            "y": 649.71314866489683
+          },
+          "nodeIndex": "actualizacion",
+          "nodeLineageTag": "fd431df1-99f9-4336-96e5-b02edc49031b",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.07668947827329,
+            "y": 656.3988028845265
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "eb4aa6ae-f9a2-4eb3-b764-75b3351692da",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1504.8650675128756,
+            "y": 575.71314866489683
+          },
+          "nodeIndex": "cobertura",
+          "nodeLineageTag": "8d44dc05-ccde-41d3-99fe-9457a4a87799",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 702.86506751287561,
+            "y": -40.571875400145927
+          },
+          "nodeIndex": "indicadores",
+          "nodeLineageTag": "83304d6c-7ead-4ffc-ac35-0404522af8ce",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 418.00594650620383,
+            "y": -50
+          },
+          "nodeIndex": "kpis",
+          "nodeLineageTag": "dbcb6530-13a6-4cc7-a4e1-005314f8a03d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 247.5637421451944,
+            "y": 902.25325456504459
+          },
+          "nodeIndex": "prov_datos",
+          "nodeLineageTag": "be76fa89-efce-46df-8726-769443685551",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 202.88269219460847,
+            "y": 1177.4262973297934
+          },
+          "nodeIndex": "prov_indicadores",
+          "nodeLineageTag": "4e4fcda1-503c-4b28-8db6-674ffeb84b5e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 489.99559040524423,
+            "y": 1130.9325682527785
+          },
+          "nodeIndex": "provincias",
+          "nodeLineageTag": "131bc7b2-c7c1-46b0-8c3d-5c974ffffd5d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 697.81573970273757
+          },
+          "nodeIndex": "Rangos",
+          "nodeLineageTag": "8ea4411f-62e8-588a-a747-3c5d20557022",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1788.8650675128756,
+            "y": 601.71314866489683
+          },
+          "nodeIndex": "resumen",
+          "nodeLineageTag": "d4650832-c2cc-4c15-8824-3325ece77e1a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 244.94173894061743,
+            "y": 303.92698051339914
+          },
+          "nodeIndex": "series",
+          "nodeLineageTag": "d1cb6f2b-0afa-4c75-9030-aa25f53a9833",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 599.91532526689139,
+            "y": 452.71031299772858
+          },
+          "nodeIndex": "series_diarias",
+          "nodeLineageTag": "43f4f143-2525-4bb9-8736-5bf574d6ffd6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2356.8650675128756,
+            "y": 587.71314866489672
+          },
+          "nodeIndex": "deuda",
+          "nodeLineageTag": "4b665d93-ec6c-4dd9-b295-042f1a865f07",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2072.8650675128756,
+            "y": 587.71314866489672
+          },
+          "nodeIndex": "deuda_series",
+          "nodeLineageTag": "99b75aa1-6412-4e43-b9b3-6965da277d4a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2590.8650675128756,
+            "y": 637.71314866489672
+          },
+          "nodeIndex": "Glosario",
+          "nodeLineageTag": "08d3a948-eb36-4d3a-adee-529ca05414aa",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

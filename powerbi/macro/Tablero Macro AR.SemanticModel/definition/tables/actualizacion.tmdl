@@ -1,0 +1,35 @@
+table actualizacion
+	lineageTag: fd431df1-99f9-4336-96e5-b02edc49031b
+
+	column ultima_actualizacion
+		dataType: string
+		lineageTag: 8258fa3d-75e1-47c6-90d5-0b859c288c8c
+		summarizeBy: none
+		sourceColumn: ultima_actualizacion
+
+	column fuentes
+		dataType: string
+		lineageTag: 3a91962e-3e41-4520-b1db-5c3df6f9fc63
+		summarizeBy: none
+		sourceColumn: fuentes
+
+	column series_con_error
+		dataType: string
+		lineageTag: 95af0018-1a15-4c72-852a-f360468e27d6
+		summarizeBy: none
+		sourceColumn: series_con_error
+
+	partition actualizacion = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="metadata",Kind="Sheet"]}[Data],
+				    Columnas = Table.SelectColumns(Hoja, {"ultima_actualizacion", "fuentes", "series_con_error"}, MissingField.UseNull),
+				    Vacios = Table.ReplaceValue(Columnas, "", null, Replacer.ReplaceValue, {"ultima_actualizacion", "fuentes", "series_con_error"}),
+				    Tipos = Table.TransformColumnTypes(Vacios, {{"ultima_actualizacion", type text}, {"fuentes", type text}, {"series_con_error", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

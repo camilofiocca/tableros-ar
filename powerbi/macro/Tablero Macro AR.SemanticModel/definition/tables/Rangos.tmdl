@@ -1,0 +1,44 @@
+table Rangos
+	lineageTag: 8ea4411f-62e8-588a-a747-3c5d20557022
+
+	column Rango
+		dataType: string
+		lineageTag: 054dde43-8013-5cf5-9c0b-56b9491db0a1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rango]
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a534a85c-3ec5-5dce-acc3-c3be05333968
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 95780b4c-ea0a-5729-a52f-e2bd2b274f93
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Rangos = calculated
+		mode: import
+		source =
+				VAR hoy = TODAY ()
+				VAR dias = CALENDAR ( DATE ( 2017, 1, 1 ), DATE ( YEAR ( hoy ), 12, 31 ) )
+				RETURN
+				    UNION (
+				        SELECTCOLUMNS ( FILTER ( dias, [Date] > EDATE ( hoy, -3 ) ), "Rango", "3 m", "Orden", 1, "Fecha", [Date] ),
+				        SELECTCOLUMNS ( FILTER ( dias, [Date] > EDATE ( hoy, -12 ) ), "Rango", "1 año", "Orden", 2, "Fecha", [Date] ),
+				        SELECTCOLUMNS ( FILTER ( dias, [Date] > EDATE ( hoy, -36 ) ), "Rango", "3 años", "Orden", 3, "Fecha", [Date] ),
+				        SELECTCOLUMNS ( dias, "Rango", "Todo", "Orden", 4, "Fecha", [Date] )
+				    )
+

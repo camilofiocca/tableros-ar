@@ -1,6 +1,26 @@
+# Credenciales: nunca al repo (la clave vive solo en el secreto GOOGLE_SA_JSON)
 sa.json
 *-key.json
 tableros-ar-*.json
+.env
+*.env
+
+# Python / Jupyter
 __pycache__/
 .ipynb_checkpoints/
+
+# Power BI: los .pbix no van al repo (pesan y no se pueden comparar); los PBIP sí
+*.pbix
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Notas personales de Claude Code
+CLAUDE.local.md
+
+# Temporales de Office y Windows
+~$*
+Thumbs.db
+desktop.ini
+
+# Salida local del ETL de Elecciones
 salida_elecciones/

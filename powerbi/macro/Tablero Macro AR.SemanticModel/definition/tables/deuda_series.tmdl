@@ -1,0 +1,40 @@
+table deuda_series
+	lineageTag: 99b75aa1-6412-4e43-b9b3-6965da277d4a
+
+	column id
+		dataType: string
+		lineageTag: 359734a9-0b19-4a48-80d0-5bbf62913b2c
+		summarizeBy: none
+		sourceColumn: id
+
+	column grupo
+		dataType: string
+		lineageTag: 7667707b-1d21-4537-a8e1-5dd48c5e9d6a
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column serie
+		dataType: string
+		lineageTag: e30a3be4-b3e9-4848-8747-f1b88c453943
+		summarizeBy: none
+		sourceColumn: serie
+
+	column orden_grupo
+		dataType: int64
+		formatString: 0
+		lineageTag: ae0e3f1d-9953-4738-bfd5-e552ec4af01f
+		summarizeBy: none
+		sourceColumn: orden_grupo
+
+	partition deuda_series = m
+		mode: import
+		source =
+				let
+				    Libro = Excel.Workbook(Web.Contents(UrlPlanilla), true, true),
+				    Hoja = Libro{[Item="deuda_series",Kind="Sheet"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Hoja, {{"id", type text}, {"grupo", type text}, {"serie", type text}, {"orden_grupo", Int64.Type}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

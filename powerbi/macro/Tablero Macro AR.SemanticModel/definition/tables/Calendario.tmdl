@@ -1,0 +1,49 @@
+table Calendario
+	lineageTag: eb4aa6ae-f9a2-4eb3-b764-75b3351692da
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: dc78357a-2d8a-448a-8d1f-e5dc56f3bac7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d2f9e59-8a48-4386-b956-c48c0b02ae30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 23d10b7e-b30c-41dd-bcd5-9fe2c7ad2279
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+	column Año-Mes
+		dataType: string
+		lineageTag: dae4067e-e1fc-4eb8-ad11-a0b8771d734f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año-Mes]
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS (
+				    CALENDAR ( DATE ( 2017, 1, 1 ), DATE ( YEAR ( TODAY () ), 12, 31 ) ),
+				    "Fecha", [Date],
+				    "Año", YEAR ( [Date] ),
+				    "Mes", MONTH ( [Date] ),
+				    "Año-Mes", FORMAT ( [Date], "yyyy-mm" )
+				)
+
